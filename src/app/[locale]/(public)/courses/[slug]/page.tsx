@@ -1,18 +1,62 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CourseDetail } from "@/components/public-site/course-detail";
-import { courses, getPublicCopy } from "@/content/public-pages";
-import { isLocale } from "@/i18n/config";
-import { getPublicCourse } from "@/server/repositories/public-site-repository";
+import { academyOrganization, breadcrumbSchema, JsonLd } from "@/components/public-site/seo-structured-data";
+import { getPublicCopy } from "@/content/public-pages";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import { publicMetadata, shareImageUrl, siteUrl } from "@/lib/seo";
+import { getPublicCourse, getRelatedPublicCourses } from "@/server/repositories/public-site-repository";
 
-export function generateStaticParams() {
-  return courses.map(({ slug }) => ({ slug }));
-}
+type CourseParams = { params: Promise<{ locale: string; slug: string }> };
 
-export default async function CourseDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+async function getPageCourse({ params }: CourseParams) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+
   const course = await getPublicCourse(slug);
   if (!course) notFound();
-  return <main id="main-content"><CourseDetail course={course} locale={locale} copy={getPublicCopy(locale)} /></main>;
+  return { locale, course };
+}
+
+export async function generateMetadata(props: CourseParams): Promise<Metadata> {
+  const { course } = await getPageCourse(props);
+  return publicMetadata({
+    locale: defaultLocale,
+    path: `/courses/${course.slug}`,
+    title: `${course.title} Online Course`,
+    description: course.summary,
+    image: { url: course.coverImage, alt: `${course.title} course cover` },
+  });
+}
+
+export default async function CourseDetailPage(props: CourseParams) {
+  const { locale, course } = await getPageCourse(props);
+  const relatedCourses = await getRelatedPublicCourses(course);
+  const breadcrumbs = [
+    { name: "Home", href: `/${locale}` },
+    { name: "Courses", href: `/${locale}/courses` },
+    { name: course.title, href: `/${locale}/courses/${course.slug}` },
+  ];
+
+  return (
+    <main id="main-content" lang="en">
+      {locale === defaultLocale ? <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          breadcrumbSchema(breadcrumbs),
+          {
+            "@type": "Course",
+            "@id": siteUrl(`/en/courses/${course.slug}#course`),
+            url: siteUrl(`/en/courses/${course.slug}`),
+            name: course.title,
+            description: course.summary,
+            image: shareImageUrl(course.coverImage),
+            provider: academyOrganization(),
+          },
+        ],
+      }} /> : null}
+      <CourseDetail course={course} locale={locale} copy={getPublicCopy(locale)} breadcrumbs={breadcrumbs} relatedCourses={relatedCourses} />
+    </main>
+  );
 }

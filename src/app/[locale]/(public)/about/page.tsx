@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -23,6 +22,7 @@ import {
 import { AboutReasonCards } from "@/components/public-site/about-reason-cards";
 import { Button } from "@/components/ui/button";
 import { aboutPageCopy as copy } from "@/content/about-page";
+import { metadataForPublicPage } from "@/content/public-seo";
 import { isLocale } from "@/i18n/config";
 
 const differenceIcons = [
@@ -32,11 +32,7 @@ const differenceIcons = [
   Globe2Icon,
 ] as const;
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about SHIA TALEEM's mission, teaching approach, one-to-one online Quran classes, and Islamic education for families worldwide.",
-};
+export const generateMetadata = metadataForPublicPage("about");
 
 export default async function AboutPage({
   params,
@@ -50,7 +46,7 @@ export default async function AboutPage({
   }
 
   return (
-    <main id="main-content" dir="ltr">
+    <main id="main-content" lang="en" dir="ltr">
       <section className="public-page-hero-pattern relative isolate overflow-hidden border-b border-sidebar-border text-sidebar-foreground">
         <div className="relative mx-auto flex min-h-[34rem] max-w-7xl items-center px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

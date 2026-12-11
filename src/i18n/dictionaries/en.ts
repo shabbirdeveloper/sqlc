@@ -2,7 +2,7 @@ import type { Dictionary } from "@/i18n/types";
 
 const en: Dictionary = {
   common: {
-    brandName: "SHIA TALEEM",
+    brandName: "Shia Quran Learning Center",
     skipToContent: "Skip to main content",
     menu: "Menu",
     close: "Close",
@@ -140,7 +140,7 @@ const en: Dictionary = {
     trialTitle: "Start with a live trial lesson.",
     trialDescription:
       "Meet a suitable teacher, experience the lesson format, and discuss a practical learning plan.",
-    safetyTitle: "Why families choose SHIA TALEEM",
+    safetyTitle: "Why families choose Shia Quran Learning Center",
     safetyDescription:
       "A focused learning experience designed around the learner, the family, and steady progress.",
     safetyItems: [

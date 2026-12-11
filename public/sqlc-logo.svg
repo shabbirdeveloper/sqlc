@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Shia Quran Learning Center">
+  <defs>
+    <linearGradient id="sqlc-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17694f"/>
+      <stop offset="1" stop-color="#0a3628"/>
+    </linearGradient>
+    <linearGradient id="sqlc-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d48a"/>
+      <stop offset="0.5" stop-color="#c9a24b"/>
+      <stop offset="1" stop-color="#a47c2c"/>
+    </linearGradient>
+    <mask id="sqlc-crescent">
+      <rect width="120" height="120" fill="#000"/>
+      <circle cx="60" cy="41" r="9.5" fill="#fff"/>
+      <circle cx="64.5" cy="38.2" r="8" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- Arch badge -->
+  <path d="M60 5C78 21 105 29 105 58v42a11 11 0 0 1-11 11H26a11 11 0 0 1-11-11V58C15 29 42 21 60 5Z" fill="url(#sqlc-green)"/>
+  <path d="M60 15.5C75 28.500 97 35.500 97 60v38.500a4.500 4.500 0 0 1-4.500 4.500h-65A4.500 4.500 0 0 1 23 98.500V60c0-24.500 22-31.500 37-44.500Z" fill="none" stroke="url(#sqlc-gold)" stroke-width="1.600"/>
+
+  <!-- Crescent -->
+  <rect width="120" height="120" fill="url(#sqlc-gold)" mask="url(#sqlc-crescent)"/>
+
+  <!-- Open book -->
+  <path d="M27 64.500V91c13-3 25-2 33 4 8-6 20-7 33-4V64.500" fill="none" stroke="url(#sqlc-gold)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 66c-8-6-20-7-30-4v26c10-3 22-2 30 4Z" fill="#fffdf5"/>
+  <path d="M60 66c8-6 20-7 30-4v26c-10-3-22-2-30 4Z" fill="#f6f0dd"/>
+  <path d="M60 66v26" stroke="url(#sqlc-gold)" stroke-width="1.300" stroke-linecap="round"/>
+  <g fill="none" stroke="#17694f" stroke-opacity="0.450" stroke-width="1.100" stroke-linecap="round">
+    <path d="M35.500 68.500c7-1.500 14-.500 19.500 2.500"/>
+    <path d="M35.500 74.500c7-1.500 14-.500 19.500 2.500"/>
+    <path d="M35.500 80.500c7-1.500 14-.500 19.500 2.500"/>
+    <path d="M84.500 68.500c-7-1.500-14-.500-19.500 2.500"/>
+    <path d="M84.500 74.500c-7-1.500-14-.500-19.500 2.500"/>
+    <path d="M84.500 80.500c-7-1.500-14-.500-19.500 2.500"/>
+  </g>
+</svg>

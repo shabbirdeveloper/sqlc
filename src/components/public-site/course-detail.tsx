@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { CourseShareButton } from "@/components/public-site/course-share-button";
+import { BreadcrumbTrail } from "@/components/public-site/seo-structured-data";
 import {
   Accordion,
   AccordionContent,
@@ -32,7 +33,19 @@ const sectionLinks = [
   ["curriculum", "Curriculum"],
 ] as const;
 
-export function CourseDetail({ course, locale, copy }: { course: Course; locale: Locale; copy: PublicCopy }) {
+export function CourseDetail({
+  course,
+  locale,
+  copy,
+  breadcrumbs,
+  relatedCourses,
+}: {
+  course: Course;
+  locale: Locale;
+  copy: PublicCopy;
+  breadcrumbs: readonly { name: string; href: string }[];
+  relatedCourses: Pick<Course, "slug" | "title">[];
+}) {
   const facts = [
     { icon: UsersIcon, label: course.ageGroup },
     { icon: MonitorPlayIcon, label: course.classType },
@@ -45,13 +58,7 @@ export function CourseDetail({ course, locale, copy }: { course: Course; locale:
       <section className="public-page-hero-pattern relative overflow-hidden border-b border-sidebar-border text-sidebar-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(25rem,0.86fr)] lg:px-8 lg:py-20">
           <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="mb-7 flex flex-wrap items-center gap-2 text-sm text-sidebar-foreground/65">
-              <Link href={`/${locale}`}>Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href={`/${locale}/courses`}>Courses</Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-sidebar-foreground">{course.title}</span>
-            </nav>
+            <BreadcrumbTrail items={breadcrumbs} className="mb-7 text-sidebar-foreground/75" />
             <div className="mb-5 flex flex-wrap gap-2">
               <Badge variant="secondary">{course.category}</Badge>
               <Badge variant="outline" className="border-sidebar-border text-sidebar-foreground">{course.level}</Badge>
@@ -60,7 +67,7 @@ export function CourseDetail({ course, locale, copy }: { course: Course; locale:
             <p className="mt-6 max-w-2xl text-base leading-7 text-sidebar-foreground/75 sm:text-lg sm:leading-8">{course.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button size="lg" variant="secondary" asChild>
-                <Link href={`/${locale}/free-trial?course=${course.slug}`}>
+                <Link href={`/${locale}/free-trial?course=${course.slug}`} data-conversion="course_trial_click">
                   {copy.labels.bookCourseTrial}
                   <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
                 </Link>
@@ -74,7 +81,7 @@ export function CourseDetail({ course, locale, copy }: { course: Course; locale:
             </div>
           </div>
           <div data-premium-hover="media" className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-sidebar-border bg-sidebar-accent shadow-2xl shadow-black/25">
-            <Image src={course.coverImage} alt={`${course.title} live online course`} fill priority sizes="(min-width: 1024px) 42vw, 100vw" className={course.coverImage.includes("quran-trial-art") ? "object-contain p-8" : "object-cover"} />
+            <Image src={course.coverImage} alt={`${course.title} live online course`} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 42vw, 100vw" className={course.coverImage.includes("quran-trial-art") ? "object-contain p-8" : "object-cover"} />
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-primary to-gold" />
           </div>
         </div>
@@ -189,6 +196,36 @@ export function CourseDetail({ course, locale, copy }: { course: Course; locale:
         </Card>
       </section>
 
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 className="font-heading text-2xl font-semibold">Questions before you book</h2>
+          <dl className="mt-5 grid gap-5 leading-7">
+            <div>
+              <dt className="font-semibold">What is the class format?</dt>
+              <dd className="mt-1 text-muted-foreground">{course.classType} online lessons, {course.duration} per lesson.</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">How do I know where to start?</dt>
+              <dd className="mt-1 text-muted-foreground">
+                Use the free trial to talk through your goals and current level with a teacher. See <Link className="underline underline-offset-4" href={`/${locale}/how-it-works`}>how online lessons work</Link>.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        {relatedCourses.length > 0 ? (
+          <div>
+            <h2 className="font-heading text-2xl font-semibold">Related courses</h2>
+            <ul className="mt-5 grid gap-3">
+              {relatedCourses.map(({ slug, title }) => (
+                <li key={slug}>
+                  <Link className="text-primary underline underline-offset-4" href={`/${locale}/courses/${slug}`}>{title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </section>
+
       <section className="public-page-hero-pattern border-y border-sidebar-border text-sidebar-foreground">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-16">
           <div>
@@ -196,7 +233,7 @@ export function CourseDetail({ course, locale, copy }: { course: Course; locale:
             <p className="mt-3 max-w-2xl text-sidebar-foreground/70">Meet a suitable teacher, discuss your goals, and experience a live lesson before choosing your learning plan.</p>
           </div>
           <Button size="lg" variant="secondary" asChild>
-            <Link href={`/${locale}/free-trial?course=${course.slug}`}>{copy.labels.bookCourseTrial}<ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" /></Link>
+            <Link href={`/${locale}/free-trial?course=${course.slug}`} data-conversion="course_trial_click">{copy.labels.bookCourseTrial}<ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" /></Link>
           </Button>
         </div>
       </section>

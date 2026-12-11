@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { UserRoundSearchIcon } from "lucide-react";
 import { notFound } from "next/navigation";
-
 import { PublicPageHero } from "@/components/public-site/public-page-hero";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +10,9 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { getPublicCopy } from "@/content/public-pages";
 import { isLocale } from "@/i18n/config";
 import { getPublicTeachers } from "@/server/repositories/public-site-repository";
+import { metadataForPublicPage } from "@/content/public-seo";
+
+export const generateMetadata = metadataForPublicPage("teachers");
 
 export default async function TeachersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params; if (!isLocale(locale)) notFound(); const copy = getPublicCopy(locale); const teachers = await getPublicTeachers();

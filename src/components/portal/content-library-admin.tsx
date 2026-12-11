@@ -25,7 +25,7 @@ const initialState: ContentLibraryActionState = {};
 type BlogDraft = Pick<BlogPost, "locale" | "slug" | "title" | "excerpt" | "body" | "category" | "cover_image_url" | "cover_image_alt" | "author_name" | "reading_time_minutes" | "is_featured" | "is_published" | "display_order"> & { id: string | null };
 type GalleryDraft = Pick<GalleryItem, "locale" | "title" | "caption" | "category" | "image_url" | "image_alt" | "is_featured" | "is_published" | "display_order"> & { id: string | null };
 
-function newBlog(): BlogDraft { return { id: null, locale: "en", slug: "", title: "", excerpt: "", body: "", category: "Quran studies", cover_image_url: "/images/shia-taleem-hero-learning.png", cover_image_alt: "", author_name: "SHIA TALEEM Academic Team", reading_time_minutes: 4, is_featured: false, is_published: false, display_order: 10 }; }
+function newBlog(): BlogDraft { return { id: null, locale: "en", slug: "", title: "", excerpt: "", body: "", category: "Quran studies", cover_image_url: "/images/shia-taleem-hero-learning.png", cover_image_alt: "", author_name: "Shia Quran Learning Center Academic Team", reading_time_minutes: 4, is_featured: false, is_published: false, display_order: 10 }; }
 function newGallery(): GalleryDraft { return { id: null, locale: "en", title: "", caption: "", category: "Live lessons", image_url: "/images/shia-taleem-hero-learning.png", image_alt: "", is_featured: false, is_published: false, display_order: 10 }; }
 
 function ContentHeading({ kind, onCreate }: { kind: "blog" | "gallery"; onCreate: () => void }) {

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const noIndexHeaders = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
@@ -30,6 +32,14 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/:locale(en|ur|ar|fa)/:section(admin|student|teacher|parent|staff|auth|login|forgot-password|update-password|unauthorized)/:path*",
+        headers: noIndexHeaders,
+      },
+      { source: "/api/:path*", headers: noIndexHeaders },
+      ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+        ? [{ source: "/:path*", headers: noIndexHeaders }]
+        : []),
     ];
   },
 };

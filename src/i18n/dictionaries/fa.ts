@@ -107,7 +107,7 @@ const fa: Dictionary = {
     viewPricing: "بررسی برنامه شما",
     trialTitle: "با یک جلسه آزمایشی زنده آغاز کنید.",
     trialDescription: "با استاد مناسب آشنا شوید، شیوه کلاس را تجربه کنید و درباره برنامه‌ای عملی گفت‌وگو کنید.",
-    safetyTitle: "چرا خانواده‌ها SHIA TALEEM را انتخاب می‌کنند",
+    safetyTitle: "چرا خانواده‌ها Shia Quran Learning Center را انتخاب می‌کنند",
     safetyDescription: "تجربه‌ای متمرکز که بر دانش‌آموز، خانواده و پیشرفت پایدار بنا شده است.",
     safetyItems: [
       { title: "یادگیری شخصی", description: "جلسات با سطح، سرعت و اهداف دانش‌آموز هماهنگ می‌شوند." },

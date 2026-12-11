@@ -3,22 +3,18 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   BookOpenCheckIcon,
-  CalendarCheckIcon,
   HeartHandshakeIcon,
-  MessageCircleMoreIcon,
-  MonitorPlayIcon,
   UserRoundCheckIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
-import type { Dictionary } from "@/i18n/types";
 
 const copy = {
   en: {
     aboutTitle: "Authentic learning, thoughtfully built for today’s families",
     aboutDescription:
-      "SHIA TALEEM connects children, adults, and families with structured Quran and Islamic education rooted in the teachings of the Ahlul Bayt (A.S.).",
+      "Shia Quran Learning Center connects children, adults, and families with structured Quran and Islamic education rooted in the teachings of the Ahlul Bayt (A.S.).",
     aboutSupport:
       "Live one-to-one lessons combine qualified teachers, flexible international scheduling, and a clear learning path that respects every student’s pace.",
     aboutAction: "Discover our story",
@@ -27,14 +23,11 @@ const copy = {
       "Qualified male and female teachers",
       "Personal learning for every age",
     ],
-    howDescription:
-      "A simple, supported journey from your first enquiry to confident, consistent learning.",
-    howAction: "See how it works",
   },
   ur: {
     aboutTitle: "مستند تعلیم، آج کے خاندانوں کے لیے سوچ سمجھ کر تیار کی گئی",
     aboutDescription:
-      "SHIA TALEEM بچوں، بڑوں اور خاندانوں کو اہلِ بیتؑ کی تعلیمات پر مبنی منظم قرآن اور اسلامی تعلیم سے جوڑتا ہے۔",
+      "Shia Quran Learning Center بچوں، بڑوں اور خاندانوں کو اہلِ بیتؑ کی تعلیمات پر مبنی منظم قرآن اور اسلامی تعلیم سے جوڑتا ہے۔",
     aboutSupport:
       "براہِ راست انفرادی اسباق میں قابل اساتذہ، بین الاقوامی اوقات کی سہولت اور ہر طالب علم کی رفتار کے مطابق واضح تعلیمی راستہ شامل ہے۔",
     aboutAction: "ہماری کہانی جانیں",
@@ -43,14 +36,11 @@ const copy = {
       "قابل مرد و خواتین اساتذہ",
       "ہر عمر کے لیے ذاتی تعلیم",
     ],
-    howDescription:
-      "پہلی درخواست سے بااعتماد اور مستقل تعلیم تک ایک سادہ اور معاون سفر۔",
-    howAction: "طریقۂ کار دیکھیں",
   },
   ar: {
     aboutTitle: "تعليم أصيل صُمم بعناية لعائلات اليوم",
     aboutDescription:
-      "تربط SHIA TALEEM الأطفال والبالغين والعائلات بتعليم منظم للقرآن والدراسات الإسلامية مستند إلى تعاليم أهل البيت (ع).",
+      "تربط Shia Quran Learning Center الأطفال والبالغين والعائلات بتعليم منظم للقرآن والدراسات الإسلامية مستند إلى تعاليم أهل البيت (ع).",
     aboutSupport:
       "تجمع الدروس الفردية المباشرة بين المعلمين المؤهلين والمواعيد الدولية المرنة ومسار واضح يراعي وتيرة كل طالب.",
     aboutAction: "تعرّف على قصتنا",
@@ -59,14 +49,11 @@ const copy = {
       "معلمون ومعلمات مؤهلون",
       "تعلم شخصي لجميع الأعمار",
     ],
-    howDescription:
-      "رحلة بسيطة ومدعومة من أول استفسار إلى تعلم واثق ومنتظم.",
-    howAction: "اكتشف كيف نعمل",
   },
   fa: {
     aboutTitle: "آموزش اصیل، با طراحی سنجیده برای خانواده‌های امروز",
     aboutDescription:
-      "SHIA TALEEM کودکان، بزرگسالان و خانواده‌ها را به آموزش منظم قرآن و معارف اسلامی بر پایه تعالیم اهل بیت (ع) پیوند می‌دهد.",
+      "Shia Quran Learning Center کودکان، بزرگسالان و خانواده‌ها را به آموزش منظم قرآن و معارف اسلامی بر پایه تعالیم اهل بیت (ع) پیوند می‌دهد.",
     aboutSupport:
       "کلاس‌های زنده و خصوصی، استادان شایسته، زمان‌بندی منعطف بین‌المللی و مسیری روشن متناسب با سرعت هر دانش‌آموز را کنار هم قرار می‌دهد.",
     aboutAction: "با داستان ما آشنا شوید",
@@ -75,9 +62,6 @@ const copy = {
       "استادان زن و مرد شایسته",
       "یادگیری شخصی برای همه سنین",
     ],
-    howDescription:
-      "مسیری ساده و همراه، از نخستین درخواست تا یادگیری مطمئن و پیوسته.",
-    howAction: "نحوه کار را ببینید",
   },
 } satisfies Record<
   Locale,
@@ -87,21 +71,11 @@ const copy = {
     aboutSupport: string;
     aboutAction: string;
     principles: string[];
-    howDescription: string;
-    howAction: string;
   }
 >;
 
 const principleIcons = [BookOpenCheckIcon, UserRoundCheckIcon, HeartHandshakeIcon] as const;
-const stepIcons = [MessageCircleMoreIcon, MonitorPlayIcon, CalendarCheckIcon] as const;
-
-export function HomeAboutHow({
-  locale,
-  dictionary,
-}: {
-  locale: Locale;
-  dictionary: Dictionary;
-}) {
+export function HomeAboutHow({ locale }: { locale: Locale }) {
   const sectionCopy = copy[locale];
 
   return (
@@ -162,58 +136,6 @@ export function HomeAboutHow({
               </Link>
             </Button>
           </div>
-        </div>
-      </section>
-
-      <section className="public-page-hero-pattern border-b border-sidebar-border py-20 text-sidebar-foreground sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-3xl">
-              <h2 className="font-heading text-3xl font-semibold tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-                {dictionary.home.howItWorksTitle}
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-sidebar-foreground/70">
-                {sectionCopy.howDescription}
-              </p>
-            </div>
-            <Button variant="secondary" size="lg" className="w-fit" asChild>
-              <Link href={`/${locale}/how-it-works`}>
-                {sectionCopy.howAction}
-                <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
-              </Link>
-            </Button>
-          </div>
-
-          <ol className="mt-12 grid border-y border-sidebar-border md:grid-cols-3">
-            {dictionary.home.steps.map((step, index) => {
-              const Icon = stepIcons[index] ?? CalendarCheckIcon;
-              return (
-                <li
-                  key={step.title}
-                  data-premium-hover="surface"
-                  className="group relative border-b border-sidebar-border py-8 last:border-b-0 md:border-b-0 md:border-e md:px-8 md:first:ps-0 md:last:border-e-0 md:last:pe-0"
-                >
-                  <div className="flex items-center justify-between gap-5">
-                    <span className="font-heading text-sm font-semibold text-gold">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      data-hover-icon
-                      className="flex size-11 items-center justify-center rounded-full border border-sidebar-border bg-sidebar/70 text-gold"
-                    >
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <h3 className="mt-8 font-heading text-xl font-semibold tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 max-w-sm text-sm leading-7 text-sidebar-foreground/65">
-                    {step.description}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
         </div>
       </section>
     </>

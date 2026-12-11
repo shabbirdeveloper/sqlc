@@ -7,13 +7,17 @@ import { HomeHero } from "@/components/public-site/home-hero";
 import { HomeLearning } from "@/components/public-site/home-learning";
 import { HomeSocialConnect } from "@/components/public-site/home-social-connect";
 import { HomeTrust } from "@/components/public-site/home-trust";
-import { isLocale } from "@/i18n/config";
+import { academyOrganization, JsonLd } from "@/components/public-site/seo-structured-data";
+import { metadataForPublicPage } from "@/content/public-seo";
+import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { siteName, siteUrl } from "@/lib/seo";
 import {
   getPublicBlogPosts,
   getPublicGalleryItems,
 } from "@/server/repositories/content-library-repository";
-import { getPublicPricingData } from "@/server/repositories/pricing-repository";
+
+export const generateMetadata = metadataForPublicPage("home");
 
 export default async function HomePage({
   params,
@@ -26,23 +30,43 @@ export default async function HomePage({
     notFound();
   }
 
-  const [dictionary, pricing, posts, gallery] = await Promise.all([
+  const [dictionary, posts, gallery] = await Promise.all([
     getDictionary(localeValue),
-    getPublicPricingData(),
     getPublicBlogPosts(localeValue),
     getPublicGalleryItems(localeValue),
   ]);
 
   return (
     <main id="main-content" data-home-page className="overflow-x-clip">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          academyOrganization(),
+          {
+            "@type": "WebSite",
+            "@id": siteUrl("/#website"),
+            url: siteUrl("/"),
+            name: siteName,
+            inLanguage: locales,
+            publisher: { "@id": siteUrl("/#organization") },
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: dictionary.home.faqs.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
+        ],
+      }} />
       <HomeHero locale={localeValue} dictionary={dictionary} />
       <HomeLearning locale={localeValue} dictionary={dictionary} />
       <HomeTrust locale={localeValue} dictionary={dictionary} />
       <HomeFaq locale={localeValue} dictionary={dictionary} />
-      <HomeAboutHow locale={localeValue} dictionary={dictionary} />
+      <HomeAboutHow locale={localeValue} />
       <HomeDiscoverySections
         locale={localeValue}
-        pricing={pricing}
         posts={posts}
         gallery={gallery}
       />

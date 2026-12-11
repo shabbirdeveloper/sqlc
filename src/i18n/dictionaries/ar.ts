@@ -107,7 +107,7 @@ const ar: Dictionary = {
     viewPricing: "ناقش خطتك",
     trialTitle: "ابدأ بدرس تجريبي مباشر.",
     trialDescription: "تعرّف إلى معلم مناسب، وجرّب أسلوب الدرس، وناقش خطة تعليم عملية.",
-    safetyTitle: "لماذا تختار العائلات SHIA TALEEM",
+    safetyTitle: "لماذا تختار العائلات Shia Quran Learning Center",
     safetyDescription: "تجربة تعليمية مركزة صُمّمت حول الطالب والأسرة والتقدّم المستمر.",
     safetyItems: [
       { title: "تعلّم شخصي", description: "تستجيب الدروس لمستوى الطالب وسرعته وأهدافه." },

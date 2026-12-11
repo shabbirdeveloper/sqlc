@@ -2,7 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 
-import type { Locale } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
+import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export type BlogPost = {
@@ -53,7 +54,7 @@ const fallbackPosts: Omit<BlogPost, "locale">[] = [
     category: "Learning guidance",
     cover_image_url: "/images/shia-taleem-hero-learning.png",
     cover_image_alt: "A student learning the Quran online from home",
-    author_name: "SHIA TALEEM Academic Team",
+    author_name: "Shia Quran Learning Center Academic Team",
     reading_time_minutes: 4,
     is_featured: true,
     is_published: true,
@@ -72,7 +73,7 @@ const fallbackPosts: Omit<BlogPost, "locale">[] = [
     category: "Getting started",
     cover_image_url: "/images/hero-online-class.png",
     cover_image_alt: "A learner preparing for an online Quran lesson",
-    author_name: "SHIA TALEEM Student Support",
+    author_name: "Shia Quran Learning Center Student Support",
     reading_time_minutes: 3,
     is_featured: false,
     is_published: true,
@@ -91,7 +92,7 @@ const fallbackPosts: Omit<BlogPost, "locale">[] = [
     category: "Quran studies",
     cover_image_url: "/images/quran-trial-art.png",
     cover_image_alt: "An open Quran prepared for a guided lesson",
-    author_name: "SHIA TALEEM Academic Team",
+    author_name: "Shia Quran Learning Center Academic Team",
     reading_time_minutes: 5,
     is_featured: false,
     is_published: true,
@@ -117,7 +118,7 @@ const farsiPostCopy: Record<string, Pick<BlogPost, "title" | "excerpt" | "body" 
     body: "یک برنامه معنادار قرآنی با استمرار آغاز می‌شود، نه با فشار. زمانی آرام و قابل تکرار انتخاب کنید، فضای یادگیری را آماده سازید و با هدفی واقع‌بینانه شروع کنید.\n\nجلسات کوتاه و متمرکز معمولاً عادت‌های قوی‌تری از کلاس‌های طولانی و پراکنده می‌سازند. استاد دلسوز به دانش‌آموز کمک می‌کند روخوانی، اصلاح، فهم و مرور را بدون خستگی متعادل کند.\n\nخانواده با تشویق تلاش، گوش دادن صبورانه و حفظ برنامه منظم می‌تواند از پیشرفت حمایت کند. این گام‌های کوچک به‌تدریج اعتماد و پیوندی ماندگار با قرآن می‌سازند.",
     category: "راهنمای یادگیری",
     cover_image_alt: "دانش‌آموز در حال یادگیری آنلاین قرآن از خانه",
-    author_name: "گروه آموزشی SHIA TALEEM",
+    author_name: "گروه آموزشی Shia Quran Learning Center",
   },
   "prepare-for-your-first-online-quran-lesson": {
     title: "چگونه برای نخستین کلاس آنلاین قرآن آماده شویم",
@@ -125,7 +126,7 @@ const farsiPostCopy: Record<string, Pick<BlogPost, "title" | "excerpt" | "body" 
     body: "نخستین جلسه فرصتی است تا استاد سطح فعلی، هدف‌ها و سرعت مناسب شما را بشناسد. پیش از شروع، قرآن، دفتر یادداشت و دستگاهی مطمئن آماده کنید.\n\nدر محیطی آرام با نور مناسب بنشینید و میکروفن را آزمایش کنید. نگران اشتباه‌ها نباشید؛ این جلسه برای یافتن بهترین نقطه شروع و ساختن برنامه‌ای متناسب با شماست.\n\nپس از کلاس، یک هدف کوچک برای تمرین بنویسید و زمان جلسه بعد را تأیید کنید. شروع روشن، پیشرفت منظم را آسان‌تر می‌کند.",
     category: "شروع یادگیری",
     cover_image_alt: "دانش‌آموز در حال آماده شدن برای کلاس آنلاین قرآن",
-    author_name: "پشتیبانی دانش‌آموزان SHIA TALEEM",
+    author_name: "پشتیبانی دانش‌آموزان Shia Quran Learning Center",
   },
   "tajweed-with-confidence": {
     title: "یادگیری تجوید با اعتماد و صبر",
@@ -133,7 +134,7 @@ const farsiPostCopy: Record<string, Pick<BlogPost, "title" | "excerpt" | "body" 
     body: "تجوید زمانی آسان‌تر می‌شود که هر قاعده با تلاوت واقعی پیوند داشته باشد. به‌جای حفظ همه‌چیز در یک مرحله، بهتر است گوش دهید، تکرار کنید و هر بار یک اصل را به کار ببرید.\n\nاصلاح صبورانه ضروری است. استاد باید تغییر را توضیح دهد، صدا را روشن اجرا کند و فرصت کافی برای تکرار بدهد. مرور منظم نیز تلاش آگاهانه را به عادت طبیعی تلاوت تبدیل می‌کند.\n\nپیشرفت ممکن است تدریجی باشد، اما تلفظ درست هر حرف ارزشمند است. استمرار و دلگرمی به دانش‌آموز کمک می‌کند با دقت و اطمینان تلاوت کند.",
     category: "مطالعات قرآن",
     cover_image_alt: "قرآن باز برای یک جلسه آموزشی هدایت‌شده",
-    author_name: "گروه آموزشی SHIA TALEEM",
+    author_name: "گروه آموزشی Shia Quran Learning Center",
   },
 };
 
@@ -148,18 +149,65 @@ const blogColumns = "id,locale,slug,title,excerpt,body,category,cover_image_url,
 const galleryColumns = "id,locale,title,caption,category,image_url,image_alt,is_featured,is_published,published_at,display_order,deleted_at,created_at,updated_at";
 
 function localizedPosts(locale: Locale): BlogPost[] {
-  return fallbackPosts.map((post) => ({ ...post, ...(locale === "fa" ? farsiPostCopy[post.slug] : {}), locale }));
+  const contentLocale = locale === "fa" ? "fa" : "en";
+  return fallbackPosts.map((post) => ({
+    ...post,
+    ...(contentLocale === "fa" ? farsiPostCopy[post.slug] : {}),
+    locale: contentLocale,
+  }));
 }
 
 function localizedGallery(locale: Locale): GalleryItem[] {
-  return fallbackGallery.map((item) => ({ ...item, ...(locale === "fa" ? farsiGalleryCopy[item.id] : {}), locale }));
+  const contentLocale = locale === "fa" ? "fa" : "en";
+  return fallbackGallery.map((item) => ({
+    ...item,
+    ...(contentLocale === "fa" ? farsiGalleryCopy[item.id] : {}),
+    locale: contentLocale,
+  }));
+}
+
+function isOriginalEnglishPost(post: BlogPost): boolean {
+  return post.locale === "en" && fallbackPosts.some(
+    (original) => original.slug === post.slug && original.body === post.body
+  );
+}
+
+const getPublishedBlogPosts = cache(async (locale: Locale): Promise<BlogPost[] | null> => {
+  const supabase = createPublicSupabaseClient();
+  if (!supabase) return null;
+
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .select(blogColumns)
+    .eq("locale", locale)
+    .eq("is_published", true)
+    .is("deleted_at", null)
+    .order("is_featured", { ascending: false })
+    .order("display_order")
+    .order("published_at", { ascending: false });
+
+  return error ? null : (data ?? []) as BlogPost[];
+});
+
+function getPostsForLocale(locale: Locale, posts: BlogPost[] | null, english: BlogPost[] | null): BlogPost[] {
+  if (!posts) return localizedPosts(locale);
+  if (posts.length || locale === "en") return posts;
+  if (!english) return localizedPosts(locale);
+
+  if (locale !== "fa") return english;
+
+  // Only show built-in translations of the original articles that are still public.
+  const translatedSlugs = new Set(english.filter(isOriginalEnglishPost).map((post) => post.slug));
+  const translated = localizedPosts(locale).filter((post) => translatedSlugs.has(post.slug));
+  return translated.length ? translated : english;
 }
 
 export const getPublicBlogPosts = cache(async (locale: Locale): Promise<BlogPost[]> => {
-  const supabase = await createServerSupabaseClient();
-  if (!supabase) return localizedPosts(locale);
-  const { data, error } = await supabase.from("blog_posts").select(blogColumns).eq("locale", locale).eq("is_published", true).is("deleted_at", null).order("is_featured", { ascending: false }).order("display_order").order("published_at", { ascending: false });
-  return error || !data?.length ? localizedPosts(locale) : data as BlogPost[];
+  const posts = await getPublishedBlogPosts(locale);
+  const english = locale !== "en" && posts?.length === 0
+    ? await getPublishedBlogPosts("en")
+    : null;
+  return getPostsForLocale(locale, posts, english);
 });
 
 export const getPublicBlogPost = cache(async (locale: Locale, slug: string): Promise<BlogPost | null> => {
@@ -167,12 +215,46 @@ export const getPublicBlogPost = cache(async (locale: Locale, slug: string): Pro
   return posts.find((post) => post.slug === slug) ?? null;
 });
 
+export async function getBlogAlternateLocales(post: BlogPost): Promise<readonly Locale[]> {
+  const isBuiltInTranslation = post.locale === "fa" && post.id.startsWith("fallback-");
+  if (!isBuiltInTranslation && !isOriginalEnglishPost(post)) return [];
+
+  const other = await getPublicBlogPost(isBuiltInTranslation ? "en" : "fa", post.slug);
+  if (!other) return [];
+
+  const matches = isBuiltInTranslation
+    ? isOriginalEnglishPost(other)
+    : other.locale === "fa" && other.id.startsWith("fallback-");
+  return matches ? ["en", "fa"] : [];
+}
+
+export async function getBlogSitemapContent() {
+  const results = await Promise.all(locales.map(async (locale) => (
+    [locale, await getPublishedBlogPosts(locale)] as const
+  )));
+  const byLocale = new Map(results);
+  const posts = locales.flatMap((locale) => getPostsForLocale(
+    locale, byLocale.get(locale) ?? null, byLocale.get("en") ?? null
+  ).filter((post) => post.locale === locale));
+  return {
+    indexLocales: locales.filter((locale) => locale === "en" || posts.some((post) => post.locale === locale)),
+    posts: posts.map(({ locale, slug, updated_at }) => ({ locale, slug, lastModified: updated_at })),
+  };
+}
+
 export const getPublicGalleryItems = cache(async (locale: Locale): Promise<GalleryItem[]> => {
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   if (!supabase) return localizedGallery(locale);
   const { data, error } = await supabase.from("gallery_items").select(galleryColumns).eq("locale", locale).eq("is_published", true).is("deleted_at", null).order("is_featured", { ascending: false }).order("display_order").order("published_at", { ascending: false });
   return error || !data?.length ? localizedGallery(locale) : data as GalleryItem[];
 });
+
+export async function getGallerySitemapLocales() {
+  const galleries = await Promise.all(locales.map(getPublicGalleryItems));
+  return locales.filter((locale, index) =>
+    locale === "en" || galleries[index].some((item) => item.locale === locale)
+  );
+}
 
 export async function getAdminBlogPosts(): Promise<BlogPost[]> {
   const supabase = await createServerSupabaseClient();

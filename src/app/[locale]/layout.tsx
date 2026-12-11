@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import {
   Geist_Mono,
+  Manrope,
   Noto_Naskh_Arabic,
-  Poppins,
 } from "next/font/google";
 import { notFound } from "next/navigation";
 
@@ -13,13 +13,13 @@ import {
   isLocale,
   locales,
 } from "@/i18n/config";
+import { getSiteOrigin, siteName } from "@/lib/seo";
 
 import "../globals.css";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -37,28 +37,18 @@ const notoNaskh = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteOrigin()),
   title: {
-    default: "SHIA TALEEM",
-    template: "%s | SHIA TALEEM",
+    default: siteName,
+    template: `%s | ${siteName}`,
   },
-  description:
-    "Live online Quran and Shia Islamic education with verified teachers, flexible schedules, and family progress visibility.",
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
+  },
   icons: {
-    icon: [
-      {
-        url: "/shia-taleem-logo.png",
-        type: "image/png",
-        sizes: "1254x1254",
-      },
-    ],
-    shortcut: "/shia-taleem-logo.png",
-    apple: [
-      {
-        url: "/shia-taleem-logo.png",
-        type: "image/png",
-        sizes: "1254x1254",
-      },
-    ],
+    icon: [{ url: "/sqlc-logo.svg", type: "image/svg+xml" }],
+    shortcut: "/sqlc-logo.png",
+    apple: [{ url: "/sqlc-logo.png", type: "image/png", sizes: "512x512" }],
   },
 };
 
@@ -87,7 +77,7 @@ export default async function LocaleLayout({
       lang={localeValue}
       dir={direction}
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} ${geistMono.variable} ${notoNaskh.variable} h-full antialiased`}
+      className={`${manrope.variable} ${geistMono.variable} ${notoNaskh.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-svh flex-col">

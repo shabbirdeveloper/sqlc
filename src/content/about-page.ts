@@ -1,9 +1,9 @@
 export const aboutPageCopy = {
   hero: {
-    eyebrow: "About SHIA TALEEM",
-    title: "Welcome to Shia Taleem",
+    eyebrow: "About Shia Quran Learning Center",
+    title: "Welcome to Shia Quran Learning Center",
     description:
-      "Shia Taleem is an online Quran and Islamic education platform created to make authentic, structured, and accessible learning available to students and families around the world.",
+      "Shia Quran Learning Center is an online Quran and Islamic education platform created to make authentic, structured, and accessible learning available to students and families around the world.",
   },
   introduction: [
     "Our classes are designed for children, adults, beginners, and students who wish to strengthen their understanding of the Holy Quran and the teachings of Islam according to the school of Ahlul Bayt (A.S.).",
@@ -13,12 +13,12 @@ export const aboutPageCopy = {
     title: "A Modern Approach to Quran & Islamic Education",
     paragraphs: [
       "We believe Islamic education should combine authentic knowledge with a professional and supportive learning environment.",
-      "At Shia Taleem, students can progress step by step through structured courses in Quran reading, Tajweed, memorization, translation, Islamic studies, Fiqh, Aqaid, Akhlaq, Nahjul Balagha, Duas, and the teachings of Ahlul Bayt (A.S.).",
+      "At Shia Quran Learning Center, students can progress step by step through structured courses in Quran reading, Tajweed, memorization, translation, Islamic studies, Fiqh, Aqaid, Akhlaq, Nahjul Balagha, Duas, and the teachings of Ahlul Bayt (A.S.).",
       "Our aim is not only to help students read the Quran, but also to encourage understanding, reflection, good character, and a meaningful connection with their faith.",
     ],
   },
   reasons: {
-    title: "Why Choose Shia Taleem?",
+    title: "Why Choose Shia Quran Learning Center?",
     items: [
       {
         title: "Qualified Male & Female Teachers",
@@ -53,7 +53,7 @@ export const aboutPageCopy = {
     ],
   },
   differences: {
-    title: "What Makes Shia Taleem Different?",
+    title: "What Makes Shia Quran Learning Center Different?",
     items: [
       {
         title: "Personal Learning Plans",
@@ -73,7 +73,7 @@ export const aboutPageCopy = {
       {
         title: "Global Accessibility",
         description:
-          "Shia Taleem is designed for families living across different countries who may not have easy access to qualified Shia Quran and Islamic teachers locally.",
+          "Shia Quran Learning Center is designed for families living across different countries who may not have easy access to qualified Shia Quran and Islamic teachers locally.",
       },
     ],
   },
@@ -87,7 +87,7 @@ export const aboutPageCopy = {
   vision: {
     title: "Our Vision",
     paragraphs: [
-      "Our vision is to develop Shia Taleem into a trusted global digital platform for Quran and Islamic education.",
+      "Our vision is to develop Shia Quran Learning Center into a trusted global digital platform for Quran and Islamic education.",
       "We aspire to connect students around the world with knowledgeable teachers while building a modern learning environment that supports Quran studies, Islamic knowledge, academic progress, and lifelong spiritual learning.",
     ],
   },
@@ -95,7 +95,7 @@ export const aboutPageCopy = {
     title: "Learning Islam in the Digital Age",
     paragraphs: [
       "Technology has made it possible for students to learn directly from qualified teachers regardless of geographical distance.",
-      "With Shia Taleem, students can study from the comfort of their homes while receiving live guidance, flexible scheduling, structured lessons, and individual attention.",
+      "With Shia Quran Learning Center, students can study from the comfort of their homes while receiving live guidance, flexible scheduling, structured lessons, and individual attention.",
     ],
     actionTitle: "Begin Your Learning Journey",
     actionDescription:
@@ -123,7 +123,7 @@ export const aboutPageCopy = {
     title: "Frequently Asked Questions",
     items: [
       {
-        question: "Who can join Shia Taleem?",
+        question: "Who can join Shia Quran Learning Center?",
         answer:
           "Children, teenagers, adults, beginners, and advanced learners can join our online classes.",
       },
@@ -145,7 +145,7 @@ export const aboutPageCopy = {
       {
         question: "Can international students join?",
         answer:
-          "Yes. Shia Taleem is designed for international students and supports flexible scheduling according to different time zones.",
+          "Yes. Shia Quran Learning Center is designed for international students and supports flexible scheduling according to different time zones.",
       },
       {
         question: "What subjects can I study?",

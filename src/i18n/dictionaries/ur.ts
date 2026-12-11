@@ -107,7 +107,7 @@ const ur: Dictionary = {
     viewPricing: "اپنا منصوبہ دریافت کریں",
     trialTitle: "براہِ راست آزمائشی سبق سے آغاز کریں۔",
     trialDescription: "موزوں استاد سے ملیں، کلاس کے طریقے کا تجربہ کریں اور عملی تعلیمی منصوبے پر بات کریں۔",
-    safetyTitle: "خاندان SHIA TALEEM کیوں منتخب کرتے ہیں",
+    safetyTitle: "خاندان Shia Quran Learning Center کیوں منتخب کرتے ہیں",
     safetyDescription: "طالب علم، خاندان اور مسلسل پیش رفت کے گرد بنایا گیا توجہ سے بھرپور تعلیمی تجربہ۔",
     safetyItems: [
       { title: "ذاتی تعلیم", description: "اسباق طالب علم کی سطح، رفتار اور اہداف کے مطابق ہوتے ہیں۔" },
