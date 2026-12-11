@@ -94,7 +94,7 @@ export function HomeHeroCarousel({
 
       <div className="home-hero-sheen pointer-events-none absolute inset-y-0 z-20 w-1/3" aria-hidden="true" />
 
-      <div className="absolute inset-0 -z-20">
+      <div data-hero-media-parallax className="absolute inset-0 -z-20">
         {slides.map(({ imageAlt }, index) => {
           const media = heroMedia[index] ?? heroMedia[0];
           return (
@@ -135,7 +135,7 @@ export function HomeHeroCarousel({
         {playing ? labels.pause : labels.play}
       </button>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div data-hero-parallax className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div key={activeIndex} className="flex w-full max-w-6xl flex-col items-center gap-7 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
           <h1 className="font-heading text-[clamp(1.6rem,7vw,2.25rem)] leading-[1.12] font-extrabold tracking-[-0.04em] text-balance text-white drop-shadow-md sm:text-5xl lg:text-6xl">
             {activeSlide.title}
