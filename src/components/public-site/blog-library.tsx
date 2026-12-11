@@ -34,8 +34,8 @@ export function BlogLibrary({ locale, posts }: { locale: Locale; posts: BlogPost
         </div>
         <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
           <PostMeta post={featured} locale={locale} />
-          <h2 className="mt-5 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{featured.title}</h2>
-          <p className="mt-5 text-base leading-8 text-muted-foreground">{featured.excerpt}</p>
+          <h2 lang={featured.locale} className="mt-5 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{featured.title}</h2>
+          <p lang={featured.locale} className="mt-5 text-base leading-8 text-muted-foreground">{featured.excerpt}</p>
           <p className="mt-6 text-sm font-medium text-primary">{labels.by} {featured.author_name}</p>
           <Button asChild className="mt-7 w-fit">
             <Link href={`/${locale}/blog/${featured.slug}`}>{labels.story} <ArrowRightIcon className="rtl:rotate-180" /></Link>
@@ -50,8 +50,8 @@ export function BlogLibrary({ locale, posts }: { locale: Locale; posts: BlogPost
           </Link>
           <div className="flex flex-1 flex-col p-6">
             <PostMeta post={post} locale={locale} />
-            <h2 className="mt-4 font-heading text-2xl font-semibold leading-tight"><Link href={`/${locale}/blog/${post.slug}`} className="transition-colors hover:text-primary">{post.title}</Link></h2>
-            <p className="mt-3 flex-1 leading-7 text-muted-foreground">{post.excerpt}</p>
+            <h2 lang={post.locale} className="mt-4 font-heading text-2xl font-semibold leading-tight"><Link href={`/${locale}/blog/${post.slug}`} className="transition-colors hover:text-primary">{post.title}</Link></h2>
+            <p lang={post.locale} className="mt-3 flex-1 leading-7 text-muted-foreground">{post.excerpt}</p>
             <Link href={`/${locale}/blog/${post.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">{labels.article} <ArrowRightIcon className="size-4 rtl:rotate-180" /></Link>
           </div>
         </article>)}

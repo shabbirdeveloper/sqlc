@@ -1,38 +1,98 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeftIcon, Clock3Icon } from "lucide-react";
+import { Clock3Icon } from "lucide-react";
 import { notFound } from "next/navigation";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { ManagedContentImage } from "@/components/public-site/managed-content-image";
-import { isLocale } from "@/i18n/config";
-import { getPublicBlogPost } from "@/server/repositories/content-library-repository";
+import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
+import { Badge } from "@/components/ui/badge";
+import { getTextDirection, isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { publicMetadata, shareImageUrl, siteUrl } from "@/lib/seo";
+import { getBlogAlternateLocales, getPublicBlogPost } from "@/server/repositories/content-library-repository";
 
-const labels = { en: { back: "Back to the journal", minutes: "min read", by: "By" }, ur: { back: "جرنل پر واپس جائیں", minutes: "منٹ مطالعہ", by: "تحریر" }, ar: { back: "العودة إلى المجلة", minutes: "دقائق قراءة", by: "بقلم" }, fa: { back: "بازگشت به مجله", minutes: "دقیقه مطالعه", by: "نویسنده" } } as const;
+const labels = {
+  en: { minutes: "min read", by: "By" },
+  ur: { minutes: "منٹ مطالعہ", by: "تحریر" },
+  ar: { minutes: "دقائق قراءة", by: "بقلم" },
+  fa: { minutes: "دقیقه مطالعه", by: "نویسنده" },
+} as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
-  const { locale, slug } = await params;
-  if (!isLocale(locale)) return {};
-  const post = await getPublicBlogPost(locale, slug);
-  return post ? { title: post.title, description: post.excerpt } : {};
-}
+type PostParams = { params: Promise<{ locale: string; slug: string }> };
 
-export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+async function getPagePost({ params }: PostParams) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
+
   const post = await getPublicBlogPost(locale, slug);
   if (!post) notFound();
-  const copy = labels[locale];
+
+  return { locale, post };
+}
+
+export async function generateMetadata(props: PostParams): Promise<Metadata> {
+  const { locale, post } = await getPagePost(props);
+  return publicMetadata({
+    locale: post.locale,
+    path: `/blog/${post.slug}`,
+    title: post.title,
+    description: post.excerpt,
+    alternateLocales: locale === post.locale ? await getBlogAlternateLocales(post) : [],
+    image: { url: post.cover_image_url, alt: post.cover_image_alt },
+    article: { publishedTime: post.published_at ?? undefined, modifiedTime: post.updated_at },
+  });
+}
+
+export default async function BlogPostPage(props: PostParams) {
+  const { locale, post } = await getPagePost(props);
+  const dictionary = await getDictionary(locale);
+  const copy = labels[post.locale];
+  const canonical = siteUrl(`/${post.locale}/blog/${post.slug}`);
+  const publicationDate = post.published_at
+    ? new Intl.DateTimeFormat(post.locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(post.published_at))
+    : null;
+  const breadcrumbs = [
+    { name: dictionary.common.navigation.find((item) => item.href === "")?.label ?? "Home", href: `/${locale}` },
+    { name: dictionary.common.navigation.find((item) => item.href === "/blog")?.label ?? "Blog", href: `/${locale}/blog` },
+    { name: post.title, href: `/${locale}/blog/${post.slug}` },
+  ];
+
   return <main id="main-content">
-    <article>
+    {locale === post.locale ? <JsonLd data={{
+      "@context": "https://schema.org",
+      "@graph": [
+        breadcrumbSchema(breadcrumbs),
+        {
+          "@type": "BlogPosting",
+          "@id": `${canonical}#article`,
+          url: canonical,
+          mainEntityOfPage: canonical,
+          headline: post.title,
+          description: post.excerpt,
+          inLanguage: post.locale,
+          image: [shareImageUrl(post.cover_image_url)],
+          datePublished: post.published_at ?? undefined,
+          dateModified: post.updated_at,
+          author: {
+            "@type": /shia (taleem|quran learning center)/i.test(post.author_name) ? "Organization" : "Person",
+            name: post.author_name,
+          },
+          publisher: { "@id": siteUrl("/#organization") },
+        },
+      ],
+    }} /> : null}
+    <article lang={post.locale} dir={getTextDirection(post.locale)}>
       <header className="public-page-hero-pattern border-b border-sidebar-border text-sidebar-foreground">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <Button variant="ghost" className="-ms-3 mb-7 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground" asChild><Link href={`/${locale}/blog`}><ArrowLeftIcon className="rtl:rotate-180" />{copy.back}</Link></Button>
+          <BreadcrumbTrail items={breadcrumbs} className="mb-7 text-sidebar-foreground/75" />
           <div className="flex flex-wrap items-center gap-3"><Badge className="bg-gold text-sidebar hover:bg-gold">{post.category}</Badge><span className="inline-flex items-center gap-1.5 text-sm text-sidebar-foreground/65"><Clock3Icon className="size-4" />{post.reading_time_minutes} {copy.minutes}</span></div>
           <h1 className="mt-6 max-w-4xl font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-6xl">{post.title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-sidebar-foreground/75">{post.excerpt}</p>
-          <p className="mt-7 text-sm font-medium text-gold">{copy.by} {post.author_name}</p>
+          <p className="mt-7 text-sm font-medium text-gold">
+            {copy.by} {post.author_name}
+            {publicationDate && post.published_at ? (
+              <> · <time dateTime={post.published_at}>{publicationDate}</time></>
+            ) : null}
+          </p>
         </div>
       </header>
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

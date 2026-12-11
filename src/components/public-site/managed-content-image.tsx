@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function ManagedContentImage({ src, alt, sizes, className, priority = false }: { src: string; alt: string; sizes: string; className?: string; priority?: boolean }) {
   if (src.startsWith("/")) {
-    return <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className={className} />;
+    return <Image src={src} alt={alt} fill loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} sizes={sizes} className={className} />;
   }
 
   return (

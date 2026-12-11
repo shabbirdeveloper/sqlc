@@ -94,7 +94,7 @@ const detailOverrides: Record<string, Partial<DetailCopy>> = {
     guidanceBody: "Every class gives the learner the teacher's full attention. The teacher listens to each passage, corrects recitation and Tajweed, identifies weak points, and recommends practical memorization techniques. Close guidance prevents small mistakes from becoming habits and helps the learner move forward with confidence.",
     audienceHeading: "Who should join the Quran Memorization course?",
     audienceBody: "The course welcomes complete beginners, learners returning after a break, and students who have already memorized portions of the Quran. Children, teenagers, and adults receive a curriculum matched to their pace, with realistic new-lesson and revision targets.",
-    benefitsHeading: "Benefits of Quran memorization with Shia Taleem",
+    benefitsHeading: "Benefits of Quran memorization with Shia Quran Learning Center",
     benefits: [
       "Supportive teaching, encouragement, and regular revision sessions",
       "Integration of Shia duas, manners, and the ethics of the Ahlulbayt (a)",
@@ -207,11 +207,11 @@ export function courseFromDatabaseRow(row: Record<string, unknown>): Course | nu
 
 const en = {
   hero: {
-    courses: ["Course marketplace", "Find the right learning path", "Explore structured Quran and Islamic studies programs for children, teens, and adults."],
+    courses: ["Course catalog", "Online Quran and Shia Islamic Studies Courses", "Explore Quran reading, Tajweed, memorization and Shia Islamic studies courses for children, teens and adults."],
     teachers: ["Teacher marketplace", "Learn with carefully reviewed tutors", "Search approved public profiles by subject, language, learner age, and availability."],
-    how: ["Simple and supported", "How SHIA TALEEM works", "A clear journey from your first enquiry to consistent, visible learning."],
+    how: ["Simple and supported", "How Shia Quran Learning Center works", "A clear journey from your first enquiry to consistent, visible learning."],
     pricing: ["Flexible learning plans", "Choose a rhythm that works", "Begin with a trial, then confirm a monthly plan around your goals and weekly schedule."],
-    contact: ["We are here to help", "Contact SHIA TALEEM", "Ask about courses, admissions, scheduling, safeguarding, or your academy account."],
+    contact: ["We are here to help", "Contact Shia Quran Learning Center", "Ask about courses, admissions, scheduling, safeguarding, or your academy account."],
     tutor: ["Teach with purpose", "Apply to become a tutor", "Share your experience and availability. Every application is privately reviewed before any profile is published."],
     trial: ["Your first step", "Book a free live trial", "Tell us about the learner and we will arrange a suitable teacher, time, and starting level."],
   },
@@ -234,13 +234,15 @@ const ur: PublicCopy = {
   hero: {
     courses: ["کورس مارکیٹ", "اپنے لیے درست تعلیمی راستہ تلاش کریں", "بچوں، نوجوانوں اور بڑوں کے لیے منظم قرآن اور اسلامیات کے پروگرام دیکھیں۔"],
     teachers: ["اساتذہ", "جانچ شدہ اساتذہ کے ساتھ سیکھیں", "مضمون، زبان، عمر اور دستیابی کے مطابق منظور شدہ پروفائل تلاش کریں۔"],
-    how: ["سادہ اور معاون", "SHIA TALEEM کیسے کام کرتا ہے", "پہلی درخواست سے باقاعدہ تعلیم اور واضح پیش رفت تک ایک صاف سفر۔"],
+    how: ["سادہ اور معاون", "Shia Quran Learning Center کیسے کام کرتا ہے", "پہلی درخواست سے باقاعدہ تعلیم اور واضح پیش رفت تک ایک صاف سفر۔"],
     pricing: ["لچکدار تعلیمی منصوبے", "اپنے لیے موزوں رفتار چنیں", "آزمائشی سبق سے آغاز کریں، پھر اہداف اور ہفتہ وار وقت کے مطابق ماہانہ منصوبہ طے کریں۔"],
-    contact: ["ہم مدد کے لیے حاضر ہیں", "SHIA TALEEM سے رابطہ", "کورسز، داخلہ، اوقات، حفاظت یا اکاؤنٹ کے بارے میں سوال کریں۔"],
+    contact: ["ہم مدد کے لیے حاضر ہیں", "Shia Quran Learning Center سے رابطہ", "کورسز، داخلہ، اوقات، حفاظت یا اکاؤنٹ کے بارے میں سوال کریں۔"],
     tutor: ["مقصد کے ساتھ پڑھائیں", "استاد بننے کے لیے درخواست دیں", "اپنا تجربہ اور دستیابی بتائیں۔ ہر درخواست کی اشاعت سے پہلے نجی جانچ ہوتی ہے۔"],
     trial: ["پہلا قدم", "مفت براہ راست آزمائشی سبق بک کریں", "طالب علم کے بارے میں بتائیں، ہم موزوں استاد، وقت اور ابتدائی سطح طے کریں گے۔"],
   },
   labels: { ...en.labels, search: "کورس تلاش کریں", clear: "فلٹر ختم کریں", viewCourse: "کورس دیکھیں", all: "تمام", submit: "درخواست جمع کریں", submitting: "جمع ہو رہی ہے…", success: "درخواست موصول ہوگئی", reference: "آپ کا حوالہ نمبر ہے", error: "درخواست محفوظ نہیں ہوسکی۔ دوبارہ کوشش کریں۔", noTeachers: "ابھی کوئی عوامی استاد پروفائل نہیں", noTeachersDescription: "پروفائل صرف اکیڈمی کی تصدیق اور منظوری کے بعد دکھائے جاتے ہیں۔", customQuote: "آزمائشی سبق کے بعد تصدیق", choosePlan: "آزمائشی سبق بک کریں" },
+  howLearner: ["طالب علم کے تعلیمی اہداف بتائیں", "کورس منتخب کریں یا رہنمائی مانگیں", "اپنے لیے موزوں اوقات بتائیں", "مناسب استاد سے ملیں", "براہِ راست آزمائشی سبق لیں", "تجویز کردہ تعلیمی منصوبہ دیکھیں", "ہفتہ وار کلاسز کی تصدیق کریں", "مشق اور استاد کی رہنمائی سے سیکھیں", "اپنی پیش رفت اور اگلے اہداف پر نظر رکھیں"],
+  howTutor: ["اپنی نجی درخواست جمع کریں", "شناخت اور تعلیمی اسناد فراہم کریں", "اکیڈمی کا جائزہ مکمل کریں", "مضامین اور طلبہ کی عمر پر بات کریں", "نمونہ سبق پیش کریں", "پیشہ ورانہ اصولوں سے اتفاق کریں", "دستیاب اوقات کی تصدیق کریں", "موزوں طلبہ کے ساتھ تدریس کی منظوری حاصل کریں", "تدریس کریں اور پیش رفت کی رپورٹ دیں"],
 };
 
 const ar: PublicCopy = {
@@ -248,13 +250,15 @@ const ar: PublicCopy = {
   hero: {
     courses: ["سوق الدورات", "اعثر على مسار التعلم المناسب", "استكشف برامج منظمة للقرآن والدراسات الإسلامية للأطفال واليافعين والبالغين."],
     teachers: ["المعلمون", "تعلّم مع معلمين تمت مراجعتهم بعناية", "ابحث في الملفات المعتمدة حسب المادة واللغة والعمر والتوفر."],
-    how: ["بسيط ومدعوم", "كيف تعمل SHIA TALEEM", "رحلة واضحة من أول استفسار إلى تعلم منتظم وتقدم ظاهر."],
+    how: ["بسيط ومدعوم", "كيف تعمل Shia Quran Learning Center", "رحلة واضحة من أول استفسار إلى تعلم منتظم وتقدم ظاهر."],
     pricing: ["خطط تعلم مرنة", "اختر الإيقاع المناسب", "ابدأ بحصة تجريبية ثم أكد خطة شهرية حسب أهدافك وجدولك الأسبوعي."],
-    contact: ["نحن هنا للمساعدة", "تواصل مع SHIA TALEEM", "اسأل عن الدورات أو القبول أو المواعيد أو حماية الطلاب أو الحساب."],
+    contact: ["نحن هنا للمساعدة", "تواصل مع Shia Quran Learning Center", "اسأل عن الدورات أو القبول أو المواعيد أو حماية الطلاب أو الحساب."],
     tutor: ["علّم بهدف", "قدّم طلبًا لتصبح معلماً", "شارك خبرتك وتوفرك. تتم مراجعة كل طلب بشكل خاص قبل نشر أي ملف."],
     trial: ["خطوتك الأولى", "احجز حصة تجريبية مباشرة مجانية", "أخبرنا عن الطالب وسنرتب معلماً ووقتاً ومستوى بداية مناسباً."],
   },
   labels: { ...en.labels, search: "ابحث في الدورات", clear: "مسح المرشحات", viewCourse: "عرض الدورة", all: "الكل", submit: "إرسال الطلب", submitting: "جارٍ الإرسال…", success: "تم استلام الطلب", reference: "رقم المرجع هو", error: "تعذر حفظ الطلب. يرجى المحاولة مرة أخرى.", noTeachers: "لا توجد ملفات معلمين عامة بعد", noTeachersDescription: "تظهر الملفات فقط بعد تحقق الأكاديمية والموافقة على النشر.", customQuote: "يؤكد بعد الحصة التجريبية", choosePlan: "احجز حصة تجريبية" },
+  howLearner: ["شارك أهداف الطالب", "اختر دورة أو اطلب الإرشاد", "أخبرنا بالمواعيد التي تناسبك", "تعرّف إلى معلّم مناسب", "احضر حصة تجريبية مباشرة", "راجع خطة التعلّم المقترحة", "أكّد جدول حصصك الأسبوعية", "تعلّم بالممارسة وملاحظات المعلّم", "تابع تقدّمك وأهدافك المقبلة"],
+  howTutor: ["أرسل طلبك الخاص", "قدّم وثائق الهوية والمؤهلات", "أكمل تقييم الأكاديمية", "ناقش المواد والفئات العمرية المناسبة", "قدّم حصةً نموذجية", "وافق على المعايير المهنية", "أكّد أوقات توفّرك", "تعرّف إلى الطلاب المناسبين بعد الموافقة", "درّس وقدّم تقارير عن تقدّم الطلاب"],
 };
 
 const fa: PublicCopy = {
@@ -262,9 +266,9 @@ const fa: PublicCopy = {
   hero: {
     courses: ["فهرست دوره‌ها", "مسیر آموزشی مناسب را پیدا کنید", "دوره‌های منظم قرآن و معارف اسلامی را برای کودکان، نوجوانان و بزرگسالان بررسی کنید."],
     teachers: ["اساتید", "با اساتید ارزیابی‌شده بیاموزید", "پروفایل‌های تأییدشده را بر اساس موضوع، زبان، سن دانش‌آموز و زمان آزاد جست‌وجو کنید."],
-    how: ["ساده و همراه", "SHIA TALEEM چگونه کار می‌کند", "مسیری روشن از نخستین درخواست تا یادگیری منظم و پیشرفت قابل مشاهده."],
+    how: ["ساده و همراه", "Shia Quran Learning Center چگونه کار می‌کند", "مسیری روشن از نخستین درخواست تا یادگیری منظم و پیشرفت قابل مشاهده."],
     pricing: ["برنامه‌های آموزشی منعطف", "ریتم مناسب خود را انتخاب کنید", "با جلسه آزمایشی آغاز کنید و سپس برنامه ماهانه را بر اساس اهداف و زمان‌بندی هفتگی خود تأیید کنید."],
-    contact: ["برای کمک در کنار شما هستیم", "تماس با SHIA TALEEM", "درباره دوره‌ها، ثبت‌نام، زمان‌بندی، حفاظت از دانش‌آموزان یا حساب آکادمی پرسش کنید."],
+    contact: ["برای کمک در کنار شما هستیم", "تماس با Shia Quran Learning Center", "درباره دوره‌ها، ثبت‌نام، زمان‌بندی، حفاظت از دانش‌آموزان یا حساب آکادمی پرسش کنید."],
     tutor: ["هدفمند تدریس کنید", "برای همکاری به‌عنوان استاد درخواست دهید", "تجربه و زمان‌های آزاد خود را معرفی کنید. هر درخواست پیش از انتشار پروفایل به‌صورت خصوصی بررسی می‌شود."],
     trial: ["نخستین گام شما", "جلسه آزمایشی زنده رایگان رزرو کنید", "درباره دانش‌آموز بگویید تا استاد، زمان و سطح شروع مناسب را هماهنگ کنیم."],
   },

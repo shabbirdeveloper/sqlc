@@ -1,4 +1,4 @@
-# SHIA TALEEM
+# Shia Quran Learning Center
 
 Phase 2 implementation of a multilingual, role-based online Shia Islamic learning platform. The application includes the public academy shell, Supabase authentication, database-backed RBAC and RLS, editable Student/Parent/Teacher/Staff profiles, parent-child approval, teacher recruitment and private document quarantine, branch-scoped staff administration, and a Super Admin people-operations workspace.
 

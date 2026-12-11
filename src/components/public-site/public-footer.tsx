@@ -3,7 +3,9 @@ import { ArrowRightIcon, MailIcon } from "lucide-react";
 
 import { AcademyBrand } from "@/components/brand/academy-brand";
 import { Separator } from "@/components/ui/separator";
+import { internationalGuides } from "@/content/international-guides";
 import type { Locale } from "@/i18n/config";
+import { internationalRegions } from "@/i18n/regions";
 import type { Dictionary } from "@/i18n/types";
 
 const footerFallback: Record<Locale, Dictionary["common"]["footer"]> = {
@@ -39,6 +41,13 @@ const footerFallback: Record<Locale, Dictionary["common"]["footer"]> = {
     freeTrial: "جلسه آزمایشی رایگان",
     contactAcademy: "تماس با آکادمی",
   },
+};
+
+const internationalGuidesLabel: Record<Locale, string> = {
+  en: "International class guides",
+  ur: "بین الاقوامی کلاسز کی رہنمائی",
+  ar: "أدلة الدروس الدولية",
+  fa: "راهنمای کلاس‌های بین‌المللی",
 };
 
 export function PublicFooter({
@@ -125,7 +134,19 @@ export function PublicFooter({
           </div>
         </div>
 
-        <Separator className="my-10 bg-sidebar-border" />
+        <nav aria-label={internationalGuidesLabel[locale]} className="mt-10 border-t border-sidebar-border pt-6 text-sm">
+          <p className="font-semibold">{internationalGuidesLabel[locale]}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sidebar-foreground/65">
+            {internationalRegions.map((region) => (
+              <li key={region}>
+                <Link href={`/en/locations/${region}`} hrefLang="en" lang="en" className="hover:text-sidebar-foreground">
+                  {internationalGuides[region].label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Separator className="my-6 bg-sidebar-border" />
         <div className="flex flex-col gap-3 text-sm text-sidebar-foreground/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getUTCFullYear()} {dictionary.common.brandName}</p>
           <div className="flex flex-wrap gap-5"><Link href={`/${locale}/privacy`} className="transition-colors hover:text-sidebar-foreground">Privacy</Link><Link href={`/${locale}/terms`} className="transition-colors hover:text-sidebar-foreground">Terms</Link><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">Safeguarding</Link><Link href={`/${locale}/become-a-tutor`} className="transition-colors hover:text-sidebar-foreground">Apply as tutor</Link><Link href={`/${locale}/login`} className="transition-colors hover:text-sidebar-foreground">{dictionary.common.signIn}</Link></div>

@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PortalShell } from "@/components/portal/portal-shell";
 import { getTextDirection, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireSession } from "@/server/authorization/access";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 function formatPortalDate(locale: string, timeZone: string): string {
   try {

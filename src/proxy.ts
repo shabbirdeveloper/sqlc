@@ -29,7 +29,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     const locale = detectLocale(request);
     const localizedUrl = request.nextUrl.clone();
     localizedUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-    return NextResponse.redirect(localizedUrl);
+    const response = NextResponse.redirect(localizedUrl);
+    response.headers.append("Vary", "Accept-Language");
+    return response;
   }
 
   return updateSupabaseSession(request);

@@ -5,15 +5,17 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
 
+import { brandLogoSrc } from "@/components/brand/academy-brand";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 import { cn } from "@/lib/utils";
 
 const heroMedia = [
-  { src: "/images/shia-taleem-hero-learning.png", position: "object-center" },
-  { src: "/images/shia-taleem-female-teacher.png", position: "object-[center_36%]" },
-  { src: "/images/hero-online-class.png", position: "object-center" },
+  // Transparent illustration: shown whole on the dark backdrop, purely decorative.
+  { src: "/images/quran-trial-art.png", position: "object-contain object-center p-6 sm:p-10", decorative: true },
+  { src: "/images/shia-taleem-female-teacher.png", position: "object-cover object-[center_36%]", decorative: false },
+  { src: "/images/hero-online-class.png", position: "object-cover object-center", decorative: false },
 ] as const;
 
 const slideIntervalMs = 6500;
@@ -74,19 +76,18 @@ export function HomeHeroCarousel({
         <div className="home-entrance-panel home-entrance-panel-start" />
         <div className="home-entrance-panel home-entrance-panel-end" />
         <div className="home-entrance-brand">
-          <span className="rounded-3xl bg-white/95 p-2 shadow-2xl shadow-black/20 ring-1 ring-white/30">
-            <span className="relative block size-20">
-              <Image
-                src="/shia-taleem-logo.png"
-                alt=""
-                fill
-                sizes="80px"
-                className="object-contain"
-              />
-            </span>
+          <span className="relative block size-24 drop-shadow-2xl">
+            <Image
+              src={brandLogoSrc}
+              alt=""
+              fill
+              unoptimized
+              sizes="96px"
+              className="object-contain"
+            />
           </span>
           <span className="font-heading text-sm font-semibold tracking-[0.24em] text-white">
-            SHIA TALEEM
+            SHIA QURAN LEARNING CENTER
           </span>
         </div>
       </div>
@@ -94,19 +95,20 @@ export function HomeHeroCarousel({
       <div className="home-hero-sheen pointer-events-none absolute inset-y-0 z-20 w-1/3" aria-hidden="true" />
 
       <div className="absolute inset-0 -z-20">
-        {slides.map((slide, index) => {
+        {slides.map(({ imageAlt }, index) => {
           const media = heroMedia[index] ?? heroMedia[0];
           return (
             <Image
               key={media.src}
               src={media.src}
-              alt=""
+              alt={media.decorative ? "" : imageAlt}
               fill
               sizes="100vw"
-              preload={index === 0}
-              aria-hidden="true"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "low"}
+              aria-hidden={index !== activeIndex}
               className={cn(
-                "object-cover motion-safe:transition-[opacity,transform] motion-safe:duration-1000 motion-safe:ease-out motion-reduce:transition-none",
+                "motion-safe:transition-[opacity,transform] motion-safe:duration-1000 motion-safe:ease-out motion-reduce:transition-none",
                 media.position,
                 index === activeIndex ? "home-hero-active-media scale-100 opacity-100" : "scale-[1.025] opacity-0"
               )}
@@ -114,8 +116,16 @@ export function HomeHeroCarousel({
           );
         })}
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-sidebar/95 via-sidebar/75 to-sidebar/10 rtl:bg-gradient-to-l" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-sidebar/65 via-transparent to-transparent" />
+      {/* Even scrim plus a soft centre glow keep centred text readable on every slide. */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-sidebar/85 via-sidebar/70 to-sidebar/95" />
+      <div
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--gold)_14%,transparent),transparent_62%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
+        aria-hidden="true"
+      />
 
       <button
         type="button"
@@ -125,23 +135,26 @@ export function HomeHeroCarousel({
         {playing ? labels.pause : labels.play}
       </button>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div key={activeIndex} className="flex max-w-3xl flex-col items-start gap-7 text-start motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <span className="sr-only">{activeSlide.imageAlt}</span>
-          <h1 className="max-w-3xl font-heading text-4xl leading-[1.07] font-bold tracking-[-0.045em] text-white drop-shadow-sm sm:text-5xl lg:text-6xl xl:text-7xl">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div key={activeIndex} className="flex w-full max-w-6xl flex-col items-center gap-7 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
+          <h1 className="font-heading text-[clamp(1.6rem,7vw,2.25rem)] leading-[1.12] font-extrabold tracking-[-0.04em] text-balance text-white drop-shadow-md sm:text-5xl lg:text-6xl">
             {activeSlide.title}
           </h1>
-          <p className="max-w-2xl text-base leading-7 text-white/85 drop-shadow-sm sm:text-lg sm:leading-8">
+          <span
+            className="h-0.5 w-24 rounded-full bg-gradient-to-r from-transparent via-gold to-transparent"
+            aria-hidden="true"
+          />
+          <p className="max-w-2xl text-base leading-7 text-pretty text-white/85 drop-shadow-sm sm:text-lg sm:leading-8">
             {activeSlide.description}
           </p>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button size="xl" asChild>
+          <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <Button size="xl" variant="gold" className="rounded-full px-8 shadow-xl shadow-black/30" asChild>
               <Link href={`/${locale}/free-trial`}>
                 {bookTrialLabel}
                 <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
               </Link>
             </Button>
-            <Button size="xl" variant="outline" className="border-white/45 bg-white/10 text-white backdrop-blur-sm hover:bg-white hover:text-sidebar" asChild>
+            <Button size="xl" variant="outline" className="rounded-full border-white/45 bg-white/10 px-8 text-white backdrop-blur-md hover:bg-white hover:text-sidebar" asChild>
               <Link href={`/${locale}/courses`}>
                 {exploreCoursesLabel}
                 <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
@@ -150,6 +163,28 @@ export function HomeHeroCarousel({
           </div>
         </div>
       </div>
+
+      {slideCount > 1 ? (
+        <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center gap-1">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.title}
+              type="button"
+              aria-label={`${index + 1} / ${slideCount}`}
+              aria-current={index === activeIndex ? "true" : undefined}
+              onClick={() => setActiveIndex(index)}
+              className="group flex h-11 items-center px-1.5"
+            >
+              <span
+                className={cn(
+                  "block h-1.5 rounded-full transition-all duration-500",
+                  index === activeIndex ? "w-9 bg-gold" : "w-3 bg-white/45 group-hover:bg-white/80"
+                )}
+              />
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <p className="sr-only" aria-live="polite">
         {activeIndex + 1} / {slideCount}: {activeSlide.title}

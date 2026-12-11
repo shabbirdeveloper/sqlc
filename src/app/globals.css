@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-poppins);
+  --font-heading: var(--font-manrope);
   --font-arabic: var(--font-naskh-arabic);
   --color-gold: var(--gold);
   --color-warm-surface: var(--warm-surface);
@@ -78,7 +78,7 @@
   --radius: 0.875rem;
   --gold: oklch(0.76 0.105 82);
   --warm-surface: oklch(0.975 0.009 155);
-  --sidebar: oklch(0.19 0.04 248);
+  --sidebar: #053f49; /* Deep teal brand surface (was dark navy oklch(0.19 0.04 248)) */
   --sidebar-foreground: oklch(0.96 0.008 95);
   --sidebar-primary: oklch(0.42 0.105 163);
   --sidebar-primary-foreground: oklch(0.99 0.004 95);
@@ -600,5 +600,166 @@ html[dir="rtl"] .font-heading {
   .home-entrance-overlay,
   .home-hero-sheen {
     display: none;
+  }
+}
+
+/* Mobile menu: circular reveal from the burger button, then staggered items. */
+@keyframes mobile-menu-reveal {
+  from {
+    clip-path: circle(0% at calc(100% - 2.75rem) 2.5rem);
+  }
+  to {
+    clip-path: circle(150% at calc(100% - 2.75rem) 2.5rem);
+  }
+}
+
+@keyframes mobile-menu-conceal {
+  from {
+    clip-path: circle(150% at calc(100% - 2.75rem) 2.5rem);
+  }
+  to {
+    clip-path: circle(0% at calc(100% - 2.75rem) 2.5rem);
+  }
+}
+
+@keyframes mobile-menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-menu-panel[data-state="open"] {
+  animation: mobile-menu-reveal 700ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.mobile-menu-panel[data-state="closed"] {
+  animation: mobile-menu-conceal 450ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.mobile-menu-item {
+  animation: mobile-menu-item 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(260ms + var(--i, 0) * 55ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-panel[data-state="open"],
+  .mobile-menu-panel[data-state="closed"],
+  .mobile-menu-item {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Premium polish for the public site. Decorative only: no layout is changed.
+--------------------------------------------------------------------------- */
+
+/* Gold accent bar above every large section heading. */
+.public-site main section h2[class*="text-3xl"]::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-bottom: 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), color-mix(in oklab, var(--gold) 20%, transparent));
+}
+
+html[dir="rtl"] .public-site main section h2[class*="text-3xl"]::before {
+  background: linear-gradient(270deg, var(--gold), color-mix(in oklab, var(--gold) 20%, transparent));
+}
+
+.public-site main section .text-center h2[class*="text-3xl"]::before,
+.public-site main section h2.text-center[class*="text-3xl"]::before {
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Call-to-action bands: emerald-to-teal gradient with a soft gold glow. */
+.public-site main section.bg-primary {
+  background-image:
+    radial-gradient(48rem 20rem at 88% -10%, color-mix(in oklab, var(--gold) 26%, transparent), transparent 65%),
+    url("/images/islamic-card-pattern-on-dark.webp"),
+    linear-gradient(120deg, var(--primary), var(--sidebar));
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-size: auto, 62rem auto, auto;
+  background-position: center;
+}
+
+/* Patterned dark sections and inner-page heroes get the same gold glow. */
+.public-site .public-page-hero-pattern {
+  background-image:
+    radial-gradient(48rem 22rem at 88% -12%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 65%),
+    url("/images/islamic-card-pattern-on-dark.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 62rem auto;
+  background-position: center;
+}
+
+/* Footer: gold hairline along the top edge. */
+.public-site footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Filled buttons lift slightly and gain a soft glow on hover. */
+@media (hover: hover) {
+  .public-site [data-slot="button"]:is([data-variant="default"], [data-variant="gold"]):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--primary) 70%, transparent);
+  }
+
+  .public-site [data-slot="button"][data-variant="gold"]:hover {
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--gold) 80%, transparent);
+  }
+}
+
+/* Brand-coloured text selection and scrollbar. */
+.public-site ::selection {
+  background: color-mix(in oklab, var(--gold) 55%, transparent);
+  color: var(--foreground);
+}
+
+html {
+  scrollbar-color: color-mix(in oklab, var(--primary) 70%, transparent) transparent;
+}
+
+/* Gold reading-progress line along the top of the page (no JavaScript). */
+@keyframes public-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .public-site::before {
+      content: "";
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 60;
+      height: 3px;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      animation: public-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+
+    html[dir="rtl"] .public-site::before {
+      transform-origin: right;
+    }
   }
 }

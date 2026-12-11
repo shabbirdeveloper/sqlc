@@ -41,7 +41,12 @@ export function HomeLearning({
   return (
     <>
       <section className="border-b border-border/70 py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative grid gap-10 overflow-hidden rounded-[1.75rem] border border-border/80 bg-card p-6 shadow-[0_30px_70px_-45px_oklch(0.19_0.04_248_/_45%)] sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-14">
+          <span
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-gold to-primary"
+            aria-hidden="true"
+          />
           <div className="max-w-xl">
             <h2 className="font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
               {dictionary.home.safetyTitle}
@@ -58,7 +63,7 @@ export function HomeLearning({
                 <article
                   key={item.title}
                   data-premium-hover="row"
-                  className="group grid grid-cols-[auto_1fr] gap-4 border-b border-border/80 py-6 sm:grid-cols-[auto_0.55fr_1fr] sm:items-center sm:gap-6"
+                  className="group grid grid-cols-[auto_1fr] gap-4 border-b border-border/80 py-6 last:border-b-0 last:pb-0 sm:grid-cols-[auto_0.55fr_1fr] sm:items-center sm:gap-6"
                 >
                   <span data-hover-icon className="flex size-11 items-center justify-center rounded-full bg-warm-surface text-primary">
                     <Icon aria-hidden="true" />
@@ -72,6 +77,7 @@ export function HomeLearning({
             })}
           </div>
         </div>
+        </div>
       </section>
 
       <section id="courses" className="border-b border-border/70 bg-warm-surface py-20 sm:py-28">
@@ -83,7 +89,7 @@ export function HomeLearning({
               </h2>
             </div>
             <Button variant="outline" size="lg" className="w-fit bg-background" asChild>
-              <Link href={`/${locale}/free-trial`}>
+              <Link href={`/${locale}/courses`}>
                 {dictionary.home.viewAllCourses}
                 <ArrowRightIcon data-icon="inline-end" className="rtl:rotate-180" />
               </Link>
@@ -134,7 +140,7 @@ export function HomeLearning({
               return (
                 <Link
                   key={course.title}
-                  href={`/${locale}/free-trial`}
+                  href={`/${locale}/courses`}
                   className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-border/80 py-6"
                 >
                   <span className="flex size-10 items-center justify-center rounded-full border border-primary/20 bg-background text-primary">
