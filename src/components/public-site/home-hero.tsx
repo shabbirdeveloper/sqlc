@@ -1,4 +1,5 @@
-import { BookOpenIcon, ClipboardListIcon, UserRoundCheckIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRightIcon, BookOpenIcon, ClipboardListIcon, UserRoundCheckIcon } from "lucide-react";
 
 import { HomeHeroCarousel } from "@/components/public-site/home-hero-carousel";
 import { QuranAyahTicker } from "@/components/public-site/quran-ayah-ticker";
@@ -6,6 +7,12 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
 const journeyIcons = [ClipboardListIcon, UserRoundCheckIcon, BookOpenIcon];
+// The next real action for each step, using labels that are already translated.
+const stepActions = [
+  { href: "/contact", label: (dictionary: Dictionary) => dictionary.common.footer.contactAcademy },
+  { href: "/free-trial", label: (dictionary: Dictionary) => dictionary.common.bookTrial },
+  { href: "/pricing", label: (dictionary: Dictionary) => dictionary.common.footer.learningPlans },
+];
 
 export function HomeHero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const slides = dictionary.home.heroSlides ?? [{
@@ -34,40 +41,47 @@ export function HomeHero({ locale, dictionary }: { locale: Locale; dictionary: D
 
       <QuranAyahTicker locale={locale} />
 
-      <section id="how-it-works" className="border-b border-border/70 bg-warm-surface py-10 sm:py-14">
+      <section id="how-it-works" className="border-b border-border/70 bg-warm-surface py-12 sm:py-16">
         <h2 className="sr-only">{dictionary.home.howItWorksTitle}</h2>
         <ol className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-3 lg:gap-6 lg:px-8">
           {dictionary.home.steps.map((step, index) => {
             const Icon = journeyIcons[index] ?? BookOpenIcon;
+            const action = stepActions[index] ?? stepActions[0];
             const number = String(index + 1).padStart(2, "0");
             return (
-              <li
-                key={step.title}
-                className="group relative overflow-hidden rounded-3xl border border-border/80 bg-card p-6 shadow-[0_24px_60px_-42px_oklch(0.19_0.04_248_/_50%)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-gold/60 hover:shadow-[0_34px_70px_-38px_oklch(0.19_0.04_248_/_60%)] sm:p-7"
-              >
-                <span
-                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary via-gold to-primary transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute -top-2 end-4 font-heading text-[5.5rem] leading-none font-extrabold text-primary/[0.06] transition-colors duration-500 select-none group-hover:text-gold/30"
-                  aria-hidden="true"
+              <li key={step.title}>
+                <Link
+                  href={`/${locale}${action.href}`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-primary/10 bg-card p-6 transition-[transform,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] outline-none hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_30px_60px_-34px_color-mix(in_oklab,var(--primary)_45%,transparent)] focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
                 >
-                  {number}
-                </span>
-                <div className="relative flex items-start gap-5">
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-sidebar text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-gold/50 transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3 rtl:group-hover:rotate-3 [&_svg]:size-6">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-primary">
-                      <span className="h-px w-6 bg-gold" aria-hidden="true" />
+                  {/* Soft brand wash that rises in on hover. */}
+                  <span
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.07] via-transparent to-gold/[0.08] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative flex items-start justify-between gap-4">
+                    <span className="flex size-12 items-center justify-center rounded-2xl border border-primary/10 bg-warm-surface text-primary transition-colors duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground [&_svg]:size-5">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <span className="font-heading text-sm font-semibold tracking-[0.08em] text-muted-foreground/70 tabular-nums transition-colors duration-500 group-hover:text-gold">
                       {number}
-                    </p>
-                    <h3 className="mt-2 font-heading text-lg font-semibold tracking-tight">{step.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                    </span>
                   </div>
-                </div>
+
+                  <h3 className="relative mt-7 font-heading text-xl font-bold tracking-tight">{step.title}</h3>
+                  <p className="relative mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p>
+
+                  <div className="relative mt-auto flex items-center justify-between gap-4 pt-7">
+                    <span className="text-sm font-semibold text-primary">{action.label(dictionary)}</span>
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                      <ArrowUpRightIcon
+                        className="size-4 transition-transform duration-500 group-hover:rotate-45 rtl:-scale-x-100 rtl:group-hover:-rotate-45"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </Link>
               </li>
             );
           })}
