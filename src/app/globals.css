@@ -155,6 +155,17 @@ html[dir="rtl"] .font-heading {
   font-family: var(--font-naskh-arabic);
 }
 
+/* English-only blocks inside an RTL locale (country guides, certificates) keep the Latin typeface. */
+html[dir="rtl"] [lang="en"][dir="ltr"] {
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-manrope);
+  font-family: var(--font-manrope);
+}
+
+html[dir="rtl"] [lang="en"][dir="ltr"] .font-heading {
+  font-family: var(--font-manrope);
+}
+
 @layer components {
   [data-slot="card"] {
     background-image: url("/images/islamic-card-pattern.webp");
@@ -849,5 +860,46 @@ html.lenis {
       animation-timeline: scroll(root block);
       animation-range: 0 100vh;
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Certificate printing: "Download PDF" opens the print dialog; this prints
+   just the certificate on one A4 landscape page with no margins.
+--------------------------------------------------------------------------- */
+@page certificate {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  body:has([data-certificate-print]) .public-site > :not(main),
+  body:has([data-certificate-print]) [data-print-hide],
+  body:has([data-certificate-print]) nextjs-portal {
+    display: none !important;
+  }
+
+  body:has([data-certificate-print]) .public-site::before {
+    display: none !important;
+  }
+
+  [data-certificate-print] {
+    padding: 0 !important;
+    background: none !important;
+  }
+
+  [data-certificate-print] > div {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  [data-certificate-sheet] {
+    page: certificate;
+    width: 297mm;
+    height: 210mm;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    break-inside: avoid;
   }
 }

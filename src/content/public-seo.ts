@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { certificatesCopy } from "@/content/certificates-page";
 import { getPublicCopy } from "@/content/public-pages";
 import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
 import { publicMetadata } from "@/lib/seo";
@@ -66,6 +67,12 @@ const titles = {
     en: "Safeguarding & Learner Wellbeing",
     fa: "حفاظت و سلامت دانش‌آموزان",
   },
+  certificates: {
+    en: "Student Certificates & Achievement Awards",
+    ur: "طلبہ کی اسناد اور کامیابی کے اعزازات",
+    ar: "شهادات الطلاب وجوائز الإنجاز",
+    fa: "گواهی‌ها و جوایز دستاورد دانش‌آموزان",
+  },
 } satisfies Record<string, LocaleTitles>;
 
 type PublicPage = "home" | keyof typeof titles;
@@ -86,6 +93,7 @@ export const publicPagesForSitemap = {
   "/privacy": ["en", "fa"],
   "/terms": ["en", "fa"],
   "/safeguarding": ["en", "fa"],
+  "/certificates": locales,
 } satisfies Record<string, readonly Locale[]>;
 
 function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): string {
@@ -114,6 +122,8 @@ function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): 
     case "terms":
     case "safeguarding":
       return policy[page][1];
+    case "certificates":
+      return certificatesCopy[locale].description;
   }
 }
 

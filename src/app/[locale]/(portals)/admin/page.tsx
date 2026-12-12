@@ -5,6 +5,7 @@ import { PERMISSIONS } from "@/config/permissions";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requirePermission } from "@/server/authorization/access";
+import { getOperationsSummary } from "@/server/repositories/academics-repository";
 import { getAdminSummary } from "@/server/repositories/portal-repository";
 
 export default async function AdminPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,7 +17,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
     getDictionary(localeValue),
     requirePermission(localeValue, PERMISSIONS.PORTAL_ADMIN_VIEW, requestedPath),
   ]);
-  const summary = await getAdminSummary();
+  const [summary, operations] = await Promise.all([getAdminSummary(), getOperationsSummary()]);
 
-  return <AdminDashboard locale={localeValue} summary={summary} dictionary={dictionary} />;
+  return <AdminDashboard locale={localeValue} summary={summary} operations={operations} dictionary={dictionary} />;
 }

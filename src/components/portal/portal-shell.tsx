@@ -6,6 +6,7 @@ import {
   BellIcon,
   BookOpenIcon,
   CalendarDaysIcon,
+  FileBadgeIcon,
   CircleDollarSignIcon,
   ClipboardCheckIcon,
   FileTextIcon,
@@ -66,6 +67,21 @@ type PortalNavItem = {
   available?: boolean;
 };
 
+// Labels for the academic admin modules (students, certificates, classes,
+// settings, security). Kept here until they move into the shared dictionaries.
+const academicLabels = {
+  en: { students: "Students", certificates: "Certificates", classes: "Classes & attendance", settings: "Settings", security: "Security & audit" },
+  ur: { students: "طلبہ", certificates: "اسناد", classes: "کلاسز اور حاضری", settings: "ترتیبات", security: "سیکیورٹی اور آڈٹ" },
+  ar: { students: "الطلاب", certificates: "الشهادات", classes: "الحصص والحضور", settings: "الإعدادات", security: "الأمان والتدقيق" },
+  fa: { students: "دانش‌آموزان", certificates: "گواهی‌ها", classes: "کلاس‌ها و حضور", settings: "تنظیمات", security: "امنیت و ممیزی" },
+} as const;
+
+function academicLabel(pathname: string, key: keyof (typeof academicLabels)["en"]): string {
+  const locale = pathname.split("/").filter(Boolean)[0];
+  const labels = locale && locale in academicLabels ? academicLabels[locale as keyof typeof academicLabels] : academicLabels.en;
+  return labels[key];
+}
+
 function getPortalBase(pathname: string): string {
   const segments = pathname.split("/").filter(Boolean);
   return `/${segments[0] ?? "en"}/${segments[1] ?? "student"}`;
@@ -84,6 +100,13 @@ function getPortalTitle(pathname: string, dictionary: Dictionary): string {
   if (pathname.includes("/admin/gallery")) return dictionary.portal.nav.gallery;
   if (pathname.includes("/admin/pricing")) return dictionary.portal.nav.pricing;
   if (pathname.includes("/admin/courses")) return dictionary.portal.nav.courses;
+  if (pathname.includes("/admin/students")) return academicLabel(pathname, "students");
+  if (/\/(student|parent|teacher)\/classes/.test(pathname)) return academicLabel(pathname, "classes");
+  if (/\/(student|parent)\/certificates/.test(pathname)) return academicLabel(pathname, "certificates");
+  if (pathname.includes("/admin/certificates")) return academicLabel(pathname, "certificates");
+  if (pathname.includes("/admin/classes")) return academicLabel(pathname, "classes");
+  if (pathname.includes("/admin/settings")) return academicLabel(pathname, "settings");
+  if (pathname.includes("/admin/security")) return academicLabel(pathname, "security");
   if (pathname.endsWith("/profile")) return dictionary.portal.phase2.profileTitle;
   if (pathname.includes("/parent-links")) return dictionary.portal.phase2.parentLinkReviews;
   if (pathname.includes("/teachers")) return dictionary.portal.phase2.teacherApplicationReviews;
@@ -118,12 +141,14 @@ function getNavItems(
       { label: dictionary.portal.nav.requests, href: `${basePath}/requests`, icon: ClipboardCheckIcon, permission: PERMISSIONS.ADMISSIONS_READ, available: true },
       { label: dictionary.portal.nav.pricing, href: `${basePath}/pricing`, icon: CircleDollarSignIcon, permission: PERMISSIONS.CONTENT_MANAGE, available: true },
       { label: dictionary.portal.nav.courses, href: `${basePath}/courses`, icon: BookOpenIcon, permission: PERMISSIONS.COURSES_MANAGE, available: true },
+      { label: academicLabel(basePath, "students"), href: `${basePath}/students`, icon: GraduationCapIcon, permission: PERMISSIONS.COURSES_MANAGE, available: true },
+      { label: academicLabel(basePath, "certificates"), href: `${basePath}/certificates`, icon: FileBadgeIcon, permission: PERMISSIONS.COURSES_MANAGE, available: true },
+      { label: academicLabel(basePath, "classes"), href: `${basePath}/classes`, icon: CalendarDaysIcon, permission: PERMISSIONS.SCHEDULING_READ, available: true },
       { label: dictionary.portal.nav.blog, href: `${basePath}/blog`, icon: FileTextIcon, permission: PERMISSIONS.CONTENT_MANAGE, available: true },
       { label: dictionary.portal.nav.gallery, href: `${basePath}/gallery`, icon: ImagesIcon, permission: PERMISSIONS.CONTENT_MANAGE, available: true },
-      { label: dictionary.portal.nav.operations, href: basePath, icon: CalendarDaysIcon, permission: PERMISSIONS.SCHEDULING_READ },
       { label: dictionary.portal.nav.finance, href: basePath, icon: CircleDollarSignIcon, permission: PERMISSIONS.FINANCE_READ },
-      { label: dictionary.portal.nav.security, href: basePath, icon: ShieldCheckIcon, permission: PERMISSIONS.SECURITY_READ },
-      { label: dictionary.portal.nav.settings, href: basePath, icon: SettingsIcon, permission: PERMISSIONS.SETTINGS_MANAGE },
+      { label: academicLabel(basePath, "security"), href: `${basePath}/security`, icon: ShieldCheckIcon, permission: PERMISSIONS.AUDIT_READ, available: true },
+      { label: academicLabel(basePath, "settings"), href: `${basePath}/settings`, icon: SettingsIcon, permission: PERMISSIONS.SETTINGS_MANAGE, available: true },
     ];
   }
 
@@ -174,7 +199,7 @@ function getNavItems(
     return [
       overview,
       { label: dictionary.portal.nav.profile, href: `${basePath}/profile`, icon: UsersIcon, permission: PERMISSIONS.PROFILE_UPDATE_OWN, available: true },
-      { label: dictionary.portal.nav.schedule, href: basePath, icon: CalendarDaysIcon },
+      { label: academicLabel(basePath, "classes"), href: `${basePath}/classes`, icon: CalendarDaysIcon, available: true },
       { label: dictionary.portal.nav.people, href: basePath, icon: UsersIcon },
       { label: dictionary.portal.nav.homework, href: basePath, icon: ClipboardCheckIcon },
       { label: dictionary.portal.nav.progress, href: basePath, icon: GraduationCapIcon },
@@ -187,8 +212,8 @@ function getNavItems(
       overview,
       { label: dictionary.portal.nav.profile, href: `${basePath}/profile`, icon: UsersIcon, permission: PERMISSIONS.PROFILE_UPDATE_OWN, available: true },
       { label: dictionary.portal.nav.children, href: basePath, icon: UsersIcon },
-      { label: dictionary.portal.nav.schedule, href: basePath, icon: CalendarDaysIcon },
-      { label: dictionary.portal.nav.attendance, href: basePath, icon: ClipboardCheckIcon },
+      { label: academicLabel(basePath, "classes"), href: `${basePath}/classes`, icon: CalendarDaysIcon, available: true },
+      { label: academicLabel(basePath, "certificates"), href: `${basePath}/certificates`, icon: FileBadgeIcon, available: true },
       { label: dictionary.portal.nav.progress, href: basePath, icon: GraduationCapIcon },
       { label: dictionary.portal.nav.finance, href: basePath, icon: WalletCardsIcon },
     ];
@@ -197,9 +222,9 @@ function getNavItems(
   return [
     overview,
     { label: dictionary.portal.nav.profile, href: `${basePath}/profile`, icon: UsersIcon, permission: PERMISSIONS.PROFILE_UPDATE_OWN, available: true },
-    { label: dictionary.portal.nav.schedule, href: basePath, icon: CalendarDaysIcon },
+    { label: academicLabel(basePath, "classes"), href: `${basePath}/classes`, icon: CalendarDaysIcon, available: true },
+    { label: academicLabel(basePath, "certificates"), href: `${basePath}/certificates`, icon: FileBadgeIcon, available: true },
     { label: dictionary.portal.nav.courses, href: basePath, icon: LibraryBigIcon },
-    { label: dictionary.portal.nav.attendance, href: basePath, icon: ClipboardCheckIcon },
     { label: dictionary.portal.nav.homework, href: basePath, icon: BookOpenIcon },
     { label: dictionary.portal.nav.progress, href: basePath, icon: GraduationCapIcon },
   ];
