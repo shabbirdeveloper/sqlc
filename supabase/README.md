@@ -10,6 +10,17 @@ Apply migrations in filename order:
 6. `202608050006_phase_2_portal_security.sql` adds branch-aware authorization helpers, auditable transactional RPCs, grants, forced RLS, and the private quarantined teacher bucket.
 7. `202608050007_phase_2_permissions.sql` seeds Phase 2 review, branch, and staff permissions plus role grants.
 
+Later migrations, also applied in filename order:
+
+- `202608200001` to `202608280003` add the public course catalogue, requests, pricing, course content, blog, gallery and Farsi locale.
+- `202612120001_student_enrollments.sql` adds enrollments (student, course, teacher, status) and the audited admin functions to enroll students, assign teachers and mark courses completed.
+- `202612120002_certificates_and_academy_settings.sql` adds academy settings (contact details, time zone, certificate signatory), the public `academy-public` bucket for the signature image, certificates with unique `SQLC-YYYY-XXXXXXXX` IDs, issue and revoke functions, and the public `verify_certificate` lookup used by the QR code.
+- `202612120003_class_sessions_and_attendance.sql` adds class sessions with private meeting links and no double-booking of a teacher or student (requires the `btree_gist` extension), plus attendance records.
+- `202612120004_admin_audit_and_summary.sql` adds the read-only audit log for the admin Security page and the dashboard counts.
+- `202612120005_portal_academic_views.sql` adds the student, parent and teacher portal views: their own courses, classes (join link only while a class is still scheduled), attendance and certificates. Parents see only children with an active link; attendance notes stay with the teacher.
+
+Academy-wide admin functions require the Super Admin or staff portal permission in addition to the module permission, because students and teachers also hold some module permissions (for example `scheduling.read`) for their own records. Staff other than Super Admin act only on students in a branch they share.
+
 ## Security posture
 
 - Browser and user-bound server clients use only the Supabase publishable key.
