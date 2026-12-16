@@ -69,7 +69,7 @@ export function PublicFooter({
   return (
     <footer className="relative overflow-hidden bg-sidebar text-sidebar-foreground">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-32 md:pb-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 xl:grid-cols-[1.2fr_0.65fr_0.85fr_0.85fr_1fr]">
           <div className="max-w-sm">
             <AcademyBrand href={`/${locale}`} name={dictionary.common.brandName} inverse />

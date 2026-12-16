@@ -58,6 +58,34 @@ export function PublicDesktopNav({ locale, items, label }: { locale: Locale; ite
   );
 }
 
+/** Language links for a dropdown menu; keeps the visitor on the same page. */
+export function LanguageMenuItems({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+
+  return (
+    <>
+      {locales.map((language) => (
+        <DropdownMenuItem key={language} asChild className="rounded-xl px-3 py-2">
+          <Link
+            href={switchLocale(pathname, language)}
+            lang={language}
+            aria-current={language === locale ? "true" : undefined}
+            className="flex items-center justify-between gap-4"
+          >
+            <span className="flex items-center gap-3">
+              <span className="w-6 text-[0.7rem] font-semibold text-muted-foreground">
+                {language.toUpperCase()}
+              </span>
+              <span className="font-medium">{languageNames[language]}</span>
+            </span>
+            {language === locale ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
+          </Link>
+        </DropdownMenuItem>
+      ))}
+    </>
+  );
+}
+
 export function PublicLanguageSwitcher({
   locale,
   label,
@@ -65,8 +93,6 @@ export function PublicLanguageSwitcher({
   locale: Locale;
   label: string;
 }) {
-  const pathname = usePathname();
-
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
@@ -81,24 +107,7 @@ export function PublicLanguageSwitcher({
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={10} className="min-w-44 rounded-2xl p-1.5">
-        {locales.map((language) => (
-          <DropdownMenuItem key={language} asChild className="rounded-xl px-3 py-2">
-            <Link
-              href={switchLocale(pathname, language)}
-              lang={language}
-              aria-current={language === locale ? "true" : undefined}
-              className="flex items-center justify-between gap-4"
-            >
-              <span className="flex items-center gap-3">
-                <span className="w-6 text-[0.7rem] font-semibold text-muted-foreground">
-                  {language.toUpperCase()}
-                </span>
-                <span className="font-medium">{languageNames[language]}</span>
-              </span>
-              {language === locale ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
-            </Link>
-          </DropdownMenuItem>
-        ))}
+        <LanguageMenuItems locale={locale} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

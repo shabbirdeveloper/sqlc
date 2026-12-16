@@ -219,7 +219,7 @@ export function HomeSocialConnect({ locale }: { locale: Locale }) {
         rel="noopener noreferrer"
         data-home-whatsapp-cta
         aria-label={copy.floatingWhatsapp}
-        className={`group fixed bottom-4 end-4 z-40 flex size-14 items-center justify-center rounded-full bg-[#25D366] p-0 text-[#062f1c] shadow-2xl shadow-black/25 transition-[opacity,transform] duration-300 hover:scale-105 active:scale-95 sm:bottom-6 sm:end-6 ${
+        className={`group fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] end-4 z-40 flex size-14 items-center justify-center rounded-full bg-[#25D366] p-0 text-[#062f1c] shadow-2xl shadow-black/25 transition-[opacity,transform] duration-300 hover:scale-105 active:scale-95 sm:end-6 md:bottom-6 ${
           isSectionVisible
             ? "pointer-events-none translate-y-4 scale-90 opacity-0"
             : "translate-y-0 scale-100 opacity-100"
@@ -235,7 +235,7 @@ export function HomeSocialConnect({ locale }: { locale: Locale }) {
         aria-label={copy.backToTop}
         title={copy.backToTop}
         onClick={scrollToTop}
-        className={`group fixed end-4 bottom-[5.5rem] z-40 flex size-12 items-center justify-center rounded-full border border-sky-300/40 bg-sidebar/92 text-sky-100 shadow-xl shadow-black/20 backdrop-blur-md transition-[opacity,transform,background-color,border-color] duration-300 hover:scale-105 hover:border-sky-200 hover:bg-sidebar active:scale-95 sm:end-6 sm:bottom-[6.5rem] ${
+        className={`group fixed end-4 bottom-[calc(10.25rem+env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full border border-sky-300/40 bg-sidebar/92 text-sky-100 shadow-xl shadow-black/20 backdrop-blur-md transition-[opacity,transform,background-color,border-color] duration-300 hover:scale-105 hover:border-sky-200 hover:bg-sidebar active:scale-95 sm:end-6 md:bottom-[6.5rem] ${
           showScrollTop
             ? "translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-3 scale-90 opacity-0"

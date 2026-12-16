@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { PublicBottomNav } from "@/components/public-site/public-bottom-nav";
 import { PublicFooter } from "@/components/public-site/public-footer";
 import { PublicConversionTracking } from "@/components/public-site/public-conversion-tracking";
 import { PublicHeader } from "@/components/public-site/public-header";
@@ -27,6 +28,7 @@ export default async function PublicLayout({
       <PublicHeader locale={localeValue} dictionary={dictionary} />
       {children}
       <PublicFooter locale={localeValue} dictionary={dictionary} />
+      <PublicBottomNav locale={localeValue} />
       <PublicConversionTracking />
     </PremiumTouchFeedback>
   );
