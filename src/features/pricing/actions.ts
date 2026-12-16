@@ -10,6 +10,7 @@ import {
   pricingPageContentSchema,
 } from "@/features/pricing/schemas";
 import { locales } from "@/i18n/config";
+import { refreshPublicContent } from "@/lib/public-content-cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getCurrentUserAccess } from "@/server/authorization/access";
 import { hasPermission } from "@/server/authorization/permissions";
@@ -37,6 +38,7 @@ function readJson(formData: FormData): unknown {
 }
 
 function refreshPricing(): void {
+  refreshPublicContent();
   for (const locale of locales) {
     revalidatePath(`/${locale}/pricing`);
     revalidatePath(`/${locale}/admin/pricing`);

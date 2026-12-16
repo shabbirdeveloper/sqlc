@@ -19,6 +19,11 @@ const labels = {
 
 type PostParams = { params: Promise<{ locale: string; slug: string }> };
 
+/** Nothing at build time: each page is built on its first visit, then reused. */
+export function generateStaticParams() {
+  return [];
+}
+
 async function getPagePost({ params }: PostParams) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();

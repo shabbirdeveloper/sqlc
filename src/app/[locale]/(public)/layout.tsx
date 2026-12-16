@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { NavigationProgress } from "@/components/public-site/navigation-progress";
 import { PublicBottomNav } from "@/components/public-site/public-bottom-nav";
 import { PublicFooter } from "@/components/public-site/public-footer";
 import { PublicConversionTracking } from "@/components/public-site/public-conversion-tracking";
@@ -25,6 +26,7 @@ export default async function PublicLayout({
 
   return (
     <PremiumTouchFeedback>
+      <NavigationProgress />
       <PublicHeader locale={localeValue} dictionary={dictionary} />
       {children}
       <PublicFooter locale={localeValue} dictionary={dictionary} />

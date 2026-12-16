@@ -15,6 +15,11 @@ import { getPublicTeacher } from "@/server/repositories/public-site-repository";
 
 type TeacherParams = { params: Promise<{ locale: string; slug: string }> };
 
+/** Nothing at build time: each page is built on its first visit, then reused. */
+export function generateStaticParams() {
+  return [];
+}
+
 async function getPageTeacher({ params }: TeacherParams) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();

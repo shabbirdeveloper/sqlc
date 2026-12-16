@@ -16,6 +16,7 @@ import {
   teacherProfileFormSchema,
 } from "@/features/portal/schemas";
 import { getLocalizedPath, locales, type Locale } from "@/i18n/config";
+import { refreshPublicContent } from "@/lib/public-content-cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getCurrentUserAccess } from "@/server/authorization/access";
 import { hasPermission, type UserAccess } from "@/server/authorization/permissions";
@@ -199,6 +200,7 @@ export async function updateTeacherProfileAction(
   });
 
   if (error) return { errorCode: "DATABASE_ERROR" };
+  refreshPublicContent();
   refreshPortal(parsed.data.locale, "teacher", "/profile");
   refreshPortal(parsed.data.locale, "teacher");
   return { success: true };
@@ -331,6 +333,7 @@ export async function reviewTeacherApplicationAction(formData: FormData): Promis
     next_status: parsed.data.nextStatus,
     review_notes: parsed.data.notes,
   });
+  refreshPublicContent();
   refreshPortal(parsed.data.locale, "admin", "/teachers");
 }
 
@@ -409,6 +412,7 @@ export async function saveCourseAction(
     : await supabase.from("courses").insert(values);
   if (result.error) return { errorCode: "DATABASE_ERROR" };
 
+  refreshPublicContent();
   for (const supportedLocale of locales) {
     revalidatePath(getLocalizedPath(supportedLocale, "/courses"));
     revalidatePath(getLocalizedPath(supportedLocale, `/courses/${course.slug}`));
