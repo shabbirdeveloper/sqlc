@@ -3,8 +3,11 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-/** Path of the vector emblem; the wordmark is rendered as live text. */
-export const brandLogoSrc = "/sqlc-logo.svg";
+/** Round emblem without lettering, for small sizes; the wordmark is rendered as live text. */
+export const brandLogoSrc = "/sqlc-mark.png";
+
+/** Complete round logo with its lettering, for places large enough to read it. */
+export const brandFullLogoSrc = "/sqlc-logo.png";
 
 export function AcademyBrand({
   href,
@@ -12,15 +15,15 @@ export function AcademyBrand({
   inverse = false,
   compact = false,
   preload = false,
-  tightOnDesktop = false,
+  fullLogo = false,
 }: {
   href: string;
   name: string;
   inverse?: boolean;
   compact?: boolean;
   preload?: boolean;
-  /** Hide the wordmark where the desktop navigation leaves no room for it. */
-  tightOnDesktop?: boolean;
+  /** Show the larger logo that carries its own lettering, without a wordmark beside it. */
+  fullLogo?: boolean;
 }) {
   return (
     <Link
@@ -36,28 +39,24 @@ export function AcademyBrand({
       <span
         className={cn(
           "relative block shrink-0 drop-shadow-sm",
-          compact ? "size-11" : "size-11 sm:size-12"
+          fullLogo ? "size-16" : compact ? "size-11" : "size-11 sm:size-12"
         )}
       >
         <Image
-          src={brandLogoSrc}
+          src={fullLogo ? brandFullLogoSrc : brandLogoSrc}
           alt=""
           fill
-          unoptimized
-          sizes={compact ? "44px" : "56px"}
+          sizes={fullLogo ? "64px" : compact ? "44px" : "56px"}
           className="object-contain"
           preload={preload}
         />
       </span>
-      {compact ? (
+      {compact || fullLogo ? (
         <span className="sr-only">{name}</span>
       ) : (
         <span
           dir="ltr"
-          className={cn(
-            "flex flex-col leading-none",
-            tightOnDesktop ? "xl:hidden 2xl:flex" : null
-          )}
+          className="flex flex-col leading-none"
         >
           <span className="font-heading text-lg font-extrabold tracking-tight sm:text-xl">
             Shia Quran

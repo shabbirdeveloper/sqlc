@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
 
-import { brandLogoSrc } from "@/components/brand/academy-brand";
+import { brandFullLogoSrc } from "@/components/brand/academy-brand";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
@@ -76,18 +76,14 @@ export function HomeHeroCarousel({
         <div className="home-entrance-panel home-entrance-panel-start" />
         <div className="home-entrance-panel home-entrance-panel-end" />
         <div className="home-entrance-brand">
-          <span className="relative block size-24 drop-shadow-2xl">
+          <span className="relative block size-44 drop-shadow-2xl sm:size-52">
             <Image
-              src={brandLogoSrc}
+              src={brandFullLogoSrc}
               alt=""
               fill
-              unoptimized
-              sizes="96px"
+              sizes="208px"
               className="object-contain"
             />
-          </span>
-          <span className="font-heading text-sm font-semibold tracking-[0.24em] text-white">
-            SHIA QURAN LEARNING CENTER
           </span>
         </div>
       </div>
