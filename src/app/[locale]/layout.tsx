@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
   },
   icons: {
-    icon: [{ url: "/sqlc-logo.svg", type: "image/svg+xml" }],
-    shortcut: "/sqlc-logo.png",
-    apple: [{ url: "/sqlc-logo.png", type: "image/png", sizes: "512x512" }],
+    icon: [{ url: "/sqlc-mark.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/sqlc-mark.png",
+    apple: [{ url: "/sqlc-mark.png", type: "image/png", sizes: "512x512" }],
   },
 };
 

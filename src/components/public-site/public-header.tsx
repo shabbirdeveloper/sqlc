@@ -19,17 +19,17 @@ export function PublicHeader({
 }) {
   return (
     <header className="sticky top-0 z-40">
-      <div className="px-3 py-2 sm:px-4 lg:px-6">
+      <div className="px-3 py-1 sm:px-4 lg:px-6">
         <div
           dir="ltr"
-          className="mx-auto flex h-16 w-full max-w-[82rem] items-center gap-3 rounded-full border border-white/70 bg-background/80 ps-3 pe-2 shadow-[0_1px_0_rgb(255_255_255)_inset,0_20px_50px_-30px_oklch(0.19_0.04_248_/_45%),0_2px_8px_-4px_oklch(0.19_0.04_248_/_10%)] ring-1 ring-border/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 sm:ps-4 xl:gap-4"
+          className="mx-auto flex h-18 w-full max-w-[82rem] items-center gap-3 rounded-full border border-white/70 bg-background/80 ps-1 pe-2 shadow-[0_1px_0_rgb(255_255_255)_inset,0_20px_50px_-30px_oklch(0.19_0.04_248_/_45%),0_2px_8px_-4px_oklch(0.19_0.04_248_/_10%)] ring-1 ring-border/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 xl:gap-4"
         >
-          <div className="shrink-0">
+          <div className="flex shrink-0">
             <AcademyBrand
               href={`/${locale}`}
               name={dictionary.common.brandName}
               preload
-              tightOnDesktop
+              fullLogo
             />
           </div>
           <PublicDesktopNav

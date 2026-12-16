@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRightIcon, ArrowUpRightIcon, XIcon } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 
-import { brandLogoSrc } from "@/components/brand/academy-brand";
+import { brandFullLogoSrc } from "@/components/brand/academy-brand";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -78,15 +78,9 @@ export function PublicMobileNav({
         />
 
         <div className="relative flex items-center justify-between gap-4 px-5 pt-4 pb-3">
-          <div className="flex items-center gap-3">
-            <span className="relative block size-11 shrink-0">
-              <Image src={brandLogoSrc} alt="" fill unoptimized sizes="44px" className="object-contain" />
-            </span>
-            <span dir="ltr" className="flex flex-col leading-none" aria-hidden="true">
-              <span className="font-heading text-lg font-extrabold tracking-tight text-white">Shia Quran</span>
-              <span className="mt-1.5 text-[0.62rem] font-semibold tracking-[0.24em] text-gold uppercase">Learning Center</span>
-            </span>
-          </div>
+          <span className="relative block size-20 shrink-0">
+            <Image src={brandFullLogoSrc} alt="" fill sizes="80px" className="object-contain" />
+          </span>
           <SheetTitle className="sr-only">{dictionary.common.menu}</SheetTitle>
           <SheetDescription className="sr-only">{dictionary.common.brandName}</SheetDescription>
           <SheetClose asChild>
