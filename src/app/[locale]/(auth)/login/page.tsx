@@ -39,7 +39,7 @@ export default async function LoginPage({
 
   return (
     <div className="flex w-full max-w-md flex-col gap-7">
-      <AcademyBrand
+      <AcademyBrand inverse
         href={`/${localeValue}`}
         name={dictionary.common.brandName}
       />
@@ -52,7 +52,7 @@ export default async function LoginPage({
           <LoginForm locale={localeValue} dictionary={dictionary} />
         </CardContent>
       </Card>
-      <Button variant="ghost" asChild>
+      <Button variant="ghost" className="text-sidebar-foreground hover:bg-white/10 hover:text-gold" asChild>
         <Link href={`/${localeValue}`}>{dictionary.auth.backHome}</Link>
       </Button>
     </div>

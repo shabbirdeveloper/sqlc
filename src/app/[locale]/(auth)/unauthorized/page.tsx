@@ -29,7 +29,7 @@ export default async function UnauthorizedPage({
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-7">
-      <AcademyBrand href={`/${localeValue}`} name={dictionary.common.brandName} />
+      <AcademyBrand inverse href={`/${localeValue}`} name={dictionary.common.brandName} />
       <Card>
         <CardHeader>
           <ShieldAlertIcon aria-hidden="true" className="text-primary" />
