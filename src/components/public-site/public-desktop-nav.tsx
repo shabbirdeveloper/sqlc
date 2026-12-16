@@ -2,10 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CheckIcon, ChevronDownIcon, GlobeIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { locales, type Locale } from "@/i18n/config";
 import type { NavItem } from "@/i18n/types";
+import { cn } from "@/lib/utils";
+
+// Each language is shown in its own script so speakers recognise it at a glance.
+const languageNames: Record<Locale, string> = {
+  en: "English",
+  ur: "اردو",
+  ar: "العربية",
+  fa: "فارسی",
+};
 
 function switchLocale(pathname: string, locale: Locale) {
   const parts = pathname.split("/");
@@ -16,28 +31,29 @@ function switchLocale(pathname: string, locale: Locale) {
 export function PublicDesktopNav({ locale, items, label }: { locale: Locale; items: NavItem[]; label: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={label} className="hidden flex-1 items-center justify-center xl:flex">
-      {items.map((item) => {
-        const href = `/${locale}${item.href}`;
-        const active = item.href === "" ? pathname === `/${locale}` : pathname === href || pathname.startsWith(`${href}/`);
-        return (
-          <Button
-            key={item.href || "home"}
-            variant={active ? "secondary" : "ghost"}
-            size="sm"
-            className="px-2.5 text-[0.88rem] font-medium"
-            asChild
-          >
-            <Link
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className="relative after:absolute after:inset-x-3 after:-bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 aria-[current=page]:after:scale-x-0"
-            >
-              {item.label}
-            </Link>
-          </Button>
-        );
-      })}
+    <nav aria-label={label} className="hidden min-w-0 flex-1 justify-center xl:flex">
+      <ul className="flex items-center gap-1">
+        {items.map((item) => {
+          const href = `/${locale}${item.href}`;
+          const active = item.href === "" ? pathname === `/${locale}` : pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <li key={item.href || "home"}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative block px-2.5 py-2 text-[0.88rem] whitespace-nowrap transition-colors duration-300 outline-none after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-gold after:transition-transform after:duration-300 focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50",
+                  active
+                    ? "font-semibold text-primary after:scale-x-100"
+                    : "font-medium text-foreground/70 after:scale-x-0 hover:text-primary hover:after:scale-x-100"
+                )}
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }
@@ -52,22 +68,38 @@ export function PublicLanguageSwitcher({
   const pathname = usePathname();
 
   return (
-    <div
-      className="flex items-center rounded-lg border border-border/80 bg-muted/55 p-0.5"
-      aria-label={label}
-    >
-      {locales.map((language) => (
-        <Button
-          key={language}
-          variant={language === locale ? "secondary" : "ghost"}
-          size="xs"
-          asChild
-        >
-          <Link href={switchLocale(pathname, language)}>
-            {language.toUpperCase()}
-          </Link>
-        </Button>
-      ))}
-    </div>
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger
+        aria-label={label}
+        className="group flex h-9 items-center gap-1.5 rounded-full border border-border/70 px-3 text-xs font-semibold tracking-wide text-foreground/75 transition-colors duration-300 outline-none hover:border-primary/30 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-primary/30 data-[state=open]:text-primary"
+      >
+        <GlobeIcon className="size-3.5" aria-hidden="true" />
+        {locale.toUpperCase()}
+        <ChevronDownIcon
+          className="size-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180"
+          aria-hidden="true"
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" sideOffset={10} className="min-w-44 rounded-2xl p-1.5">
+        {locales.map((language) => (
+          <DropdownMenuItem key={language} asChild className="rounded-xl px-3 py-2">
+            <Link
+              href={switchLocale(pathname, language)}
+              lang={language}
+              aria-current={language === locale ? "true" : undefined}
+              className="flex items-center justify-between gap-4"
+            >
+              <span className="flex items-center gap-3">
+                <span className="w-6 text-[0.7rem] font-semibold text-muted-foreground">
+                  {language.toUpperCase()}
+                </span>
+                <span className="font-medium">{languageNames[language]}</span>
+              </span>
+              {language === locale ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
