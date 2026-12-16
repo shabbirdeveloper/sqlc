@@ -26,6 +26,7 @@ const fa: Dictionary = {
       { label: "خانه", href: "" },
       { label: "دوره‌ها", href: "/courses" },
       { label: "اساتید", href: "/teachers" },
+      { label: "کشورها", href: "/countries" },
       { label: "روش کار", href: "/how-it-works" },
       { label: "درباره ما", href: "/about" },
       { label: "شهریه", href: "/pricing" },

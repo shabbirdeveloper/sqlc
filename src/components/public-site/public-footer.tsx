@@ -43,6 +43,13 @@ const footerFallback: Record<Locale, Dictionary["common"]["footer"]> = {
   },
 };
 
+const countriesLabel: Record<Locale, string> = {
+  en: "Countries we serve",
+  ur: "جن ممالک میں ہم پڑھاتے ہیں",
+  ar: "الدول التي نخدمها",
+  fa: "کشورهایی که آموزش می‌دهیم",
+};
+
 const internationalGuidesLabel: Record<Locale, string> = {
   en: "International class guides",
   ur: "بین الاقوامی کلاسز کی رہنمائی",
@@ -108,6 +115,7 @@ export function PublicFooter({
             <ul className="mt-5 space-y-3 text-sm text-sidebar-foreground/60">
               <li><Link href={`/${locale}/how-it-works`} className="transition-colors hover:text-sidebar-foreground">{footer.howItWorks}</Link></li>
               <li><Link href={`/${locale}/pricing`} className="transition-colors hover:text-sidebar-foreground">{footer.learningPlans}</Link></li>
+              <li><Link href={`/${locale}/countries`} className="transition-colors hover:text-sidebar-foreground">{countriesLabel[locale]}</Link></li>
               <li><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">{footer.safeguarding}</Link></li>
               <li><Link href={`/${locale}/free-trial`} className="transition-colors hover:text-sidebar-foreground">{footer.freeTrial}</Link></li>
             </ul>

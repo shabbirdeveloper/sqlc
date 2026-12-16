@@ -25,6 +25,7 @@ const ar: Dictionary = {
       { label: "الرئيسية", href: "" },
       { label: "الدورات", href: "/courses" },
       { label: "المعلمون", href: "/teachers" },
+      { label: "الدول", href: "/countries" },
       { label: "كيف نعمل", href: "/how-it-works" },
       { label: "من نحن", href: "/about" },
       { label: "الأسعار", href: "/pricing" },

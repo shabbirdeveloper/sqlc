@@ -25,6 +25,7 @@ const ur: Dictionary = {
       { label: "ہوم", href: "" },
       { label: "کورسز", href: "/courses" },
       { label: "اساتذہ", href: "/teachers" },
+      { label: "ممالک", href: "/countries" },
       { label: "طریقۂ کار", href: "/how-it-works" },
       { label: "ہمارے بارے میں", href: "/about" },
       { label: "فیس", href: "/pricing" },

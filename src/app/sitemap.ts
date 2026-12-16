@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { countries } from "@/content/countries";
 import { publicPagesForSitemap } from "@/content/public-seo";
 import { defaultLocale, getLocalizedPath } from "@/i18n/config";
 import { internationalRegions } from "@/i18n/regions";
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: siteUrl(getLocalizedPath(locale, `/blog/${slug}`)),
       lastModified,
     })),
+    ...countries.map(({ slug }) => ({ url: siteUrl(getLocalizedPath(defaultLocale, `/countries/${slug}`)) })),
     ...internationalRegions.map((region) => ({
       url: siteUrl(getLocalizedPath(defaultLocale, `/locations/${region}`)),
     })),

@@ -155,6 +155,17 @@ html[dir="rtl"] .font-heading {
   font-family: var(--font-naskh-arabic);
 }
 
+/* English-only blocks inside an RTL locale (country guides, certificates) keep the Latin typeface. */
+html[dir="rtl"] [lang="en"][dir="ltr"] {
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-manrope);
+  font-family: var(--font-manrope);
+}
+
+html[dir="rtl"] [lang="en"][dir="ltr"] .font-heading {
+  font-family: var(--font-manrope);
+}
+
 @layer components {
   [data-slot="card"] {
     background-image: url("/images/islamic-card-pattern.webp");

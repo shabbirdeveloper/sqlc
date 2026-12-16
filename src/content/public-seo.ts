@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getPublicCopy } from "@/content/public-pages";
+import { countriesIndexCopy } from "@/content/countries";
 import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
 import { publicMetadata } from "@/lib/seo";
 
@@ -54,6 +55,12 @@ const titles = {
     ar: "قدّم طلبًا لتدريس القرآن عبر الإنترنت",
     fa: "درخواست تدریس آنلاین قرآن",
   },
+  countries: {
+    en: "Online Shia Quran Classes by Country",
+    ur: "ملک کے لحاظ سے آن لائن شیعہ قرآن کلاسز",
+    ar: "دروس القرآن الشيعية عبر الإنترنت حسب الدولة",
+    fa: "کلاس آنلاین قرآن شیعه بر اساس کشور",
+  },
   privacy: {
     en: "Privacy Policy",
     fa: "سیاست حریم خصوصی",
@@ -83,6 +90,7 @@ export const publicPagesForSitemap = {
   "/free-trial": locales,
   "/contact": locales,
   "/become-a-tutor": locales,
+  "/countries": locales,
   "/privacy": ["en", "fa"],
   "/terms": ["en", "fa"],
   "/safeguarding": ["en", "fa"],
@@ -110,6 +118,8 @@ function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): 
       return hero.contact[2];
     case "become-a-tutor":
       return hero.tutor[2];
+    case "countries":
+      return countriesIndexCopy[locale].description;
     case "privacy":
     case "terms":
     case "safeguarding":
