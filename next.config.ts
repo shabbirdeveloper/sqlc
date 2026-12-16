@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  images: {
+    // 60 is for soft illustrations; photos keep the default 75.
+    qualities: [60, 75],
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "radix-ui"],
     serverActions: {
