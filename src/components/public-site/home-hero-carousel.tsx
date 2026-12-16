@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 const heroMedia = [
   // Transparent illustration: shown whole on the dark backdrop, purely decorative.
   { src: "/images/quran-trial-art.png", position: "object-contain object-center p-6 sm:p-10", decorative: true },
-  { src: "/images/shia-taleem-female-teacher.png", position: "object-cover object-[center_36%]", decorative: false },
-  { src: "/images/hero-online-class.png", position: "object-cover object-center", decorative: false },
+  { src: "/images/sqlc-quran-teacher.webp", position: "object-cover object-[36%_27%]", decorative: false },
+  { src: "/images/sqlc-student-online-class.webp", position: "object-cover object-[60%_35%]", decorative: false },
 ] as const;
 
 const slideIntervalMs = 6500;
@@ -62,7 +62,7 @@ export function HomeHeroCarousel({
       aria-label={labels.label}
       aria-roledescription="carousel"
       data-home-hero
-      className="relative isolate flex min-h-[clamp(38rem,calc(100svh-8rem),52rem)] w-full overflow-hidden border-b border-border/70 bg-sidebar"
+      className="relative isolate flex min-h-[clamp(34rem,calc(100svh-14rem),52rem)] md:min-h-[clamp(38rem,calc(100svh-8rem),52rem)] w-full overflow-hidden border-b border-border/70 bg-sidebar"
       onMouseEnter={() => setInteractionPaused(true)}
       onMouseLeave={() => setInteractionPaused(false)}
       onFocusCapture={() => setInteractionPaused(true)}
