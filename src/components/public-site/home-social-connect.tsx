@@ -3,9 +3,8 @@
 import { ArrowUpIcon, ArrowUpRightIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { whatsappNumber } from "@/content/contact";
 import type { Locale } from "@/i18n/config";
-
-const whatsappNumber = "923195951872";
 
 const socialCopy: Record<
   Locale,

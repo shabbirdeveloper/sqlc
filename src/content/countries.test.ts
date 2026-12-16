@@ -30,7 +30,7 @@ describe("countries content", () => {
 
   it("builds an encoded WhatsApp link that names the country", () => {
     const href = countryWhatsappHref(getCountry("saudi-arabia")!);
-    expect(href.startsWith("https://wa.me/923195951872?text=")).toBe(true);
+    expect(href.startsWith("https://wa.me/923706882004?text=")).toBe(true);
     expect(decodeURIComponent(href.split("text=")[1]!)).toContain("Saudi Arabia");
   });
 });
