@@ -10,6 +10,11 @@ import { getPublicCourse, getRelatedPublicCourses } from "@/server/repositories/
 
 type CourseParams = { params: Promise<{ locale: string; slug: string }> };
 
+/** Nothing at build time: each page is built on its first visit, then reused. */
+export function generateStaticParams() {
+  return [];
+}
+
 async function getPageCourse({ params }: CourseParams) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();

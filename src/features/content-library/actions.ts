@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { PERMISSIONS } from "@/config/permissions";
 import { blogPostSchema, contentCommandSchema, galleryItemSchema } from "@/features/content-library/schemas";
 import { locales } from "@/i18n/config";
+import { refreshPublicContent } from "@/lib/public-content-cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getCurrentUserAccess } from "@/server/authorization/access";
 import { hasPermission } from "@/server/authorization/permissions";
@@ -24,6 +25,7 @@ function readPayload(formData: FormData): unknown {
 }
 
 function refreshContent(): void {
+  refreshPublicContent();
   for (const locale of locales) {
     revalidatePath(`/${locale}/blog`);
     revalidatePath(`/${locale}/gallery`);

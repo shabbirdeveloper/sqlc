@@ -1,5 +1,6 @@
 import "server-only";
 
+import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export type PricingCurrency = {
@@ -153,7 +154,7 @@ function assemblePackages(
 }
 
 export async function getPublicPricingData(): Promise<PricingData> {
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
   if (!supabase) return fallbackPricingData;
 
   const [packagesResult, currenciesResult, featuresResult, pricesResult, contentResult] = await Promise.all([

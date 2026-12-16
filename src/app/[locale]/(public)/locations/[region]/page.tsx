@@ -8,11 +8,15 @@ import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-s
 import { Button } from "@/components/ui/button";
 import { internationalGuides } from "@/content/international-guides";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { isRegion } from "@/i18n/regions";
+import { internationalRegions, isRegion } from "@/i18n/regions";
 import { publicMetadata } from "@/lib/seo";
 import { getPublicCourses } from "@/server/repositories/public-site-repository";
 
 type GuideParams = { params: Promise<{ locale: string; region: string }> };
+
+export function generateStaticParams() {
+  return internationalRegions.map((region) => ({ region }));
+}
 
 async function getGuide({ params }: GuideParams) {
   const { locale, region } = await params;
