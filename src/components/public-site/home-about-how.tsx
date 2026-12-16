@@ -87,7 +87,7 @@ export function HomeAboutHow({ locale }: { locale: Locale }) {
             className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted shadow-2xl shadow-foreground/10"
           >
             <Image
-              src="/images/hero-online-class.png"
+              src="/images/sqlc-student-online-class.webp"
               alt={sectionCopy.aboutTitle}
               fill
               sizes="(min-width: 1280px) 600px, (min-width: 1024px) 52vw, 100vw"

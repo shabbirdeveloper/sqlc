@@ -2,7 +2,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: quran-ayah-ticker 30s linear infinite;
+  animation: quran-ayah-ticker 150s linear infinite;
 }
 
 .ticker:hover .track {
@@ -20,8 +20,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+  }
+
   .track {
-    width: 100%;
     animation: none;
   }
 

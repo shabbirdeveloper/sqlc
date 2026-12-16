@@ -46,7 +46,7 @@ export function HomeTrust({
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-8">
           <div data-premium-hover="media" className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-muted shadow-2xl shadow-foreground/10 sm:min-h-[30rem]">
             <Image
-              src="/images/shia-taleem-female-teacher.png"
+              src="/images/sqlc-quran-teacher.webp"
               alt={dictionary.home.teachersTitle}
               fill
               sizes="(min-width: 1280px) 480px, (min-width: 1024px) 42vw, 100vw"

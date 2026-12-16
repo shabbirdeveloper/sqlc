@@ -155,6 +155,17 @@ html[dir="rtl"] .font-heading {
   font-family: var(--font-naskh-arabic);
 }
 
+/* English-only blocks inside an RTL locale (country guides, certificates) keep the Latin typeface. */
+html[dir="rtl"] [lang="en"][dir="ltr"] {
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-manrope);
+  font-family: var(--font-manrope);
+}
+
+html[dir="rtl"] [lang="en"][dir="ltr"] .font-heading {
+  font-family: var(--font-manrope);
+}
+
 @layer components {
   [data-slot="card"] {
     background-image: url("/images/islamic-card-pattern.webp");
@@ -280,33 +291,6 @@ html[dir="rtl"] .font-heading {
       box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .public-site [data-scroll-reveal] {
-    transition:
-      opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
-      filter 560ms ease-out;
-  }
-
-  .public-site [data-scroll-reveal="pending"] {
-    opacity: 0;
-    filter: blur(2px);
-    transform: translate3d(0, 1.25rem, 0) scale(0.995);
-    will-change: opacity, transform, filter;
-  }
-
-  .public-site [data-scroll-reveal="visible"] {
-    opacity: 1;
-    filter: none;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  .public-site main[data-home-page] > section:nth-of-type(odd)[data-scroll-reveal="pending"] {
-    transform: translate3d(1.5rem, 1.25rem, 0) scale(0.995);
-  }
-
-  .public-site main[data-home-page] > section:nth-of-type(even)[data-scroll-reveal="pending"] {
-    transform: translate3d(-1.5rem, 1.25rem, 0) scale(0.995);
-  }
 
   .home-entrance-overlay {
     animation: home-entrance-finish 1.55s both;
@@ -760,6 +744,121 @@ html {
 
     html[dir="rtl"] .public-site::before {
       transform-origin: right;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Premium scroll motion. Sections fade in softly; their headings, text,
+   cards and images then rise in one after another. Uses `animation` with
+   backwards fill so hover transitions on the same elements keep working.
+--------------------------------------------------------------------------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.25rem, 0) scale(0.985);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes reveal-media {
+  from {
+    opacity: 0;
+    clip-path: inset(14% 6% 14% 6% round 2rem);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 2rem);
+  }
+}
+
+@keyframes reveal-media-image {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-site [data-scroll-reveal] {
+    transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .public-site [data-scroll-reveal="pending"] {
+    opacity: 0.001;
+  }
+
+  .public-site [data-scroll-reveal="pending"] [data-reveal-item] {
+    opacity: 0;
+  }
+
+  .public-site [data-scroll-reveal="visible"] [data-reveal-item="rise"] {
+    animation: reveal-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(140ms + min(var(--reveal-i, 0), 10) * 85ms);
+  }
+
+  .public-site [data-scroll-reveal="visible"] [data-reveal-item="media"] {
+    animation: reveal-media 1400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(100ms + min(var(--reveal-i, 0), 10) * 85ms);
+  }
+
+  .public-site [data-scroll-reveal="visible"] [data-reveal-item="media"] img {
+    animation: reveal-media-image 1800ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(100ms + min(var(--reveal-i, 0), 10) * 85ms);
+  }
+}
+
+/* Hero: content drifts up and fades, the photo sinks slower (parallax). */
+@keyframes hero-content-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -5rem, 0) scale(0.97);
+  }
+}
+
+@keyframes hero-media-out {
+  to {
+    transform: translate3d(0, 18%, 0) scale(1.08);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .public-site [data-hero-parallax] {
+      animation: hero-content-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 75vh;
+    }
+
+    .public-site [data-hero-media-parallax] {
+      animation: hero-media-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
     }
   }
 }

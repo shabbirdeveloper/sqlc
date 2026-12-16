@@ -24,6 +24,7 @@ const en: Dictionary = {
       { label: "Home", href: "" },
       { label: "Courses", href: "/courses" },
       { label: "Teachers", href: "/teachers" },
+      { label: "Countries", href: "/countries" },
       { label: "How It Works", href: "/how-it-works" },
       { label: "About", href: "/about" },
       { label: "Pricing", href: "/pricing" },
