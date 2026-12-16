@@ -5,7 +5,8 @@ import { ArrowUpRightIcon, GiftIcon, MapPinIcon } from "lucide-react";
 
 import { WhatsappIcon } from "@/components/countries/whatsapp-icon";
 import { PublicPageHero } from "@/components/public-site/public-page-hero";
-import { countries, countriesIndexCopy, countryRegionOrder, whatsappNumber } from "@/content/countries";
+import { whatsappNumber } from "@/content/contact";
+import { countries, countriesIndexCopy, countryRegionOrder } from "@/content/countries";
 import { metadataForPublicPage } from "@/content/public-seo";
 import { isLocale } from "@/i18n/config";
 

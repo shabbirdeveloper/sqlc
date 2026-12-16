@@ -1,3 +1,4 @@
+import { whatsappNumber } from "@/content/contact";
 import type { Locale } from "@/i18n/config";
 
 export type CountryRegion = "americas" | "europe" | "oceania" | "gulf";
@@ -19,8 +20,6 @@ export type Country = {
   intro: string;
   courseSlugs: readonly string[];
 };
-
-export const whatsappNumber = "923195951872";
 
 export function countryWhatsappHref(country: Country): string {
   const message = `Assalamu Alaikum, I am contacting you from ${country.names.en}. I would like to book the 2-day free trial at Shia Quran Learning Center.`;
