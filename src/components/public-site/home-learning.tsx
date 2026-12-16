@@ -177,6 +177,7 @@ export function HomeLearning({
           <div className="relative mx-auto aspect-[4/3] w-full max-w-sm">
             <Image
               src="/images/quran-trial-art.png"
+              quality={60}
               alt=""
               fill
               sizes="384px"

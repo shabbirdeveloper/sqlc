@@ -155,11 +155,11 @@ export function PublicFooter({
           </ul>
         </nav>
         <Separator className="my-6 bg-sidebar-border" />
-        <div className="flex flex-col gap-3 text-sm text-sidebar-foreground/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 text-sm text-sidebar-foreground/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getUTCFullYear()} {dictionary.common.brandName}</p>
           <div className="flex flex-wrap gap-5"><Link href={`/${locale}/privacy`} className="transition-colors hover:text-sidebar-foreground">Privacy</Link><Link href={`/${locale}/terms`} className="transition-colors hover:text-sidebar-foreground">Terms</Link><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">Safeguarding</Link><Link href={`/${locale}/become-a-tutor`} className="transition-colors hover:text-sidebar-foreground">Apply as tutor</Link><Link href={`/${locale}/login`} className="transition-colors hover:text-sidebar-foreground">{dictionary.common.signIn}</Link></div>
         </div>
-        <p className="mt-6 text-center text-xs text-sidebar-foreground/40">
+        <p className="mt-6 text-center text-xs text-sidebar-foreground/70">
           Powered by{" "}
           <a
             href="https://www.northdigitaltech.com/"

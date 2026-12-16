@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 const heroMedia = [
   // Transparent illustration: shown whole on the dark backdrop, purely decorative.
-  { src: "/images/quran-trial-art.png", position: "object-contain object-center p-6 sm:p-10", decorative: true },
-  { src: "/images/sqlc-quran-teacher.webp", position: "object-cover object-[36%_27%]", decorative: false },
-  { src: "/images/sqlc-student-online-class.webp", position: "object-cover object-[60%_35%]", decorative: false },
+  { src: "/images/quran-trial-art.png", position: "object-contain object-center p-6 sm:p-10", sizes: "(min-width: 768px) 56rem, 90vw", quality: 60, decorative: true },
+  { src: "/images/sqlc-quran-teacher.webp", position: "object-cover object-[36%_27%]", sizes: "100vw", quality: 75, decorative: false },
+  { src: "/images/sqlc-student-online-class.webp", position: "object-cover object-[60%_35%]", sizes: "100vw", quality: 75, decorative: false },
 ] as const;
 
 const slideIntervalMs = 6500;
@@ -103,10 +103,11 @@ export function HomeHeroCarousel({
               src={media.src}
               alt={media.decorative ? "" : imageAlt}
               fill
-              sizes="100vw"
+              sizes={media.sizes}
+              quality={media.quality}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
-              aria-hidden={index !== activeIndex}
+              aria-hidden={media.decorative ? undefined : index !== activeIndex}
               className={cn(
                 "motion-safe:transition-[opacity,transform] motion-safe:duration-1000 motion-safe:ease-out motion-reduce:transition-none",
                 media.position,
