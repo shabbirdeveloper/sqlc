@@ -11,6 +11,7 @@ import {
   UserRoundCheckIcon,
 } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -81,9 +82,7 @@ export function HomeTrust({
                       className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--gold)_24%,transparent),transparent_60%)] opacity-40 transition-opacity duration-500 group-hover:opacity-100"
                       aria-hidden="true"
                     />
-                    <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-white/10 text-gold transition-colors duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-sidebar [&_svg]:size-5">
-                      <Icon aria-hidden="true" />
-                    </span>
+                    <IslamicStar icon={Icon} tone="glass" />
                     <span className="relative font-heading text-sm leading-snug font-bold tracking-tight text-white sm:text-base">
                       {point}
                     </span>

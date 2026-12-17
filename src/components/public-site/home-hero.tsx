@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRightIcon, BookOpenIcon, ClipboardListIcon, UserRoundCheckIcon } from "lucide-react";
 
 import { HomeHeroCarousel } from "@/components/public-site/home-hero-carousel";
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { QuranAyahTicker } from "@/components/public-site/quran-ayah-ticker";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
@@ -61,9 +62,7 @@ export function HomeHero({ locale, dictionary }: { locale: Locale; dictionary: D
                   />
 
                   <div className="relative flex items-start justify-between gap-4">
-                    <span className="flex size-12 items-center justify-center rounded-2xl border border-gold/40 bg-white/10 text-gold transition-colors duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-sidebar [&_svg]:size-5">
-                      <Icon aria-hidden="true" />
-                    </span>
+                    <IslamicStar icon={Icon} tone="glass" />
                     <span className="font-heading text-sm font-semibold tracking-[0.08em] text-gold tabular-nums">
                       {number}
                     </span>

@@ -12,6 +12,7 @@ import {
   UserRoundIcon,
 } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -65,9 +66,7 @@ export function HomeLearning({
                   data-premium-hover="row"
                   className="group grid grid-cols-[auto_1fr] gap-4 border-b border-border/80 py-6 last:border-b-0 last:pb-0 sm:grid-cols-[auto_0.55fr_1fr] sm:items-center sm:gap-6"
                 >
-                  <span data-hover-icon className="flex size-11 items-center justify-center rounded-full bg-warm-surface text-primary">
-                    <Icon aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={Icon} />
                   <h3 className="font-heading font-semibold tracking-tight">{item.title}</h3>
                   <p className="col-start-2 text-sm leading-6 text-muted-foreground sm:col-start-3">
                     {item.description}
@@ -106,9 +105,7 @@ export function HomeLearning({
                   className="group gap-7 bg-background py-7 ring-primary/10 hover:ring-primary/25"
                 >
                   <CardHeader className="gap-5 px-7 sm:px-8">
-                    <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Icon aria-hidden="true" />
-                    </span>
+                    <IslamicStar icon={Icon} className="size-16" />
                     <div>
                       <CardTitle className="text-xl font-semibold tracking-tight sm:text-2xl">
                         {course.title}
@@ -143,9 +140,7 @@ export function HomeLearning({
                   href={`/${locale}/courses`}
                   className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-border/80 py-6"
                 >
-                  <span className="flex size-10 items-center justify-center rounded-full border border-primary/20 bg-background text-primary">
-                    <Icon aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={Icon} />
                   <span>
                     <span className="block font-heading font-semibold tracking-tight">{course.title}</span>
                     <span className="mt-1 block text-sm leading-6 text-muted-foreground">{course.description}</span>

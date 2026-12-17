@@ -7,6 +7,8 @@ import {
   UserRoundCheckIcon,
 } from "lucide-react";
 
+import plaque from "@/components/public-site/islamic-plaque.module.css";
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 
@@ -106,27 +108,20 @@ export function HomeAboutHow({ locale }: { locale: Locale }) {
               {sectionCopy.aboutSupport}
             </p>
 
-            <ul className="mt-8 border-t border-border/80">
-              {sectionCopy.principles.map((principle, index) => {
-                const Icon = principleIcons[index] ?? BookOpenCheckIcon;
-                return (
-                  <li
-                    key={principle}
-                    data-premium-hover="row"
-                    className="group flex items-center gap-4 border-b border-border/80 py-4"
-                  >
-                    <span
-                      data-hover-icon
-                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warm-surface text-primary"
-                    >
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-heading text-sm font-semibold tracking-tight sm:text-base">
-                      {principle}
-                    </span>
-                  </li>
-                );
-              })}
+            <ul className="mt-8 grid gap-4">
+              {sectionCopy.principles.map((principle, index) => (
+                <li
+                  key={principle}
+                  className={`${plaque.plaque} group flex items-center gap-4 px-5 py-4 sm:gap-5 sm:px-6`}
+                >
+                  <span className={plaque.frame} aria-hidden="true" />
+                  <span className={`${plaque.surface} public-page-hero-pattern`} aria-hidden="true" />
+                  <IslamicStar icon={principleIcons[index] ?? BookOpenCheckIcon} tone="glass" />
+                  <span className="font-heading text-base leading-snug font-bold tracking-tight text-white sm:text-lg">
+                    {principle}
+                  </span>
+                </li>
+              ))}
             </ul>
 
             <Button variant="outline" size="lg" className="mt-8" asChild>
