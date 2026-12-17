@@ -25,21 +25,22 @@ const accessPayloadSchema = z.object({
 export async function readAccessFromClient(
   supabase: SupabaseClient
 ): Promise<UserAccess | null> {
-  const {
-    data: { user },
-    error: userError,
-  } = await supabase.auth.getUser();
+  // Checks the token's signature here instead of asking the Auth server on every
+  // page. The access query below still re-checks the account in the database.
+  const { data: claimsData, error: claimsError } = await supabase.auth.getClaims();
 
-  if (userError || !user) {
+  if (claimsError || !claimsData) {
     return null;
   }
+
+  const { sub: userId, email } = claimsData.claims;
 
   const { data, error } = await supabase.rpc("get_current_user_access");
 
   if (error) {
     return {
-      userId: user.id,
-      email: user.email ?? null,
+      userId,
+      email: email ?? null,
       displayName: null,
       timeZone: "UTC",
       roles: [],

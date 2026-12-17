@@ -9,7 +9,9 @@ import { getAdminGalleryItems } from "@/server/repositories/content-library-repo
 export default async function AdminGalleryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  await requirePermission(locale, PERMISSIONS.CONTENT_MANAGE, `/${locale}/admin/gallery`);
-  const items = await getAdminGalleryItems();
+  const [, items] = await Promise.all([
+    requirePermission(locale, PERMISSIONS.CONTENT_MANAGE, `/${locale}/admin/gallery`),
+    getAdminGalleryItems(),
+  ]);
   return <GalleryAdmin locale={locale} items={items} />;
 }

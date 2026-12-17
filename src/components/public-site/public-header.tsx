@@ -44,7 +44,7 @@ export function PublicHeader({
             />
             <Link
               href={`/${locale}/login`}
-              className="rounded-full px-3 py-2 text-[0.84rem] font-semibold text-foreground/75 transition-colors duration-300 outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="rounded-full px-3 py-2 text-[0.78rem] font-semibold whitespace-nowrap uppercase text-foreground/75 transition-colors duration-300 outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {dictionary.common.signIn}
             </Link>

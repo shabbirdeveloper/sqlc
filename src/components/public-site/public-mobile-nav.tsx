@@ -123,7 +123,7 @@ export function PublicMobileNav({
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-heading text-xl font-semibold tracking-tight">{item.label}</span>
+                <span className="font-heading text-lg font-semibold uppercase">{item.label}</span>
                 <ArrowUpRightIcon
                   aria-hidden="true"
                   className="ms-auto size-5 -translate-x-2 text-gold opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 rtl:-scale-x-100"

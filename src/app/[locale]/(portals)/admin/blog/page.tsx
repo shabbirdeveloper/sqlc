@@ -9,8 +9,10 @@ import { getAdminBlogPosts } from "@/server/repositories/content-library-reposit
 export default async function AdminBlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  await requirePermission(locale, PERMISSIONS.CONTENT_MANAGE, `/${locale}/admin/blog`);
-  const posts = await getAdminBlogPosts();
+  const [, posts] = await Promise.all([
+    requirePermission(locale, PERMISSIONS.CONTENT_MANAGE, `/${locale}/admin/blog`),
+    getAdminBlogPosts(),
+  ]);
   return <BlogAdmin locale={locale} posts={posts} />;
 }
 

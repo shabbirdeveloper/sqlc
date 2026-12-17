@@ -12,11 +12,11 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   if (!isLocale(localeValue)) notFound();
 
   const requestedPath = `/${localeValue}/admin`;
-  const [dictionary] = await Promise.all([
+  const [dictionary, , summary] = await Promise.all([
     getDictionary(localeValue),
     requirePermission(localeValue, PERMISSIONS.PORTAL_ADMIN_VIEW, requestedPath),
+    getAdminSummary(),
   ]);
-  const summary = await getAdminSummary();
 
   return <AdminDashboard locale={localeValue} summary={summary} dictionary={dictionary} />;
 }
