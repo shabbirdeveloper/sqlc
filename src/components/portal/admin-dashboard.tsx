@@ -8,6 +8,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
@@ -50,13 +51,14 @@ export function AdminDashboard({
         {metricLabels.map((label, index) => {
           const Icon = metricIcons[index] ?? GraduationCapIcon;
           return (
-            <Card key={label} size="sm">
-              <CardHeader>
-                <div className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground"><Icon aria-hidden="true" /></div>
-                <CardDescription>{label}</CardDescription>
-                <CardTitle className="text-3xl">{metricValues[index] ?? "—"}</CardTitle>
-              </CardHeader>
-              <CardContent />
+            <Card key={label} className="group bg-sidebar text-sidebar-foreground">
+              <CardContent className="flex items-center gap-4">
+                <IslamicStar icon={Icon} tone="glass" />
+                <div>
+                  <p className="font-heading text-3xl font-bold text-white tabular-nums">{metricValues[index] ?? "—"}</p>
+                  <p className="mt-1 text-sm font-medium text-white/85">{label}</p>
+                </div>
+              </CardContent>
             </Card>
           );
         })}
