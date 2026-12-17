@@ -42,10 +42,12 @@ export function PublicDesktopNav({ locale, items, label }: { locale: Locale; ite
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative block px-2.5 py-2 text-[0.88rem] whitespace-nowrap transition-colors duration-300 outline-none after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-gold after:transition-transform after:duration-300 focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "relative block px-2 py-2 whitespace-nowrap uppercase transition-colors duration-300 outline-none after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-gold after:transition-transform after:duration-300 focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50",
+                  // Capitals are wider, so Latin labels are set smaller; Arabic-script labels keep their size.
+                  locale === "en" ? "text-[0.76rem] tracking-[0.03em]" : "text-[0.88rem]",
                   active
-                    ? "font-semibold text-primary after:scale-x-100"
-                    : "font-medium text-foreground/70 after:scale-x-0 hover:text-primary hover:after:scale-x-100"
+                    ? "font-bold text-primary after:scale-x-100"
+                    : "font-semibold text-foreground/75 after:scale-x-0 hover:text-primary hover:after:scale-x-100"
                 )}
               >
                 {item.label}
