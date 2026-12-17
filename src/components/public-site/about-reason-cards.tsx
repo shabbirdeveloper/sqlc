@@ -10,6 +10,7 @@ import {
   UsersRoundIcon,
 } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { cn } from "@/lib/utils";
 
 const reasonIcons = [
@@ -51,15 +52,7 @@ export function AboutReasonCards({ items }: { items: readonly ReasonItem[] }) {
                 "z-10 -translate-y-1 rounded-2xl border-transparent bg-sidebar text-sidebar-foreground ring-1 ring-gold/50 shadow-2xl shadow-sidebar/25"
             )}
           >
-            <span
-              data-reason-icon
-              className={cn(
-                "flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-[transform,background-color,color] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-gold group-hover:text-sidebar",
-                isSelected && "scale-110 -rotate-3 bg-gold text-sidebar"
-              )}
-            >
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
+            <IslamicStar icon={Icon} className="size-16" />
             <h3 className="mt-6 font-heading text-xl font-semibold tracking-[-0.02em]">
               {item.title}
             </h3>

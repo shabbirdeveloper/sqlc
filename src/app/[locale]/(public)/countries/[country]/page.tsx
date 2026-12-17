@@ -17,6 +17,7 @@ import {
 
 import { CountryFlag } from "@/components/countries/country-flag";
 import { WhatsappIcon } from "@/components/countries/whatsapp-icon";
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
 import { countries, countryWhatsappHref, getCountry, type Country } from "@/content/countries";
 import { defaultLocale, isLocale } from "@/i18n/config";
@@ -193,9 +194,7 @@ export default async function CountryPage(props: CountryParams) {
               key={title}
               className="group flex items-center gap-4 rounded-2xl border border-primary/10 bg-card p-4 shadow-[0_18px_40px_-32px_rgb(0_0_0_/_45%)] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_26px_50px_-30px_color-mix(in_oklab,var(--primary)_50%,transparent)]"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-primary/10 bg-warm-surface text-primary transition-colors duration-500 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
+              <IslamicStar icon={Icon} />
               <div>
                 <p className="font-heading font-bold tracking-tight">{title}</p>
                 <p className="text-sm text-muted-foreground">{body}</p>
@@ -226,9 +225,7 @@ export default async function CountryPage(props: CountryParams) {
                   href={`/${locale}/courses/${course.slug}`}
                   className="group flex h-full flex-col rounded-3xl border border-primary/10 bg-card p-6 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_30px_60px_-34px_color-mix(in_oklab,var(--primary)_45%,transparent)]"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-2xl border border-primary/10 bg-warm-surface text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                    <BookOpenIcon className="size-5" aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={BookOpenIcon} />
                   <h3 className="mt-5 font-heading text-lg font-bold tracking-tight">{course.title}</h3>
                   <p className="mt-2 leading-7 text-muted-foreground">{course.summary}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-5 text-xs font-medium text-muted-foreground">
@@ -249,10 +246,8 @@ export default async function CountryPage(props: CountryParams) {
       {/* Teachers + online classes */}
       <section className="border-b border-border/70 bg-warm-surface py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <article className="group/card relative overflow-hidden rounded-3xl border border-primary/10 bg-card p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_34px_70px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)] sm:p-9">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground transition-colors duration-500 group-hover/card:bg-gold group-hover/card:text-sidebar">
-              <UsersRoundIcon className="size-5" aria-hidden="true" />
-            </span>
+          <article className="group group/card relative overflow-hidden rounded-3xl border border-primary/10 bg-card p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_34px_70px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)] sm:p-9">
+            <IslamicStar icon={UsersRoundIcon} className="size-16" />
             <h2 className="mt-6 font-heading text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Qualified male and female teachers</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               Families {country.inPhrase} can choose a qualified male or female teacher. Many parents prefer a female teacher for daughters and young children, and adult learners can ask for the teacher they feel most comfortable with.
@@ -263,9 +258,7 @@ export default async function CountryPage(props: CountryParams) {
                 ["Male teachers", "For boys, brothers and adult learners"],
               ].map(([title, body]) => (
                 <div key={title} className="group/option flex items-start gap-3 rounded-2xl border border-primary/10 bg-warm-surface/50 p-4 transition-colors duration-300 hover:border-primary/40 hover:bg-warm-surface">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-gold ring-1 ring-primary/10 transition-colors duration-300 group-hover/option:bg-primary group-hover/option:text-gold">
-                    <UserRoundIcon className="size-4" aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={UserRoundIcon} small className="size-10" />
                   <div>
                     <p className="font-semibold">{title}</p>
                     <p className="text-sm text-muted-foreground">{body}</p>
@@ -278,10 +271,8 @@ export default async function CountryPage(props: CountryParams) {
             </Link>
           </article>
 
-          <article className="group/card relative overflow-hidden rounded-3xl border border-primary/10 bg-card p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_34px_70px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)] sm:p-9">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground transition-colors duration-500 group-hover/card:bg-gold group-hover/card:text-sidebar">
-              <LaptopIcon className="size-5" aria-hidden="true" />
-            </span>
+          <article className="group group/card relative overflow-hidden rounded-3xl border border-primary/10 bg-card p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_34px_70px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)] sm:p-9">
+            <IslamicStar icon={LaptopIcon} className="size-16" />
             <h2 className="mt-6 font-heading text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">Online classes from home</h2>
             <ul className="mt-5 space-y-1">
               {[
@@ -291,9 +282,7 @@ export default async function CountryPage(props: CountryParams) {
                 "Teacher feedback and progress families can follow",
               ].map((item) => (
                 <li key={item} className="group/row -mx-3 flex items-start gap-3 rounded-xl px-3 py-1.5 leading-7 transition-colors duration-300 hover:bg-warm-surface">
-                  <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold transition-colors duration-300 group-hover/row:bg-gold group-hover/row:text-sidebar">
-                    <CheckIcon className="size-3" aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={CheckIcon} small className="size-7" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -323,10 +312,8 @@ export default async function CountryPage(props: CountryParams) {
                 ["Choose a plan", "Review the recommended course, weekly schedule and monthly fee."],
                 ["Start classes", "Regular live classes begin at the agreed times."],
               ].map(([title, body], index) => (
-                <li key={title} className="group/step relative flex gap-5 rounded-2xl py-3 pe-4 transition-colors duration-300 hover:bg-warm-surface/70">
-                  <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-background font-heading text-sm font-bold text-primary tabular-nums transition-colors duration-300 group-hover/step:border-primary group-hover/step:bg-primary group-hover/step:text-primary-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <li key={title} className="group group/step relative flex gap-5 rounded-2xl py-3 pe-4 transition-colors duration-300 hover:bg-warm-surface/70">
+                  <IslamicStar small className="z-10 size-10">{index + 1}</IslamicStar>
                   <div>
                     <h3 className="font-heading text-lg font-bold tracking-tight transition-colors duration-300 group-hover/step:text-primary">{title}</h3>
                     <p className="mt-1 leading-7 text-muted-foreground">{body}</p>

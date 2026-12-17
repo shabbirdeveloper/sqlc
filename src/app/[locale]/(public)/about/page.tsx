@@ -20,6 +20,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { AboutReasonCards } from "@/components/public-site/about-reason-cards";
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { aboutPageCopy as copy } from "@/content/about-page";
 import { metadataForPublicPage } from "@/content/public-seo";
@@ -113,8 +114,8 @@ export default async function AboutPage({
             {copy.differences.items.map((item, index) => {
               const Icon = differenceIcons[index];
               return (
-                <article key={item.title} className="bg-sidebar p-7 sm:p-9">
-                  <Icon className="size-7 text-gold" aria-hidden="true" />
+                <article key={item.title} className="group bg-sidebar p-7 sm:p-9">
+                  <IslamicStar icon={Icon} tone="glass" className="size-16" />
                   <h3 className="mt-7 font-heading text-xl font-semibold">
                     {item.title}
                   </h3>
@@ -131,12 +132,8 @@ export default async function AboutPage({
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
           {[copy.mission, copy.vision].map((section, index) => (
-            <article key={section.title} className="relative border-t-2 border-primary pt-8">
-              {index === 0 ? (
-                <ShieldCheckIcon className="size-8 text-primary" aria-hidden="true" />
-              ) : (
-                <MonitorPlayIcon className="size-8 text-primary" aria-hidden="true" />
-              )}
+            <article key={section.title} className="group relative border-t-2 border-primary pt-8">
+              <IslamicStar icon={index === 0 ? ShieldCheckIcon : MonitorPlayIcon} className="size-16" />
               <h2 className="mt-7 font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
                 {section.title}
               </h2>
@@ -191,7 +188,7 @@ export default async function AboutPage({
       <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20 lg:px-8">
           <div>
-            <BookOpenCheckIcon className="size-10 text-primary" aria-hidden="true" />
+            <IslamicStar icon={BookOpenCheckIcon} className="size-16" />
             <h2 className="mt-7 font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">
               {copy.foundations.title}
             </h2>
@@ -207,11 +204,9 @@ export default async function AboutPage({
               {copy.foundations.steps.map((step) => (
                 <li
                   key={step}
-                  className="flex min-h-16 items-center gap-3 rounded-xl border bg-warm-surface px-5 py-4 text-sm font-medium"
+                  className="group flex min-h-16 items-center gap-3 rounded-xl border bg-warm-surface px-5 py-4 text-sm font-medium"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <CheckIcon className="size-4" aria-hidden="true" />
-                  </span>
+                  <IslamicStar icon={CheckIcon} small />
                   {step}
                 </li>
               ))}

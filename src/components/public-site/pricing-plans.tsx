@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, Clock3Icon, GraduationCapIcon, SparklesIcon } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
@@ -23,10 +24,10 @@ function PackageCard({ locale, pricingPackage, currencies }: {
   });
 
   return (
-    <Card data-premium-interactive="true" className={pricingPackage.is_featured ? "relative h-full bg-sidebar text-sidebar-foreground ring-2 ring-primary shadow-2xl shadow-sidebar/20" : "h-full bg-sidebar text-sidebar-foreground ring-1 ring-sidebar-border shadow-xl shadow-sidebar/10"}>
+    <Card data-premium-interactive="true" className={pricingPackage.is_featured ? "group relative h-full bg-sidebar text-sidebar-foreground ring-2 ring-primary shadow-2xl shadow-sidebar/20" : "group h-full bg-sidebar text-sidebar-foreground ring-1 ring-sidebar-border shadow-xl shadow-sidebar/10"}>
       {pricingPackage.badge_text ? <div className="absolute end-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-sidebar">{pricingPackage.badge_text}</div> : null}
       <CardHeader className="gap-4 px-6 pt-7">
-        <div className="flex size-11 items-center justify-center rounded-xl bg-sidebar-accent text-gold ring-1 ring-sidebar-border"><GraduationCapIcon className="size-5" aria-hidden="true" /></div>
+        <IslamicStar icon={GraduationCapIcon} tone="glass" />
         <div className="flex flex-col gap-2">
           <CardTitle className="text-xl font-semibold text-sidebar-foreground">{pricingPackage.title}</CardTitle>
           <p className="min-h-10 text-sm leading-6 text-sidebar-foreground/70">{pricingPackage.description}</p>
@@ -37,7 +38,7 @@ function PackageCard({ locale, pricingPackage, currencies }: {
           <span className="flex items-center gap-2"><Clock3Icon className="size-4 text-gold" aria-hidden="true" />{pricingPackage.class_duration_minutes} minute class</span>
           <span className="flex items-center gap-2 text-sidebar-foreground/70"><GraduationCapIcon className="size-4 text-gold" aria-hidden="true" />{pricingPackage.class_type}</span>
         </div>
-        {pricingPackage.features.length ? <ul className="flex flex-col gap-3">{pricingPackage.features.map((feature) => <li key={feature.id} className="flex gap-3 text-sm leading-5 text-sidebar-foreground/85"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><CheckIcon className="size-3" aria-hidden="true" /></span>{feature.feature_text}</li>)}</ul> : null}
+        {pricingPackage.features.length ? <ul className="flex flex-col gap-3">{pricingPackage.features.map((feature) => <li key={feature.id} className="flex gap-3 text-sm leading-5 text-sidebar-foreground/85"><IslamicStar icon={CheckIcon} small tone="glass" className="-mt-0.5 size-6" />{feature.feature_text}</li>)}</ul> : null}
         <div className="mt-auto flex flex-col gap-2 rounded-xl bg-sidebar-accent/70 p-4 ring-1 ring-sidebar-border">
           {prices.map(({ currency, amount }) => <div key={currency.code} className="flex items-center justify-between gap-3 text-sm"><span className="font-semibold text-sidebar-foreground/75">{currency.code}</span><span className="font-semibold text-sidebar-foreground">{currency.symbol}{new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)}{pricingPackage.billing_period_label}</span></div>)}
           {!prices.length ? <p className="text-sm text-sidebar-foreground/70">Contact us for current fees.</p> : null}

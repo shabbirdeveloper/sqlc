@@ -4,7 +4,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   BookOpenCheckIcon,
-  CheckCircle2Icon,
+  CheckIcon,
   Clock3Icon,
   LanguagesIcon,
   MonitorPlayIcon,
@@ -21,6 +21,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Course, PublicCopy } from "@/content/public-pages";
@@ -99,13 +100,13 @@ export function CourseDetail({
       </div>
 
       <section id="overview" className="mx-auto max-w-5xl scroll-mt-28 px-4 py-16 text-center sm:px-6 lg:py-24">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><BookOpenCheckIcon aria-hidden="true" /></div>
+        <IslamicStar icon={BookOpenCheckIcon} className="mx-auto size-16" />
         <h2 className="mx-auto mt-6 max-w-3xl font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">{course.overviewHeading}</h2>
         <p className="mx-auto mt-6 max-w-4xl text-base leading-8 text-muted-foreground sm:text-lg">{course.description}</p>
         <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(({ icon: Icon, label }) => (
-            <div key={label} data-premium-hover="row" className="flex items-center gap-3 bg-background px-5 py-5 text-start">
-              <span data-hover-icon className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-primary"><Icon aria-hidden="true" /></span>
+            <div key={label} data-premium-hover="row" className="group flex items-center gap-3 bg-background px-5 py-5 text-start">
+              <IslamicStar icon={Icon} className="size-12" />
               <span className="text-sm font-medium">{label}</span>
             </div>
           ))}
@@ -137,9 +138,9 @@ export function CourseDetail({
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {course.benefits.map((benefit, index) => (
-            <Card key={benefit} data-premium-interactive="true" className="h-full">
+            <Card key={benefit} data-premium-interactive="true" className="group h-full">
               <CardHeader>
-                <div data-hover-number className="flex size-10 items-center justify-center rounded-full bg-gold font-semibold text-sidebar">{String(index + 1).padStart(2, "0")}</div>
+                <IslamicStar>{index + 1}</IslamicStar>
                 <CardTitle className="mt-5 text-lg leading-7">{benefit}</CardTitle>
               </CardHeader>
               <CardContent />
@@ -156,7 +157,7 @@ export function CourseDetail({
             </div>
           </div>
           <div className="lg:order-1">
-            <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground"><SparklesIcon aria-hidden="true" /></div>
+            <IslamicStar icon={SparklesIcon} className="size-16" />
             <h2 className="mt-6 font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">{course.methodHeading}</h2>
             <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">{course.methodBody}</p>
           </div>
@@ -172,7 +173,7 @@ export function CourseDetail({
           <CardContent className="flex flex-col gap-4">
             {course.outcomes.map((outcome) => (
               <div key={outcome} className="flex items-start gap-3 rounded-xl border border-sidebar-border bg-sidebar-accent/45 p-4">
-                <CheckCircle2Icon className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                <IslamicStar icon={CheckIcon} small className="size-7" />
                 <span className="leading-7">{outcome}</span>
               </div>
             ))}
@@ -187,7 +188,7 @@ export function CourseDetail({
             <Accordion type="single" collapsible defaultValue="stage-0" className="gap-3">
               {course.syllabus.map((stage, index) => (
                 <AccordionItem key={stage} value={`stage-${index}`} className="overflow-hidden rounded-xl border border-sidebar-border bg-sidebar-accent/65 px-4 text-sidebar-foreground">
-                  <AccordionTrigger className="text-sidebar-foreground hover:no-underline"><span className="flex items-center gap-3"><span className="flex size-8 items-center justify-center rounded-full border border-sidebar-border text-sm text-gold">{index + 1}</span>{stage}</span></AccordionTrigger>
+                  <AccordionTrigger className="text-sidebar-foreground hover:no-underline"><span className="flex items-center gap-3"><IslamicStar small className="size-9">{index + 1}</IslamicStar>{stage}</span></AccordionTrigger>
                   <AccordionContent className="ps-11 text-sidebar-foreground/70">Your teacher adapts this stage to the learner&apos;s level, pace, and progress before moving to the next milestone.</AccordionContent>
                 </AccordionItem>
               ))}
