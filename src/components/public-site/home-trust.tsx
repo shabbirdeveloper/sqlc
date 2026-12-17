@@ -68,19 +68,29 @@ export function HomeTrust({
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {dictionary.home.learnerDescription}
             </p>
-            <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/80 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
               {dictionary.home.learnerPoints.map((point, index) => {
                 const Icon = teacherStandardIcons[index] ?? ShieldCheckIcon;
                 return (
-                  <div key={point} data-premium-hover="row" className="flex min-h-24 items-center gap-4 bg-background p-5">
-                    <span data-hover-icon className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warm-surface text-primary">
+                  <li
+                    key={point}
+                    className="group public-page-hero-pattern relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-gold/25 p-4 text-sidebar-foreground shadow-[0_18px_40px_-28px_color-mix(in_oklab,var(--sidebar)_80%,transparent)] transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_26px_50px_-28px_color-mix(in_oklab,var(--sidebar)_90%,transparent)] sm:flex-row sm:items-center sm:p-5"
+                  >
+                    {/* Soft gold light in the corner that brightens on hover. */}
+                    <span
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,color-mix(in_oklab,var(--gold)_24%,transparent),transparent_60%)] opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl border border-gold/40 bg-white/10 text-gold transition-colors duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-sidebar [&_svg]:size-5">
                       <Icon aria-hidden="true" />
                     </span>
-                    <p className="font-heading text-sm font-semibold tracking-tight">{point}</p>
-                  </div>
+                    <span className="relative font-heading text-sm leading-snug font-bold tracking-tight text-white sm:text-base">
+                      {point}
+                    </span>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
             <Button variant="outline" size="lg" className="mt-8" asChild>
               <Link href={`/${locale}/free-trial`}>
                 {dictionary.home.viewAllTeachers}
