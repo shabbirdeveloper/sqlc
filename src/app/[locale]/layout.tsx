@@ -13,7 +13,7 @@ import {
   isLocale,
   locales,
 } from "@/i18n/config";
-import { getSiteOrigin, siteName } from "@/lib/seo";
+import { homeShareImage, getSiteOrigin, siteName } from "@/lib/seo";
 
 import "../globals.css";
 
@@ -45,9 +45,11 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
   },
+  openGraph: { siteName, type: "website", images: [homeShareImage] },
+  twitter: { card: "summary_large_image", images: [homeShareImage] },
   icons: {
-    icon: [{ url: "/sqlc-mark.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/sqlc-mark.png",
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/sqlc-mark.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/favicon.ico",
     apple: [{ url: "/sqlc-mark.png", type: "image/png", sizes: "512x512" }],
   },
 };

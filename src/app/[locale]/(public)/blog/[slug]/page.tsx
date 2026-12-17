@@ -42,7 +42,6 @@ export async function generateMetadata(props: PostParams): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     alternateLocales: locale === post.locale ? await getBlogAlternateLocales(post) : [],
-    image: { url: post.cover_image_url, alt: post.cover_image_alt },
     article: { publishedTime: post.published_at ?? undefined, modifiedTime: post.updated_at },
   });
 }
