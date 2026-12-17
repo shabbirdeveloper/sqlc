@@ -4,6 +4,7 @@ import {
   ImagesIcon,
 } from "lucide-react";
 
+import { IslamicStar } from "@/components/public-site/islamic-star";
 import { ManagedContentImage } from "@/components/public-site/managed-content-image";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
@@ -204,9 +205,7 @@ export function HomeDiscoverySections({
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-sidebar via-sidebar/15 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                    <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground ring-1 ring-white/15">
-                      <ImagesIcon aria-hidden="true" className="size-4" />
-                    </span>
+                    <IslamicStar icon={ImagesIcon} className="size-12" />
                     <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
                       {item.category}
                     </p>
