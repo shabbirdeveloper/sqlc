@@ -299,8 +299,8 @@ export function PortalShell({
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <SidebarInset>
-        <header className="flex min-h-18 items-center gap-4 border-b px-4 sm:px-6">
+      <SidebarInset className="bg-warm-surface">
+        <header className="flex min-h-18 items-center gap-4 border-b bg-background px-4 sm:px-6">
           <SidebarTrigger />
           <div className="min-w-0">
             <h1 className="truncate font-heading text-2xl font-semibold">

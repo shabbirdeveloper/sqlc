@@ -167,8 +167,8 @@ html[dir="rtl"] [lang="en"][dir="ltr"] .font-heading {
 }
 
 @layer components {
+  /* Only teal cards carry the pattern: on white it made portal text hard to read. */
   [data-slot="card"] {
-    background-image: url("/images/islamic-card-pattern.webp");
     background-position: center;
     background-repeat: repeat;
     background-size: 62rem auto;

@@ -10,6 +10,8 @@ Apply migrations in filename order:
 6. `202608050006_phase_2_portal_security.sql` adds branch-aware authorization helpers, auditable transactional RPCs, grants, forced RLS, and the private quarantined teacher bucket.
 7. `202608050007_phase_2_permissions.sql` seeds Phase 2 review, branch, and staff permissions plus role grants.
 
+Later migrations follow the same order. `202612170001_family_pricing.sql` adds the family package: a discount and visibility for 2 to 5 students, optional exact fees per plan and currency, and `save_family_pricing` for the admin. It needs only `202608200002`.
+
 ## Security posture
 
 - Browser and user-bound server clients use only the Supabase publishable key.

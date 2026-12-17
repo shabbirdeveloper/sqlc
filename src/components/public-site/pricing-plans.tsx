@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, CheckIcon, Clock3Icon, GraduationCapIcon, SparklesIcon } from "lucide-react";
 
+import { FamilyPackage } from "@/components/public-site/family-package";
 import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -68,7 +69,8 @@ export function PricingPlans({ locale, data }: { locale: Locale; data: PricingDa
       <section aria-label="Monthly learning packages" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         {data.packages.length ? <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">{data.packages.map((pricingPackage) => <PackageCard key={pricingPackage.id} locale={locale} pricingPackage={pricingPackage} currencies={data.currencies} />)}</div> : <Empty className="border bg-warm-surface py-16"><EmptyHeader><EmptyMedia variant="icon"><SparklesIcon /></EmptyMedia><EmptyTitle>Learning plans are being configured</EmptyTitle><EmptyDescription>Please contact the academy while the latest packages are prepared.</EmptyDescription></EmptyHeader></Empty>}
       </section>
-      <section className="px-4 pb-20 sm:px-6 lg:px-8"><div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 rounded-3xl bg-primary px-6 py-10 text-primary-foreground shadow-xl sm:px-10 lg:flex-row lg:items-center lg:px-14 lg:py-12"><div className="max-w-2xl"><h2 className="font-heading text-3xl font-semibold sm:text-4xl">{data.content.cta_section_title}</h2><p className="mt-3 leading-7 text-primary-foreground/80">{data.content.cta_section_description}</p></div><Button variant="secondary" size="lg" asChild><Link href={localizedInternalPath(locale, data.content.cta_button_url)}>{data.content.cta_button_label}<ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" /></Link></Button></div></section>
+      <FamilyPackage locale={locale} packages={data.packages} currencies={data.currencies} tiers={data.familyTiers} />
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 rounded-3xl bg-primary px-6 py-10 text-primary-foreground shadow-xl sm:px-10 lg:flex-row lg:items-center lg:px-14 lg:py-12"><div className="max-w-2xl"><h2 className="font-heading text-3xl font-semibold sm:text-4xl">{data.content.cta_section_title}</h2><p className="mt-3 leading-7 text-primary-foreground/80">{data.content.cta_section_description}</p></div><Button variant="secondary" size="lg" asChild><Link href={localizedInternalPath(locale, data.content.cta_button_url)}>{data.content.cta_button_label}<ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" /></Link></Button></div></section>
     </main>
   );
 }
