@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { PERMISSIONS } from "@/config/permissions";
 import {
   currencySchema,
+  familyPricingSchema,
   pricingPackageCommandSchema,
   pricingPackageSchema,
   pricingPageContentSchema,
@@ -102,6 +103,21 @@ export async function savePricingPageContentAction(
   const { locale, ...content } = parsed.data;
   void locale;
   const { error } = await supabase.from("pricing_page_content").upsert({ id: true, ...content });
+  if (error) return { error: error.message };
+  refreshPricing();
+  return { success: true };
+}
+
+export async function saveFamilyPricingAction(
+  _previousState: PricingActionState,
+  formData: FormData
+): Promise<PricingActionState> {
+  const parsed = familyPricingSchema.safeParse(readJson(formData));
+  if (!parsed.success) return invalidMessage(parsed.error.issues);
+  const supabase = await getAuthorizedClient();
+  if (!supabase) return { error: "You are not authorized to manage pricing." };
+
+  const { error } = await supabase.rpc("save_family_pricing", { p_tiers: parsed.data.tiers });
   if (error) return { error: error.message };
   refreshPricing();
   return { success: true };

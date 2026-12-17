@@ -1,5 +1,6 @@
 import "server-only";
 
+import { defaultFamilyTiers, type FamilyFee, type FamilyTier } from "@/content/family-package";
 import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -62,6 +63,9 @@ export type PricingData = {
   packages: PricingPackage[];
   currencies: PricingCurrency[];
   content: PricingPageContent | null;
+  familyTiers: FamilyTier[];
+  /** False until the family pricing migration has been applied. */
+  familyPricingReady: boolean;
 };
 
 const fallbackCurrencies: PricingCurrency[] = [
@@ -80,6 +84,8 @@ const fallbackPackageBlueprints = [
 ] as const;
 
 const fallbackPricingData: PricingData = {
+  familyTiers: defaultFamilyTiers,
+  familyPricingReady: false,
   currencies: fallbackCurrencies,
   packages: fallbackPackageBlueprints.map(([slug, title, description, classesPerMonth, badgeText, featured, amounts], packageIndex) => ({
     id: `fallback-${slug}`,
@@ -139,6 +145,30 @@ const featureColumns = "id,package_id,feature_text,display_order,is_active";
 const priceColumns = "id,package_id,currency_code,amount,is_active";
 const contentColumns = "heading,highlighted_heading,subtitle,intro_text,cta_section_title,cta_section_description,cta_button_label,cta_button_url";
 
+const familyTierColumns = "student_count,discount_percent,is_visible,fees:pricing_family_fees(package_id,currency_code,amount)";
+
+type FamilyTierRow = Omit<FamilyTier, "discount_percent" | "fees"> & {
+  discount_percent: number | string;
+  fees: Array<Omit<FamilyFee, "amount"> & { amount: number | string }>;
+};
+
+function readFamilyTiers(result: { data: unknown; error: { code?: string } | null }): Pick<PricingData, "familyTiers" | "familyPricingReady"> {
+  if (result.error) {
+    // PGRST205: the table does not exist yet. Any other failure hides the family
+    // fees, because showing them without the saved discount would be wrong.
+    const missing = result.error.code === "PGRST205" || result.error.code === "42P01";
+    return { familyTiers: missing ? defaultFamilyTiers : [], familyPricingReady: false };
+  }
+  return {
+    familyTiers: ((result.data ?? []) as FamilyTierRow[]).map((tier) => ({
+      ...tier,
+      discount_percent: Number(tier.discount_percent),
+      fees: tier.fees.map((fee) => ({ ...fee, amount: Number(fee.amount) })),
+    })),
+    familyPricingReady: true,
+  };
+}
+
 function assemblePackages(
   packageRows: Omit<PricingPackage, "features" | "prices">[],
   featureRows: PricingFeature[],
@@ -157,12 +187,13 @@ export async function getPublicPricingData(): Promise<PricingData> {
   const supabase = createPublicSupabaseClient();
   if (!supabase) return fallbackPricingData;
 
-  const [packagesResult, currenciesResult, featuresResult, pricesResult, contentResult] = await Promise.all([
+  const [packagesResult, currenciesResult, featuresResult, pricesResult, contentResult, familyResult] = await Promise.all([
     supabase.from("pricing_packages").select(packageColumns).eq("is_active", true).is("deleted_at", null).order("display_order").order("title"),
     supabase.from("currencies").select(currencyColumns).eq("is_active", true).order("display_order").order("code"),
     supabase.from("pricing_package_features").select(featureColumns).eq("is_active", true).order("display_order"),
     supabase.from("pricing_package_prices").select(priceColumns).eq("is_active", true),
     supabase.from("pricing_page_content").select(contentColumns).eq("id", true).maybeSingle(),
+    supabase.from("pricing_family_tiers").select(familyTierColumns).order("student_count"),
   ]);
 
   if (packagesResult.error || currenciesResult.error || featuresResult.error || pricesResult.error || contentResult.error) {
@@ -177,19 +208,21 @@ export async function getPublicPricingData(): Promise<PricingData> {
     ),
     currencies: (currenciesResult.data ?? []) as PricingCurrency[],
     content: contentResult.data as PricingPageContent | null,
+    ...readFamilyTiers(familyResult),
   };
 }
 
 export async function getAdminPricingData(): Promise<PricingData> {
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return { packages: [], currencies: [], content: null };
+  if (!supabase) return { packages: [], currencies: [], content: null, familyTiers: defaultFamilyTiers, familyPricingReady: false };
 
-  const [packagesResult, currenciesResult, featuresResult, pricesResult, contentResult] = await Promise.all([
+  const [packagesResult, currenciesResult, featuresResult, pricesResult, contentResult, familyResult] = await Promise.all([
     supabase.from("pricing_packages").select(packageColumns).order("display_order").order("title"),
     supabase.from("currencies").select(currencyColumns).order("display_order").order("code"),
     supabase.from("pricing_package_features").select(featureColumns).order("display_order"),
     supabase.from("pricing_package_prices").select(priceColumns),
     supabase.from("pricing_page_content").select(contentColumns).eq("id", true).maybeSingle(),
+    supabase.from("pricing_family_tiers").select(familyTierColumns).order("student_count"),
   ]);
 
   return {
@@ -200,5 +233,6 @@ export async function getAdminPricingData(): Promise<PricingData> {
     ),
     currencies: (currenciesResult.data ?? []) as PricingCurrency[],
     content: contentResult.data as PricingPageContent | null,
+    ...readFamilyTiers(familyResult),
   };
 }

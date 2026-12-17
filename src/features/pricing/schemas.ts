@@ -69,6 +69,25 @@ export const pricingPageContentSchema = z.object({
   cta_button_url: z.string().trim().startsWith("/", "Use an internal path beginning with /." ).max(200),
 });
 
+export const familyPricingSchema = z.object({
+  locale: localeSchema,
+  tiers: z.array(z.object({
+    student_count: z.number().int().min(2).max(5),
+    discount_percent: z.number("Enter each discount as a number.").min(0, "A discount cannot be negative.").lt(100, "A discount must be below 100%."),
+    is_visible: z.boolean(),
+    fees: z.array(z.object({
+      package_id: z.string().uuid(),
+      currency_code: pricingPriceSchema.shape.currency_code,
+      amount: z.number("Enter each family fee as a number.").positive("A family fee must be more than zero.").max(1000000),
+    })).max(500),
+  })).min(1).max(4),
+}).superRefine((value, context) => {
+  const sizes = value.tiers.map((tier) => tier.student_count);
+  if (new Set(sizes).size !== sizes.length) {
+    context.addIssue({ code: "custom", path: ["tiers"], message: "Each family size can appear only once." });
+  }
+});
+
 export type PricingPackageInput = z.infer<typeof pricingPackageSchema>;
 export type CurrencyInput = z.infer<typeof currencySchema>;
 export type PricingPageContentInput = z.infer<typeof pricingPageContentSchema>;
