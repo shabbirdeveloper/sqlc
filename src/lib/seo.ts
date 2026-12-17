@@ -3,9 +3,16 @@ import type { Metadata } from "next";
 import { defaultLocale, getLocalizedPath, type Locale } from "@/i18n/config";
 
 export const siteName = "Shia Quran Learning Center";
+// Always-on Vercel address, so link previews keep working while a custom domain is being set up.
+const shareImageOrigin = "https://sqlc-iota.vercel.app";
+
+/** Branded card shown when any page is shared. Kept well under 300 KB: WhatsApp skips heavy images. */
 export const homeShareImage = {
-  url: "/images/shia-taleem-hero-learning.png",
-  alt: "A student reading the Quran during a live online lesson",
+  url: `${shareImageOrigin}/images/share-card.jpg`,
+  alt: `${siteName} logo`,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
 };
 
 const productionOrigin = "https://shiataleem4.vercel.app";
@@ -30,7 +37,6 @@ export function isPreviewDeployment(): boolean {
   return Boolean(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production");
 }
 
-type ShareImage = { url: string; alt: string };
 type ArticleMetadata = { publishedTime?: string; modifiedTime?: string };
 
 export function publicMetadata({
@@ -39,7 +45,6 @@ export function publicMetadata({
   title,
   description,
   alternateLocales = [],
-  image = homeShareImage,
   article,
 }: {
   locale: Locale;
@@ -47,7 +52,6 @@ export function publicMetadata({
   title: string;
   description: string;
   alternateLocales?: readonly Locale[];
-  image?: ShareImage;
   article?: ArticleMetadata;
 }): Metadata {
   const canonical = siteUrl(getLocalizedPath(locale, path));
@@ -58,7 +62,7 @@ export function publicMetadata({
         ...(alternateLocales.includes(defaultLocale) ? [["x-default", siteUrl(getLocalizedPath(defaultLocale, path))]] : []),
       ])
     : undefined;
-  const images = [{ url: shareImageUrl(image.url), alt: image.alt }];
+  const images = [homeShareImage];
   const openGraph = { title: fullTitle, description, url: canonical, siteName, images };
 
   return {
@@ -78,5 +82,5 @@ export function shareImageUrl(path: string): string {
     if (url.protocol === "https:" || url.protocol === "http:") return url.href;
   }
 
-  return siteUrl(homeShareImage.url);
+  return homeShareImage.url;
 }

@@ -31,7 +31,6 @@ export async function generateMetadata(props: CourseParams): Promise<Metadata> {
     path: `/courses/${course.slug}`,
     title: `${course.title} Online Course`,
     description: course.summary,
-    image: { url: course.coverImage, alt: `${course.title} course cover` },
   });
 }
 
