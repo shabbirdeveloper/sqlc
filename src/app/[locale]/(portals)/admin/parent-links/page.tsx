@@ -9,6 +9,6 @@ import { getPendingParentLinks } from "@/server/repositories/portal-repository";
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params; if (!isLocale(locale)) notFound();
   const path = `/${locale}/admin/parent-links`;
-  const [dictionary] = await Promise.all([getDictionary(locale), requirePermission(locale, PERMISSIONS.PARENT_LINKS_REVIEW, path)]);
-  return <ParentLinkReviewPage locale={locale} links={await getPendingParentLinks()} dictionary={dictionary} />;
+  const [dictionary, , links] = await Promise.all([getDictionary(locale), requirePermission(locale, PERMISSIONS.PARENT_LINKS_REVIEW, path), getPendingParentLinks()]);
+  return <ParentLinkReviewPage locale={locale} links={links} dictionary={dictionary} />;
 }
