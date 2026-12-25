@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { GoogleAnalytics } from "@/components/public-site/google-analytics";
 import { NavigationProgress } from "@/components/public-site/navigation-progress";
 import { PublicBottomNav } from "@/components/public-site/public-bottom-nav";
 import { PublicFooter } from "@/components/public-site/public-footer";
@@ -32,6 +33,7 @@ export default async function PublicLayout({
       <PublicFooter locale={localeValue} dictionary={dictionary} />
       <PublicBottomNav locale={localeValue} />
       <PublicConversionTracking />
+      <GoogleAnalytics locale={localeValue} />
     </PremiumTouchFeedback>
   );
 }

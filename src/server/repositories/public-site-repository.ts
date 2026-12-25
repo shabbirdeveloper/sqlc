@@ -78,8 +78,8 @@ export async function getPublicRequestQueues() {
   const supabase = await createServerSupabaseClient();
   if (!supabase) return { trials: [], inquiries: [] };
   const [trials, inquiries] = await Promise.all([
-    supabase.from("free_trial_requests").select("id,request_number,status,full_name,email,course_slug,created_at").is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
-    supabase.from("contact_inquiries").select("id,inquiry_number,status,full_name,email,subject,created_at").is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
+    supabase.from("free_trial_requests").select("id,request_number,status,full_name,email,phone,country,course_slug,created_at").is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
+    supabase.from("contact_inquiries").select("id,inquiry_number,status,full_name,email,phone,subject,created_at").is("deleted_at", null).order("created_at", { ascending: false }).limit(100),
   ]);
   return { trials: trials.data ?? [], inquiries: inquiries.data ?? [] };
 }

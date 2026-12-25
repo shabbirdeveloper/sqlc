@@ -1,4 +1,4 @@
-export const internationalRegions = ["usa", "uk", "canada", "australia", "europe"] as const;
+export const internationalRegions = ["europe"] as const;
 export type Region = (typeof internationalRegions)[number];
 
 export function isRegion(value: string): value is Region {

@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { IslamicStar } from "@/components/public-site/islamic-star";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { courseQuestions } from "@/content/course-questions";
 import type { Course, PublicCopy } from "@/content/public-pages";
 import type { Locale } from "@/i18n/config";
 
@@ -201,17 +202,16 @@ export function CourseDetail({
         <div>
           <h2 className="font-heading text-2xl font-semibold">Questions before you book</h2>
           <dl className="mt-5 grid gap-5 leading-7">
-            <div>
-              <dt className="font-semibold">What is the class format?</dt>
-              <dd className="mt-1 text-muted-foreground">{course.classType} online lessons, {course.duration} per lesson.</dd>
-            </div>
-            <div>
-              <dt className="font-semibold">How do I know where to start?</dt>
-              <dd className="mt-1 text-muted-foreground">
-                Use the free trial to talk through your goals and current level with a teacher. See <Link className="underline underline-offset-4" href={`/${locale}/how-it-works`}>how online lessons work</Link>.
-              </dd>
-            </div>
+            {courseQuestions(course).map(({ question, answer }) => (
+              <div key={question}>
+                <dt className="font-semibold">{question}</dt>
+                <dd className="mt-1 text-muted-foreground">{answer}</dd>
+              </div>
+            ))}
           </dl>
+          <p className="mt-5 leading-7">
+            See <Link className="underline underline-offset-4" href={`/${locale}/how-it-works`}>how online lessons work</Link>, <Link className="underline underline-offset-4" href={`/${locale}/pricing`}>monthly fees</Link> and <Link className="underline underline-offset-4" href={`/${locale}/faq`}>more questions</Link>.
+          </p>
         </div>
         {relatedCourses.length > 0 ? (
           <div>

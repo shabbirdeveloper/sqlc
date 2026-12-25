@@ -55,6 +55,9 @@ const titles = {
     ar: "قدّم طلبًا لتدريس القرآن عبر الإنترنت",
     fa: "درخواست تدریس آنلاین قرآن",
   },
+  faq: {
+    en: "Online Shia Quran Classes: Questions & Answers",
+  },
   countries: {
     en: "Online Shia Quran Classes by Country",
     ur: "ملک کے لحاظ سے آن لائن شیعہ قرآن کلاسز",
@@ -90,6 +93,7 @@ export const publicPagesForSitemap = {
   "/free-trial": locales,
   "/contact": locales,
   "/become-a-tutor": locales,
+  "/faq": [defaultLocale],
   "/countries": locales,
   "/privacy": ["en", "fa"],
   "/terms": ["en", "fa"],
@@ -104,6 +108,8 @@ function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): 
       return "Get to know Shia Quran Learning Center, an online Quran and Islamic academy for families worldwide. Learn about teacher review, individual lessons and student progress.";
     case "pricing":
       return "Compare monthly packages for online Quran classes, including lesson frequency, class length and fees in the currencies listed by Shia Quran Learning Center.";
+    case "faq":
+      return "Answers about online Shia Quran classes: how lessons work, fees, female teachers, age, languages, the family package and the 2-day free trial.";
     case "courses":
       return hero.courses[2];
     case "teachers":

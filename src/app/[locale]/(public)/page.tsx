@@ -7,7 +7,7 @@ import { HomeHero } from "@/components/public-site/home-hero";
 import { HomeLearning } from "@/components/public-site/home-learning";
 import { HomeSocialConnect } from "@/components/public-site/home-social-connect";
 import { HomeTrust } from "@/components/public-site/home-trust";
-import { academyOrganization, JsonLd } from "@/components/public-site/seo-structured-data";
+import { academyProfile, faqSchema, JsonLd } from "@/components/public-site/seo-structured-data";
 import { metadataForPublicPage } from "@/content/public-seo";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -41,7 +41,7 @@ export default async function HomePage({
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          academyOrganization(),
+          academyProfile(),
           {
             "@type": "WebSite",
             "@id": siteUrl("/#website"),
@@ -50,14 +50,7 @@ export default async function HomePage({
             inLanguage: locales,
             publisher: { "@id": siteUrl("/#organization") },
           },
-          {
-            "@type": "FAQPage",
-            mainEntity: dictionary.home.faqs.map(({ question, answer }) => ({
-              "@type": "Question",
-              name: question,
-              acceptedAnswer: { "@type": "Answer", text: answer },
-            })),
-          },
+          faqSchema(dictionary.home.faqs),
         ],
       }} />
       <HomeHero locale={localeValue} dictionary={dictionary} />

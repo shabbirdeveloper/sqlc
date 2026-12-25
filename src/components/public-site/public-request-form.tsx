@@ -15,7 +15,7 @@ import type { PublicCopy } from "@/content/public-pages";
 import { submitContactRequest, submitTrialRequest, submitTutorRequest } from "@/features/public-site/actions";
 import type { PublicRequestState } from "@/features/public-site/schemas";
 import type { Locale } from "@/i18n/config";
-import type { Region } from "@/i18n/regions";
+import type { Country } from "@/content/countries";
 import { trackConversion } from "@/lib/conversion-events";
 
 const initialState: PublicRequestState = {};
@@ -24,14 +24,14 @@ function TextField({ name, label, type = "text", required = true, error }: { nam
   return <Field data-invalid={Boolean(error)}><FieldLabel htmlFor={name}>{label}{required ? <span aria-hidden="true" className="text-primary">*</span> : null}</FieldLabel><Input id={name} name={name} type={type} required={required} aria-invalid={Boolean(error)} /><FieldError errors={error?.map((message) => ({ message }))}/></Field>;
 }
 
-export function PublicRequestForm({ kind, locale, copy, defaultCourse, region }: { kind: "trial" | "contact" | "tutor"; locale: Locale; copy: PublicCopy; defaultCourse?: string; region?: Region }) {
+export function PublicRequestForm({ kind, locale, copy, defaultCourse, region, country }: { kind: "trial" | "contact" | "tutor"; locale: Locale; copy: PublicCopy; defaultCourse?: string; region?: string; country?: Pick<Country, "slug" | "code"> }) {
   const serverAction = kind === "trial" ? submitTrialRequest : kind === "contact" ? submitContactRequest : submitTutorRequest;
   const [state, action, pending] = useActionState(serverAction, initialState);
   useEffect(() => {
     if (state.status !== "SUCCESS") return;
-    if (kind === "trial") trackConversion("free_trial_submitted", region);
+    if (kind === "trial") trackConversion("free_trial_submitted", country?.slug ?? region);
     if (kind === "contact") trackConversion("contact_submitted");
-  }, [kind, region, state.status]);
+  }, [kind, region, country?.slug, state.status]);
   const labels = copy.labels;
   const errorMessage = state.status === "UNAVAILABLE" ? labels.unavailable : state.status === "ERROR" ? labels.error : null;
   if (state.status === "SUCCESS") return <Card className="border-primary/20 bg-primary/5"><CardContent className="flex min-h-72 flex-col items-center justify-center text-center"><CheckCircle2Icon className="size-12 text-primary"/><h2 className="mt-5 font-heading text-3xl font-semibold">{labels.success}</h2><p className="mt-3 text-muted-foreground">{labels.reference} <strong className="text-foreground">{state.reference}</strong>.</p></CardContent></Card>;
@@ -41,7 +41,7 @@ export function PublicRequestForm({ kind, locale, copy, defaultCourse, region }:
       {errorMessage ? <Alert variant="destructive"><AlertDescription>{errorMessage}</AlertDescription></Alert> : null}
       <FieldGroup className="grid min-w-0 max-w-full gap-5 sm:grid-cols-2">
         <TextField name="fullName" label={labels.name} error={state.fieldErrors?.fullName}/><TextField name="email" label={labels.email} type="email" error={state.fieldErrors?.email}/>
-        <PublicCountryPhoneControls locale={locale} countryLabel={labels.country} phoneLabel={labels.phone} phoneRequired={kind !== "contact"} showCountryField={kind !== "contact"} countryError={state.fieldErrors?.country} phoneError={state.fieldErrors?.phone}/>
+        <PublicCountryPhoneControls locale={locale} defaultCountryCode={country?.code.toUpperCase()} countryLabel={labels.country} phoneLabel={labels.phone} phoneRequired={kind !== "contact"} showCountryField={kind !== "contact"} countryError={state.fieldErrors?.country} phoneError={state.fieldErrors?.phone}/>
         {kind === "trial" ? <><TextField name="timeZone" label={labels.timezone} error={state.fieldErrors?.timeZone}/><TextField name="learnerAge" label={labels.learnerAge} error={state.fieldErrors?.learnerAge}/><TextField name="teacherPreference" label={labels.preferredTeacher} required={false}/>{defaultCourse ? null : <TextField name="courseSlug" label={copy.hero.courses[0]} required={false}/>}</> : null}
         {kind === "contact" ? <TextField name="subject" label={labels.subject} error={state.fieldErrors?.subject}/> : null}
         {kind === "tutor" ? <><TextField name="subjects" label={labels.teachingSubjects} error={state.fieldErrors?.subjects}/><TextField name="languages" label={labels.languages} error={state.fieldErrors?.languages}/></> : null}

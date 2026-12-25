@@ -1,4 +1,4 @@
-# Shia Taleem international SEO
+# International SEO
 
 ## Audit and implementation
 
@@ -13,7 +13,7 @@ The initial production check found 404 responses for `/robots.txt` and `/sitemap
 
 ## Search intent and keyword map
 
-These are editorial targets based on the services and page content. Check actual queries and demand in Search Console after the site has collected impressions. Titles below omit the automatic `| Shia Taleem` suffix.
+These are editorial targets based on the services and page content. Check actual queries and demand in Search Console after the site has collected impressions. Titles below omit the automatic `| Shia Quran Learning Center` suffix.
 
 | Page | Market | Intent | Primary phrase | Supporting phrases | SEO title | Description and content brief | Main action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -22,11 +22,15 @@ These are editorial targets based on the services and page content. Check actual
 | `/en/teachers` | Global | Review a tutor | online Shia Quran teachers | online tutors, teaching languages | Online Shia Quran Teachers | Publish verified profiles showing subjects, teaching languages and availability where supplied. | View a teacher |
 | `/en/pricing` | Global | Compare fees | online Quran class fees | monthly Quran class plans | Online Quran Class Fees & Monthly Plans | Explain lesson frequency, duration and the prices in the currencies displayed. | Compare plans or request a trial |
 | `/en/free-trial` | Global | Book | free online Quran trial class | trial Quran lesson, online Quran assessment | Book a Free Online Quran Trial Class | Explain what information families provide and how a lesson is arranged. | Submit a trial request |
-| `/en/locations/usa` | USA | Plan lessons | online Shia Quran classes in the USA | after-school Quran lessons, USD Quran class fees | Online Shia Quran Classes in the USA | City-based time zone, backup slot, separate starting levels for siblings and USD pricing. H1 matches the SEO title. | Request a US trial |
-| `/en/locations/uk` | UK | Plan lessons | online Shia Quran classes in the UK | UK Tajweed lessons, GBP Quran class fees | Online Shia Quran Classes in the UK | UK local time through clock changes, existing madrasah work, school holidays and GBP pricing. H1 matches the SEO title. | Request a UK trial |
-| `/en/locations/canada` | Canada | Plan lessons | online Shia Quran classes in Canada | Quran class CAD fees, Canadian time zones | Online Shia Quran Classes in Canada | City-based schedule, CAD pricing, teaching language and returning to memorization. H1 matches the SEO title. | Request a Canadian trial |
-| `/en/locations/australia` | Australia | Plan lessons | online Shia Quran classes in Australia | weekend Quran classes, AUD fees | Online Shia Quran Classes in Australia | Calendar day confirmation, city-based scheduling, weekend availability and AUD pricing. H1 matches the SEO title. | Request an Australian trial |
+| `/en/countries/uk` | UK | Enrol | online Shia Quran classes UK | online Quran classes for kids UK, for adults UK, Quran class fees UK | Online Shia Quran Classes in the UK for Kids & Adults | GBP fees, local madrasah, GMT/BST, London, Birmingham and Manchester. | UK trial or WhatsApp |
+| `/en/countries/usa` | USA | Enrol | Shia Quran classes in USA | online in USA, for kids USA, for adults USA, fees in USA | Shia Quran Classes Online in the USA for Kids & Adults | USD fees, time in each state, siblings. | US trial or WhatsApp |
+| `/en/countries/canada` | Canada | Enrol | online Shia Quran classes Canada | online Quran classes for kids Canada, for adults Canada | Online Shia Quran Classes in Canada for Kids & Adults | CAD fees, teaching language, returning learners, time zones. | Canadian trial or WhatsApp |
+| `/en/countries/australia` | Australia | Enrol | online Shia Quran classes Australia | online Quran classes Australia fee, for kids Australia, for adults Australia | Online Shia Quran Classes in Australia for Kids & Adults | AUD fees, daylight saving by state, weekends. | Australian trial or WhatsApp |
 | `/en/locations/europe` | Europe | Plan lessons | online Shia Quran classes in Europe | European time zones, EUR Quran fees | Online Shia Quran Classes in Europe | City-level scheduling, payment currency, teaching language and study beyond recitation. H1 matches the SEO title. | Request a European trial |
+
+The four country phrases come from Google Autocomplete for each country (December 2026). Autocomplete shows what people type but gives no search volumes; use Search Console or Keyword Planner for numbers. Searches shared by all four countries include “Shia Quran classes near me”, “Shia Quran teacher online”, “Shia Quran academy online” and “female Quran teacher online”.
+
+The former `/locations/` guides for these four countries used the same titles and competed with the country pages. They now redirect permanently to `/en/countries/`. The four pages name each other with `en-GB`, `en-US`, `en-CA` and `en-AU` hreflang tags. Their extra content is in `src/content/priority-countries.ts`, and fees come from the Pricing data.
 
 All course details are under `/en/courses/`. The visible course title supplies the H1, the live summary supplies the description, and the current title plus “Online Course” supplies the SEO title. Each page has its own curriculum, format, related course links and course-specific trial button.
 
@@ -47,6 +51,16 @@ All course details are under `/en/courses/`. The visible course title supplies t
 | `arabic-for-quran` | online Arabic for Quran course | Quran vocabulary and grammar |
 | `duas-ziyarat` | online Duas and Ziyarat course | recitation, meaning and context |
 | `islamic-studies-children` | online Shia Islamic studies for children | beliefs, worship, history and manners |
+
+## Answer engines and AI assistants
+
+- `/en/faq` answers the questions people ask before enrolling, in short self-contained sentences. The text is in `src/content/faq.ts`; fees come from the Pricing data.
+- `/llms.txt` is a plain-text guide to the academy: facts, courses, fees, country pages and the same questions. It is generated from live data. Support for this file varies between AI products, so the normal pages stay the main source.
+- Every FAQ answer sent as structured data is also in the page HTML, including closed accordion items.
+- The home and About pages describe the academy with one shared profile (`academyProfile`), and other pages refer to it by the same `@id`. Add `sameAs` there once the academy has official social or directory profiles.
+- `robots.txt` allows every crawler, including AI search crawlers.
+- Structured data helps machines understand a page. It does not guarantee a rich result, a ranking or a mention by an AI assistant.
+- Add the site to Bing Webmaster Tools as well, because some AI assistants use Bing results.
 
 ## Six-month editorial calendar
 
@@ -69,10 +83,11 @@ The suggested paths are slugs for future published articles under `/en/blog/`. E
 
 ## Publishing and measurement
 
-1. Confirm the public origin. The current default is `https://shiataleem4.vercel.app`. If a different production hostname is chosen, set Vercel’s production `SITE_URL` and redeploy so canonical links, sharing links and the sitemap agree.
+1. Confirm the public origin. The production site is `https://www.shiaquranlearningcenter.com`. If a different production hostname is chosen, set Vercel’s production `SITE_URL` and redeploy so canonical links, sharing links and the sitemap agree.
 2. Add a URL-prefix property for the production origin in [Google Search Console](https://search.google.com/search-console). For HTML-tag verification, copy the tag’s `content` value into `GOOGLE_SITE_VERIFICATION`, redeploy, then use **Verify**. DNS verification is an option when the academy controls a custom domain. [Google verification instructions](https://support.google.com/webmasters/answer/9008080)
 3. In **Sitemaps**, submit `sitemap.xml`. Inspect `/en`, `/en/courses`, a course detail and one regional guide using **URL Inspection**. Monitor indexed pages and search queries after Google crawls them. [Google sitemap instructions](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-4. The site exposes first-party data-layer events `free_trial_submitted`, `contact_submitted`, `regional_trial_click`, `course_trial_click`, `whatsapp_click` and `phone_click`. The payload contains an event name and an optional allowlisted region. Configure the academy’s measurement destination and consent controls before adding analytics. Student registration will need its own success event once a public registration flow exists.
+4. Google Analytics 4 is off until `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set in Vercel and the site is redeployed. Visitors are asked first, and nothing loads from Google unless they allow it. The answer can be changed from **Cookie settings** in the footer. Events: `free_trial_submitted`, `contact_submitted`, `whatsapp_click`, `country_trial_click`, `course_trial_click`, `regional_trial_click` and `phone_click`. Clicks on a country page, and trial requests started there, carry `country_page` (for example `uk`). Names, emails and phone numbers are never sent. In GA4, mark `free_trial_submitted`, `contact_submitted` and `whatsapp_click` as key events and register `country_page` as an event-scoped custom dimension.
+   Visitors who decline are not counted, so use **Admin → Public requests** for the true number of trial requests; it shows the date and country of each one.
 5. Obtain any verified teacher details, supported teaching hours, payment and cancellation terms and official social links the academy wishes to publish. Keep rates sourced from the pricing page and local-slot availability confirmed by the academy.
 
 ## Verification
