@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CourseDetail } from "@/components/public-site/course-detail";
-import { academyOrganization, breadcrumbSchema, JsonLd } from "@/components/public-site/seo-structured-data";
+import { academyOrganization, breadcrumbSchema, faqSchema, JsonLd } from "@/components/public-site/seo-structured-data";
+import { courseQuestions } from "@/content/course-questions";
 import { getPublicCopy } from "@/content/public-pages";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { publicMetadata, shareImageUrl, siteUrl } from "@/lib/seo";
@@ -58,6 +59,7 @@ export default async function CourseDetailPage(props: CourseParams) {
             image: shareImageUrl(course.coverImage),
             provider: academyOrganization(),
           },
+          faqSchema(courseQuestions(course)),
         ],
       }} /> : null}
       <CourseDetail course={course} locale={locale} copy={getPublicCopy(locale)} breadcrumbs={breadcrumbs} relatedCourses={relatedCourses} />

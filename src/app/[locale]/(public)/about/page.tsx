@@ -21,10 +21,12 @@ import {
 } from "@/components/ui/accordion";
 import { AboutReasonCards } from "@/components/public-site/about-reason-cards";
 import { IslamicStar } from "@/components/public-site/islamic-star";
+import { academyProfile, faqSchema, JsonLd } from "@/components/public-site/seo-structured-data";
 import { Button } from "@/components/ui/button";
 import { aboutPageCopy as copy } from "@/content/about-page";
 import { metadataForPublicPage } from "@/content/public-seo";
-import { isLocale } from "@/i18n/config";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import { siteUrl } from "@/lib/seo";
 
 const differenceIcons = [
   SparklesIcon,
@@ -48,6 +50,18 @@ export default async function AboutPage({
 
   return (
     <main id="main-content" lang="en" dir="ltr">
+      {locale === defaultLocale ? (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              { "@type": "AboutPage", url: siteUrl("/en/about"), mainEntity: { "@id": siteUrl("/#organization") } },
+              academyProfile(),
+              faqSchema(copy.faq.items),
+            ],
+          }}
+        />
+      ) : null}
       <section className="public-page-hero-pattern relative isolate overflow-hidden border-b border-sidebar-border text-sidebar-foreground">
         <div className="relative mx-auto flex min-h-[34rem] max-w-7xl items-center px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

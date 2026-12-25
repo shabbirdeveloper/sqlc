@@ -11,6 +11,13 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
+const allQuestions: Record<Locale, string> = {
+  en: "All questions and answers",
+  ur: "تمام سوالات اور جوابات",
+  ar: "جميع الأسئلة والأجوبة",
+  fa: "همه پرسش‌ها و پاسخ‌ها",
+};
+
 export function HomeFaq({
   locale,
   dictionary,
@@ -37,6 +44,10 @@ export function HomeFaq({
               </AccordionItem>
             ))}
           </Accordion>
+          <Link href={`/${locale}/faq`} className="mt-8 inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+            {allQuestions[locale]}
+            <ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

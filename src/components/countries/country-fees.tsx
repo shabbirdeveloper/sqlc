@@ -13,7 +13,7 @@ export function CountryFees({ locale, country, currency, pricing }: { locale: Lo
   });
   if (!currencyDetails || !plans.length) return null;
 
-  const format = new Intl.NumberFormat("en", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2, trailingZeroDisplay: "stripIfInteger" });
 
   return (
     <section className="border-b border-border/70 py-16 sm:py-20">

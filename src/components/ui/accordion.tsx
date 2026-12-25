@@ -63,7 +63,9 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      // Closed answers stay in the page, so search engines and AI assistants can read them.
+      forceMount
+      className="overflow-hidden text-sm data-closed:invisible data-closed:h-0 data-open:animate-accordion-down data-closed:animate-accordion-up"
       {...props}
     >
       <div

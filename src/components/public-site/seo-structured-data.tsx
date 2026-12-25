@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { whatsappNumber } from "@/content/contact";
+import { countries } from "@/content/countries";
+import { academyDescription, type CurrencyFees, type Question } from "@/content/faq";
 import { siteName, siteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +26,45 @@ export function academyOrganization() {
     url: siteUrl("/"),
     logo: siteUrl("/sqlc-logo.png"),
   };
+}
+
+/** The full description of the academy for search engines and AI assistants. Other pages refer to it by its @id. */
+export function academyProfile() {
+  return {
+    ...academyOrganization(),
+    description: academyDescription,
+    telephone: `+${whatsappNumber}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "admissions",
+      telephone: `+${whatsappNumber}`,
+      url: siteUrl("/en/contact"),
+    },
+    areaServed: countries.map(({ names }) => ({ "@type": "Country", name: names.en })),
+    knowsAbout: ["Quran reading", "Tajweed", "Hifz", "Tafseer", "Shia Islamic studies", "Shia Fiqh", "Nahjul Balagha", "Sahifa Sajjadiya"],
+  };
+}
+
+export function faqSchema(questions: readonly Question[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: questions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
+/** Monthly plans as offers. Pass only currencies the page shows. */
+export function offersSchema(fees: readonly CurrencyFees[]) {
+  return fees.flatMap(({ code, plans }) => plans.map(({ classes, minutes, amount }) => ({
+    "@type": "Offer",
+    name: `${classes} one-to-one classes a month, ${minutes} minutes each`,
+    price: amount,
+    priceCurrency: code,
+    url: siteUrl("/en/pricing"),
+  })));
 }
 
 export function BreadcrumbTrail({

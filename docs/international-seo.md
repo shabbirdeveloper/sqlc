@@ -52,6 +52,16 @@ All course details are under `/en/courses/`. The visible course title supplies t
 | `duas-ziyarat` | online Duas and Ziyarat course | recitation, meaning and context |
 | `islamic-studies-children` | online Shia Islamic studies for children | beliefs, worship, history and manners |
 
+## Answer engines and AI assistants
+
+- `/en/faq` answers the questions people ask before enrolling, in short self-contained sentences. The text is in `src/content/faq.ts`; fees come from the Pricing data.
+- `/llms.txt` is a plain-text guide to the academy: facts, courses, fees, country pages and the same questions. It is generated from live data. Support for this file varies between AI products, so the normal pages stay the main source.
+- Every FAQ answer sent as structured data is also in the page HTML, including closed accordion items.
+- The home and About pages describe the academy with one shared profile (`academyProfile`), and other pages refer to it by the same `@id`. Add `sameAs` there once the academy has official social or directory profiles.
+- `robots.txt` allows every crawler, including AI search crawlers.
+- Structured data helps machines understand a page. It does not guarantee a rich result, a ranking or a mention by an AI assistant.
+- Add the site to Bing Webmaster Tools as well, because some AI assistants use Bing results.
+
 ## Six-month editorial calendar
 
 The suggested paths are slugs for future published articles under `/en/blog/`. Each proposed article should link to the listed guide or course and offer the stated next step. Have religious teaching content reviewed by a qualified Shia scholar before publication.

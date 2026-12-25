@@ -53,6 +53,13 @@ const countriesLabel: Record<Locale, string> = {
   fa: "کشورهایی که آموزش می‌دهیم",
 };
 
+const questionsLabel: Record<Locale, string> = {
+  en: "Questions and answers",
+  ur: "سوالات اور جوابات",
+  ar: "الأسئلة الشائعة",
+  fa: "پرسش‌های متداول",
+};
+
 const internationalGuidesLabel: Record<Locale, string> = {
   en: "International class guides",
   ur: "بین الاقوامی کلاسز کی رہنمائی",
@@ -117,6 +124,7 @@ export function PublicFooter({
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-sidebar-foreground/60">
               <li><Link href={`/${locale}/how-it-works`} className="transition-colors hover:text-sidebar-foreground">{footer.howItWorks}</Link></li>
+              <li><Link href={`/${locale}/faq`} className="transition-colors hover:text-sidebar-foreground">{questionsLabel[locale]}</Link></li>
               <li><Link href={`/${locale}/pricing`} className="transition-colors hover:text-sidebar-foreground">{footer.learningPlans}</Link></li>
               <li><Link href={`/${locale}/countries`} className="transition-colors hover:text-sidebar-foreground">{countriesLabel[locale]}</Link></li>
               <li><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">{footer.safeguarding}</Link></li>

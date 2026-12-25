@@ -31,37 +31,37 @@ const socialCopy: Record<
     message: "Assalamu Alaikum, I would like to know more about Shia Quran Learning Center.",
   },
   ur: {
-    title: "شیعہ تعلیم سے جڑے رہیں",
+    title: "Shia Quran Learning Center سے جڑے رہیں",
     description:
       "ہماری ٹیم کو براہ راست پیغام بھیجیں یا آن لائن قرآنی تعلیم تلاش کرنے والے خاندانوں کے ساتھ اکیڈمی شیئر کریں۔",
     whatsapp: "واٹس ایپ پر رابطہ کریں",
     facebook: "فیس بک پر شیئر کریں",
     x: "ایکس پر شیئر کریں",
-    floatingWhatsapp: "واٹس ایپ پر شیعہ تعلیم سے رابطہ کریں",
+    floatingWhatsapp: "واٹس ایپ پر Shia Quran Learning Center سے رابطہ کریں",
     backToTop: "اوپر واپس جائیں",
-    message: "السلام علیکم، میں شیعہ تعلیم کے بارے میں مزید جاننا چاہتا ہوں۔",
+    message: "السلام علیکم، میں Shia Quran Learning Center کے بارے میں مزید جاننا چاہتا ہوں۔",
   },
   ar: {
-    title: "ابقوا على تواصل مع شيعة تعليم",
+    title: "ابقوا على تواصل مع Shia Quran Learning Center",
     description:
       "راسلوا فريقنا مباشرة أو شاركوا الأكاديمية مع العائلات الباحثة عن تعليم قرآني متقن عبر الإنترنت.",
     whatsapp: "تواصل عبر واتساب",
     facebook: "شارك على فيسبوك",
     x: "شارك على إكس",
-    floatingWhatsapp: "تواصل مع شيعة تعليم عبر واتساب",
+    floatingWhatsapp: "تواصل مع Shia Quran Learning Center عبر واتساب",
     backToTop: "العودة إلى الأعلى",
-    message: "السلام عليكم، أود معرفة المزيد عن شيعة تعليم.",
+    message: "السلام عليكم، أود معرفة المزيد عن Shia Quran Learning Center.",
   },
   fa: {
-    title: "با شیعه تعلیم در ارتباط باشید",
+    title: "با Shia Quran Learning Center در ارتباط باشید",
     description:
       "مستقیماً با تیم ما پیام دهید یا آکادمی را با خانواده‌های علاقه‌مند به آموزش آنلاین قرآن به اشتراک بگذارید.",
     whatsapp: "گفتگو در واتساپ",
     facebook: "اشتراک‌گذاری در فیسبوک",
     x: "اشتراک‌گذاری در ایکس",
-    floatingWhatsapp: "ارتباط با شیعه تعلیم در واتساپ",
+    floatingWhatsapp: "ارتباط با Shia Quran Learning Center در واتساپ",
     backToTop: "بازگشت به بالا",
-    message: "السلام علیکم، می‌خواهم درباره شیعه تعلیم بیشتر بدانم.",
+    message: "السلام علیکم، می‌خواهم درباره Shia Quran Learning Center بیشتر بدانم.",
   },
 };
 

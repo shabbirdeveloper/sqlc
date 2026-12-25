@@ -15,7 +15,7 @@ export const homeShareImage = {
   type: "image/jpeg",
 };
 
-const productionOrigin = "https://shiataleem4.vercel.app";
+const productionOrigin = "https://www.shiaquranlearningcenter.com";
 
 export function getSiteOrigin(): string {
   const configured = process.env.SITE_URL?.trim();

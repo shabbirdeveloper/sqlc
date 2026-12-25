@@ -34,13 +34,13 @@ const en: Dictionary = {
     ],
   },
   home: {
-    heroTitle: "Live Quran learning, shaped around every student.",
+    heroTitle: "Online Shia Quran classes, shaped around every student.",
     heroDescription:
       "One-to-one online lessons with caring teachers, flexible schedules, and progress families can follow.",
     heroImageAlt: "A student reading the Quran while learning live with an online teacher",
     heroSlides: [
       {
-        title: "Live Quran learning, shaped around every student.",
+        title: "Online Shia Quran classes, shaped around every student.",
         description: "One-to-one online lessons with caring teachers, flexible schedules, and progress families can follow.",
         imageAlt: "A student reading the Quran during a live online lesson",
       },
@@ -152,6 +152,7 @@ const en: Dictionary = {
     ],
     faqTitle: "Frequently asked questions",
     faqs: [
+      { question: "What is Shia Quran Learning Center?", answer: "Shia Quran Learning Center is an online academy offering live one-to-one Shia Quran, Tajweed, Hifz and Islamic studies classes for children and adults, with male and female teachers." },
       { question: "Can complete beginners join?", answer: "Yes. A learner can begin with Quran foundations and progress through a plan matched to their current level." },
       { question: "Can I request a male or female teacher?", answer: "Yes. Teacher-gender preference is collected during admission and considered during matching." },
       { question: "How does the trial lesson work?", answer: "The trial helps us understand the learner, introduce a suitable teacher, and recommend a practical starting plan." },

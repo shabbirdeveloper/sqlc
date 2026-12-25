@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { PublicPageHero } from "@/components/public-site/public-page-hero";
-import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
+import { breadcrumbSchema, faqSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
 import { Button } from "@/components/ui/button";
 import { internationalGuides } from "@/content/international-guides";
 import { defaultLocale, isLocale } from "@/i18n/config";
@@ -50,14 +50,7 @@ export default async function InternationalGuidePage(props: GuideParams) {
         "@context": "https://schema.org",
         "@graph": [
           breadcrumbSchema(breadcrumbs),
-          {
-            "@type": "FAQPage",
-            mainEntity: guide.questions.map(({ question, answer }) => ({
-              "@type": "Question",
-              name: question,
-              acceptedAnswer: { "@type": "Answer", text: answer },
-            })),
-          },
+          faqSchema(guide.questions),
         ],
       }} /> : null}
       <PublicPageHero

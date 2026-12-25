@@ -18,9 +18,10 @@ import {
 import { CountryFlag } from "@/components/countries/country-flag";
 import { WhatsappIcon } from "@/components/countries/whatsapp-icon";
 import { IslamicStar } from "@/components/public-site/islamic-star";
-import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
+import { breadcrumbSchema, faqSchema, offersSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
 import { CountryFees } from "@/components/countries/country-fees";
 import { countries, countryWhatsappHref, getCountry, type Country } from "@/content/countries";
+import { feesByCurrency } from "@/content/faq";
 import { priorityCountries } from "@/content/priority-countries";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { publicMetadata, siteName, siteUrl } from "@/lib/seo";
@@ -129,15 +130,9 @@ export default async function CountryPage(props: CountryParams) {
                 url: siteUrl(`/en/countries/${country.slug}`),
                 areaServed: { "@type": "Country", name: country.names.en },
                 provider: { "@type": "EducationalOrganization", "@id": siteUrl("/#organization"), name: siteName, url: siteUrl("/") },
+                ...(guide && pricing ? { offers: offersSchema(feesByCurrency(pricing).filter(({ code }) => code === guide.currency)) } : {}),
               },
-              {
-                "@type": "FAQPage",
-                mainEntity: faq.map(({ question, answer }) => ({
-                  "@type": "Question",
-                  name: question,
-                  acceptedAnswer: { "@type": "Answer", text: answer },
-                })),
-              },
+              faqSchema(faq),
             ],
           }}
         />
