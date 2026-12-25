@@ -3,7 +3,8 @@
 import { ArrowUpIcon, ArrowUpRightIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { whatsappNumber } from "@/content/contact";
+import { InstagramIcon } from "@/components/public-site/instagram-icon";
+import { instagramUrl, whatsappNumber } from "@/content/contact";
 import type { Locale } from "@/i18n/config";
 
 const socialCopy: Record<
@@ -11,6 +12,7 @@ const socialCopy: Record<
   {
     title: string;
     description: string;
+    instagram: string;
     whatsapp: string;
     facebook: string;
     x: string;
@@ -23,6 +25,7 @@ const socialCopy: Record<
     title: "Stay connected with Shia Quran Learning Center",
     description:
       "Message our team directly or share the academy with families looking for thoughtful online Quran learning.",
+    instagram: "Follow on Instagram",
     whatsapp: "Chat on WhatsApp",
     facebook: "Share on Facebook",
     x: "Share on X",
@@ -34,6 +37,7 @@ const socialCopy: Record<
     title: "Shia Quran Learning Center سے جڑے رہیں",
     description:
       "ہماری ٹیم کو براہ راست پیغام بھیجیں یا آن لائن قرآنی تعلیم تلاش کرنے والے خاندانوں کے ساتھ اکیڈمی شیئر کریں۔",
+    instagram: "انسٹاگرام پر فالو کریں",
     whatsapp: "واٹس ایپ پر رابطہ کریں",
     facebook: "فیس بک پر شیئر کریں",
     x: "ایکس پر شیئر کریں",
@@ -45,6 +49,7 @@ const socialCopy: Record<
     title: "ابقوا على تواصل مع Shia Quran Learning Center",
     description:
       "راسلوا فريقنا مباشرة أو شاركوا الأكاديمية مع العائلات الباحثة عن تعليم قرآني متقن عبر الإنترنت.",
+    instagram: "تابعنا على إنستغرام",
     whatsapp: "تواصل عبر واتساب",
     facebook: "شارك على فيسبوك",
     x: "شارك على إكس",
@@ -56,6 +61,7 @@ const socialCopy: Record<
     title: "با Shia Quran Learning Center در ارتباط باشید",
     description:
       "مستقیماً با تیم ما پیام دهید یا آکادمی را با خانواده‌های علاقه‌مند به آموزش آنلاین قرآن به اشتراک بگذارید.",
+    instagram: "ما را در اینستاگرام دنبال کنید",
     whatsapp: "گفتگو در واتساپ",
     facebook: "اشتراک‌گذاری در فیسبوک",
     x: "اشتراک‌گذاری در ایکس",
@@ -187,6 +193,17 @@ export function HomeSocialConnect({ locale }: { locale: Locale }) {
               <WhatsAppLogo className="size-6 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />
               <span>{copy.whatsapp}</span>
               <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+            </a>
+
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-social-action="instagram"
+              className={`${actionClass} bg-gradient-to-r from-[#833AB4] to-[#C13584] text-white hover:text-white`}
+            >
+              <InstagramIcon className="size-6 transition-transform duration-300 group-hover:scale-110" />
+              <span>{copy.instagram}</span>
             </a>
 
             <button

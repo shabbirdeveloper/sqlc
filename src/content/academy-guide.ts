@@ -1,4 +1,4 @@
-import { whatsappNumber } from "@/content/contact";
+import { instagramUrl, whatsappNumber } from "@/content/contact";
 import { countries } from "@/content/countries";
 import { academyDescription, faqGroups, feesByCurrency } from "@/content/faq";
 import { siteName, siteUrl } from "@/lib/seo";
@@ -22,6 +22,7 @@ export function academyGuide({ courses, pricing }: GuideInput): string {
     [
       `- Website: ${siteUrl("/en")}`,
       `- WhatsApp: +${whatsappNumber}`,
+      `- Instagram: ${instagramUrl}`,
       "- Class format: live, online, one-to-one",
       "- Free trial: 2 days, no payment taken",
       "- Website languages: English, Urdu, Arabic, Farsi",
