@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "16mb",
     },
   },
+  async redirects() {
+    return [
+      {
+        // Each priority country has one page; the old guides competed with it in search.
+        source: "/:locale(en|ur|ar|fa)/locations/:country(usa|uk|canada|australia)",
+        destination: "/en/countries/:country",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

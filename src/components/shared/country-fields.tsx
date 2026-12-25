@@ -100,6 +100,7 @@ export function CountrySelectControl({
 
 export function PublicCountryPhoneControls({
   locale,
+  defaultCountryCode = "",
   countryLabel,
   phoneLabel,
   phoneRequired,
@@ -108,6 +109,7 @@ export function PublicCountryPhoneControls({
   phoneError,
 }: {
   locale: Locale;
+  defaultCountryCode?: string;
   countryLabel: string;
   phoneLabel: string;
   phoneRequired: boolean;
@@ -116,7 +118,7 @@ export function PublicCountryPhoneControls({
   phoneError?: string[];
 }) {
   const countries = useCountryOptions();
-  const [countryCode, setCountryCode] = useState("");
+  const [countryCode, setCountryCode] = useState(defaultCountryCode);
   const selectedCountry = countries.find((country) => country.iso2 === countryCode);
 
   function changeCountry(nextCountryCode: string) {

@@ -2,8 +2,11 @@ import Link from "next/link";
 import { ArrowRightIcon, MailIcon } from "lucide-react";
 
 import { AcademyBrand } from "@/components/brand/academy-brand";
+import { CookieSettingsButton } from "@/components/public-site/google-analytics";
 import { Separator } from "@/components/ui/separator";
+import { countries } from "@/content/countries";
 import { internationalGuides } from "@/content/international-guides";
+import { priorityCountries } from "@/content/priority-countries";
 import type { Locale } from "@/i18n/config";
 import { internationalRegions } from "@/i18n/regions";
 import type { Dictionary } from "@/i18n/types";
@@ -145,6 +148,13 @@ export function PublicFooter({
         <nav aria-label={internationalGuidesLabel[locale]} className="mt-10 border-t border-sidebar-border pt-6 text-sm">
           <p className="font-semibold">{internationalGuidesLabel[locale]}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sidebar-foreground/65">
+            {countries.filter(({ slug }) => priorityCountries[slug]).map(({ slug, names }) => (
+              <li key={slug}>
+                <Link href={`/en/countries/${slug}`} hrefLang="en" lang="en" className="hover:text-sidebar-foreground">
+                  {names.en}
+                </Link>
+              </li>
+            ))}
             {internationalRegions.map((region) => (
               <li key={region}>
                 <Link href={`/en/locations/${region}`} hrefLang="en" lang="en" className="hover:text-sidebar-foreground">
@@ -157,7 +167,7 @@ export function PublicFooter({
         <Separator className="my-6 bg-sidebar-border" />
         <div className="flex flex-col gap-3 text-sm text-sidebar-foreground/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getUTCFullYear()} {dictionary.common.brandName}</p>
-          <div className="flex flex-wrap gap-5"><Link href={`/${locale}/privacy`} className="transition-colors hover:text-sidebar-foreground">Privacy</Link><Link href={`/${locale}/terms`} className="transition-colors hover:text-sidebar-foreground">Terms</Link><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">Safeguarding</Link><Link href={`/${locale}/become-a-tutor`} className="transition-colors hover:text-sidebar-foreground">Apply as tutor</Link><Link href={`/${locale}/login`} className="transition-colors hover:text-sidebar-foreground">{dictionary.common.signIn}</Link></div>
+          <div className="flex flex-wrap gap-5"><Link href={`/${locale}/privacy`} className="transition-colors hover:text-sidebar-foreground">Privacy</Link><Link href={`/${locale}/terms`} className="transition-colors hover:text-sidebar-foreground">Terms</Link><Link href={`/${locale}/safeguarding`} className="transition-colors hover:text-sidebar-foreground">Safeguarding</Link><CookieSettingsButton locale={locale} /><Link href={`/${locale}/become-a-tutor`} className="transition-colors hover:text-sidebar-foreground">Apply as tutor</Link><Link href={`/${locale}/login`} className="transition-colors hover:text-sidebar-foreground">{dictionary.common.signIn}</Link></div>
         </div>
         <p className="mt-6 text-center text-xs text-sidebar-foreground/70">
           Powered by{" "}

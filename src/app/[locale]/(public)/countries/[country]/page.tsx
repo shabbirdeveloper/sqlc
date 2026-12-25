@@ -19,9 +19,12 @@ import { CountryFlag } from "@/components/countries/country-flag";
 import { WhatsappIcon } from "@/components/countries/whatsapp-icon";
 import { IslamicStar } from "@/components/public-site/islamic-star";
 import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
+import { CountryFees } from "@/components/countries/country-fees";
 import { countries, countryWhatsappHref, getCountry, type Country } from "@/content/countries";
+import { priorityCountries } from "@/content/priority-countries";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { publicMetadata } from "@/lib/seo";
+import { publicMetadata, siteName, siteUrl } from "@/lib/seo";
+import { getPublicPricingData } from "@/server/repositories/pricing-repository";
 import { getPublicCourses } from "@/server/repositories/public-site-repository";
 
 type CountryParams = { params: Promise<{ locale: string; country: string }> };
@@ -50,16 +53,25 @@ function pageDescription(country: Country) {
 export async function generateMetadata(props: CountryParams): Promise<Metadata> {
   const { country } = await resolveCountry(props);
   // Country pages are written in English, so every locale points at the English canonical page.
-  return publicMetadata({
+  const guide = priorityCountries[country.slug];
+  const metadata = publicMetadata({
     locale: defaultLocale,
     path: `/countries/${country.slug}`,
-    title: pageTitle(country),
-    description: pageDescription(country),
+    title: guide?.title ?? pageTitle(country),
+    description: guide?.description ?? pageDescription(country),
   });
+  if (!guide) return metadata;
+
+  // The priority pages are the same offer for different English-speaking countries, so they name each other.
+  const languages = Object.fromEntries(
+    Object.entries(priorityCountries).flatMap(([slug, entry]) => entry ? [[entry.hreflang, siteUrl(`/en/countries/${slug}`)]] : [])
+  );
+  return { ...metadata, alternates: { ...metadata.alternates, languages } };
 }
 
 function faqFor(country: Country) {
   return [
+    ...(priorityCountries[country.slug]?.questions ?? []),
     {
       question: `Can my child learn Quran online ${country.inPhrase}?`,
       answer: `Yes. Classes are live and one-to-one over video, so learners ${country.inPhrase} join from home on a laptop, tablet or phone at a time agreed in your local time.`,
@@ -88,12 +100,13 @@ const highlights: { icon: LucideIcon; title: string; body: string }[] = [
 
 export default async function CountryPage(props: CountryParams) {
   const { locale, country } = await resolveCountry(props);
-  const catalog = await getPublicCourses();
+  const guide = priorityCountries[country.slug];
+  const [catalog, pricing] = await Promise.all([getPublicCourses(), guide ? getPublicPricingData() : null]);
   const courses = country.courseSlugs
     .map((slug) => catalog.find((course) => course.slug === slug))
     .filter((course) => course !== undefined);
   const whatsappHref = countryWhatsappHref(country);
-  const trialHref = `/${locale}/free-trial`;
+  const trialHref = `/${locale}/free-trial?country=${country.slug}`;
   const faq = faqFor(country);
   const breadcrumbs = [
     { name: "Home", href: `/${locale}` },
@@ -109,6 +122,14 @@ export default async function CountryPage(props: CountryParams) {
             "@context": "https://schema.org",
             "@graph": [
               breadcrumbSchema(breadcrumbs),
+              {
+                "@type": "Service",
+                name: pageTitle(country),
+                serviceType: "Online Shia Quran classes",
+                url: siteUrl(`/en/countries/${country.slug}`),
+                areaServed: { "@type": "Country", name: country.names.en },
+                provider: { "@type": "EducationalOrganization", "@id": siteUrl("/#organization"), name: siteName, url: siteUrl("/") },
+              },
               {
                 "@type": "FAQPage",
                 mainEntity: faq.map(({ question, answer }) => ({
@@ -242,6 +263,23 @@ export default async function CountryPage(props: CountryParams) {
           </ul>
         </div>
       </section>
+
+      {guide ? (
+        <section className="border-b border-border/70 py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="max-w-3xl font-heading text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Learning the Quran online {country.inPhrase}</h2>
+            <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+              {guide.sections.map(({ title, body }) => (
+                <div key={title} className="border-s-2 border-gold/60 ps-5">
+                  <h3 className="font-heading text-xl font-bold tracking-tight">{title}</h3>
+                  <p className="mt-2 leading-7 text-muted-foreground">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {guide && pricing ? <CountryFees locale={locale} country={country} currency={guide.currency} pricing={pricing} /> : null}
 
       {/* Teachers + online classes */}
       <section className="border-b border-border/70 bg-warm-surface py-16 sm:py-20">
