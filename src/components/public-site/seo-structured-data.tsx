@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { whatsappNumber } from "@/content/contact";
+import { instagramUrl, whatsappNumber } from "@/content/contact";
 import { countries } from "@/content/countries";
 import { academyDescription, type CurrencyFees, type Question } from "@/content/faq";
 import { siteName, siteUrl } from "@/lib/seo";
@@ -40,6 +40,7 @@ export function academyProfile() {
       telephone: `+${whatsappNumber}`,
       url: siteUrl("/en/contact"),
     },
+    sameAs: [instagramUrl],
     areaServed: countries.map(({ names }) => ({ "@type": "Country", name: names.en })),
     knowsAbout: ["Quran reading", "Tajweed", "Hifz", "Tafseer", "Shia Islamic studies", "Shia Fiqh", "Nahjul Balagha", "Sahifa Sajjadiya"],
   };

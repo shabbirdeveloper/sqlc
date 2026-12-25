@@ -3,7 +3,9 @@ import { ArrowRightIcon, MailIcon } from "lucide-react";
 
 import { AcademyBrand } from "@/components/brand/academy-brand";
 import { CookieSettingsButton } from "@/components/public-site/google-analytics";
+import { InstagramIcon } from "@/components/public-site/instagram-icon";
 import { Separator } from "@/components/ui/separator";
+import { instagramUrl } from "@/content/contact";
 import { countries } from "@/content/countries";
 import { internationalGuides } from "@/content/international-guides";
 import { priorityCountries } from "@/content/priority-countries";
@@ -86,6 +88,15 @@ export function PublicFooter({
             <p className="mt-5 text-sm leading-7 text-sidebar-foreground/60">
               {dictionary.home.heroDescription}
             </p>
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-2.5 text-sm font-semibold transition-colors hover:text-gold"
+            >
+              <InstagramIcon className="size-5" />
+              Instagram
+            </a>
           </div>
 
           <nav aria-label={dictionary.common.menu}>
