@@ -6,7 +6,7 @@ import { academyOrganization, breadcrumbSchema, faqSchema, JsonLd } from "@/comp
 import { courseQuestions } from "@/content/course-questions";
 import { getPublicCopy } from "@/content/public-pages";
 import { defaultLocale, isLocale } from "@/i18n/config";
-import { publicMetadata, shareImageUrl, siteUrl } from "@/lib/seo";
+import { publicMetadata, searchDescription, shareImageUrl, siteUrl } from "@/lib/seo";
 import { getPublicCourse, getRelatedPublicCourses } from "@/server/repositories/public-site-repository";
 
 type CourseParams = { params: Promise<{ locale: string; slug: string }> };
@@ -31,7 +31,7 @@ export async function generateMetadata(props: CourseParams): Promise<Metadata> {
     locale: defaultLocale,
     path: `/courses/${course.slug}`,
     title: `${course.title} Online Course`,
-    description: course.summary,
+    description: searchDescription(course.summary, "Live one-to-one online lessons with male and female teachers. Book a free trial."),
   });
 }
 

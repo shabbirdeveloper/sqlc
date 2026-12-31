@@ -64,9 +64,11 @@ export async function generateMetadata(props: CountryParams): Promise<Metadata> 
   if (!guide) return metadata;
 
   // The priority pages are the same offer for different English-speaking countries, so they name each other.
-  const languages = Object.fromEntries(
-    Object.entries(priorityCountries).flatMap(([slug, entry]) => entry ? [[entry.hreflang, siteUrl(`/en/countries/${slug}`)]] : [])
-  );
+  // Visitors from any other country are sent to the country chooser.
+  const languages = Object.fromEntries([
+    ...Object.entries(priorityCountries).flatMap(([slug, entry]) => entry ? [[entry.hreflang, siteUrl(`/en/countries/${slug}`)]] : []),
+    ["x-default", siteUrl("/en/countries")],
+  ]);
   return { ...metadata, alternates: { ...metadata.alternates, languages } };
 }
 

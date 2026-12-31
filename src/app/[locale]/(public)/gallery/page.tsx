@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 
 import { GalleryLibrary } from "@/components/public-site/gallery-library";
 import { PublicPageHero } from "@/components/public-site/public-page-hero";
-import { defaultLocale, isLocale } from "@/i18n/config";
-import { publicMetadata } from "@/lib/seo";
-import { getPublicGalleryItems } from "@/server/repositories/content-library-repository";
+import { defaultLocale, isLocale, type Locale } from "@/i18n/config";
+import { publicMetadata, searchDescription } from "@/lib/seo";
+import { getGallerySitemapLocales, getPublicGalleryItems } from "@/server/repositories/content-library-repository";
 
 const pageCopy = {
   en: ["Inside the academy", "Learning moments from around the world", "A window into focused lessons, caring teachers, and the everyday progress of our international learning community."],
@@ -12,6 +12,10 @@ const pageCopy = {
   ar: ["داخل الأكاديمية", "لحظات تعلّم من حول العالم", "نافذة على الدروس المركزة والمعلمين المهتمين والتقدم اليومي لمجتمعنا التعليمي الدولي."],
   fa: ["درون آکادمی", "لحظه‌های یادگیری از سراسر جهان", "نگاهی به کلاس‌های متمرکز، اساتید دلسوز و پیشرفت روزمره جامعه آموزشی بین‌المللی ما."],
 } as const;
+
+const galleryDescriptionEnding: Partial<Record<Locale, string>> = {
+  fa: "تصاویر کلاس‌های آنلاین قرآن را ببینید.",
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,7 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale: contentLocale,
     path: "/gallery",
     title: contentLocale === "en" ? "Online Quran Learning Gallery" : pageCopy[contentLocale][1],
-    description: pageCopy[contentLocale][2],
+    description: searchDescription(pageCopy[contentLocale][2], galleryDescriptionEnding[contentLocale]),
+    alternateLocales: locale === contentLocale ? await getGallerySitemapLocales() : [],
   });
 }
 
