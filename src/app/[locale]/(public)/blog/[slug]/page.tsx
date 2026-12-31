@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { ManagedContentImage } from "@/components/public-site/managed-content-image";
 import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
 import { Badge } from "@/components/ui/badge";
-import { getTextDirection, isLocale } from "@/i18n/config";
+import { getTextDirection, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { publicMetadata, shareImageUrl, siteUrl } from "@/lib/seo";
+import { publicMetadata, searchDescription, shareImageUrl, siteUrl } from "@/lib/seo";
 import { getBlogAlternateLocales, getPublicBlogPost } from "@/server/repositories/content-library-repository";
 
 const labels = {
@@ -34,13 +34,18 @@ async function getPagePost({ params }: PostParams) {
   return { locale, post };
 }
 
+const postDescriptionEnding: Partial<Record<Locale, string>> = {
+  en: "A practical guide from Shia Quran Learning Center.",
+  fa: "راهنمایی عملی از آکادمی آنلاین قرآن شیعه.",
+};
+
 export async function generateMetadata(props: PostParams): Promise<Metadata> {
   const { locale, post } = await getPagePost(props);
   return publicMetadata({
     locale: post.locale,
     path: `/blog/${post.slug}`,
     title: post.title,
-    description: post.excerpt,
+    description: searchDescription(post.excerpt, postDescriptionEnding[post.locale]),
     alternateLocales: locale === post.locale ? await getBlogAlternateLocales(post) : [],
     article: { publishedTime: post.published_at ?? undefined, modifiedTime: post.updated_at },
   });

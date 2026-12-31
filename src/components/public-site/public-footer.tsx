@@ -7,10 +7,8 @@ import { InstagramIcon } from "@/components/public-site/instagram-icon";
 import { Separator } from "@/components/ui/separator";
 import { instagramUrl } from "@/content/contact";
 import { countries } from "@/content/countries";
-import { internationalGuides } from "@/content/international-guides";
 import { priorityCountries } from "@/content/priority-countries";
 import type { Locale } from "@/i18n/config";
-import { internationalRegions } from "@/i18n/regions";
 import type { Dictionary } from "@/i18n/types";
 
 const footerFallback: Record<Locale, Dictionary["common"]["footer"]> = {
@@ -60,6 +58,16 @@ const questionsLabel: Record<Locale, string> = {
   ur: "سوالات اور جوابات",
   ar: "الأسئلة الشائعة",
   fa: "پرسش‌های متداول",
+};
+
+// The first four homepage courses, in the same order as the dictionaries list them.
+const footerCourseSlugs = ["quran-foundations", "quran-reading", "quran-with-tajweed", "quran-memorization"] as const;
+
+const allCountriesLabel: Record<Locale, string> = {
+  en: "All countries",
+  ur: "تمام ممالک",
+  ar: "جميع الدول",
+  fa: "همه کشورها",
 };
 
 const internationalGuidesLabel: Record<Locale, string> = {
@@ -119,9 +127,9 @@ export function PublicFooter({
               {dictionary.home.popularCoursesTitle}
             </h2>
             <ul className="mt-5 space-y-3 text-sm text-sidebar-foreground/60">
-              {dictionary.home.courses.slice(0, 4).map((course) => (
+              {dictionary.home.courses.slice(0, footerCourseSlugs.length).map((course, index) => (
                 <li key={course.title}>
-                  <Link href={`/${locale}/courses`} className="transition-colors hover:text-sidebar-foreground">
+                  <Link href={`/${locale}/courses/${footerCourseSlugs[index]}`} className="transition-colors hover:text-sidebar-foreground">
                     {course.title}
                   </Link>
                 </li>
@@ -174,13 +182,11 @@ export function PublicFooter({
                 </Link>
               </li>
             ))}
-            {internationalRegions.map((region) => (
-              <li key={region}>
-                <Link href={`/en/locations/${region}`} hrefLang="en" lang="en" className="hover:text-sidebar-foreground">
-                  {internationalGuides[region].label}
-                </Link>
-              </li>
-            ))}
+            <li>
+              <Link href={`/${locale}/countries`} className="hover:text-sidebar-foreground">
+                {allCountriesLabel[locale]}
+              </Link>
+            </li>
           </ul>
         </nav>
         <Separator className="my-6 bg-sidebar-border" />

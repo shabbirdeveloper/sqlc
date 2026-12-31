@@ -100,7 +100,54 @@ export const publicPagesForSitemap = {
   "/safeguarding": ["en", "fa"],
 } satisfies Record<string, readonly Locale[]>;
 
+// Search snippets written for each page, 110 to 160 characters. Pages without an entry use their hero text.
+const searchDescriptions: Partial<Record<Exclude<PublicPage, "home">, Partial<Record<Locale, string>>>> = {
+  about: {
+    en: "Meet Shia Quran Learning Center, an online Quran and Islamic academy for families worldwide, with reviewed teachers, one-to-one lessons and clear progress.",
+  },
+  courses: {
+    en: "Explore online Quran reading, Tajweed, Hifz and Shia Islamic studies courses for children, teens and adults, taught live one-to-one. Book a free trial.",
+  },
+  teachers: {
+    ur: "شیعہ قرآن اور اسلامیات کے منظور شدہ اساتذہ کے پروفائل دیکھیں، مضمون، زبان، عمر اور دستیابی کے مطابق تلاش کریں اور مفت آزمائشی کلاس بک کریں۔",
+    ar: "تصفّح ملفات معلّمي القرآن والدراسات الإسلامية الشيعية المعتمدين، وابحث حسب المادة واللغة والعمر والتوفر، ثم احجز حصة تجريبية مجانية.",
+    fa: "پروفایل اساتید تأییدشده قرآن و معارف شیعه را ببینید، بر اساس موضوع، زبان، سن و زمان آزاد جست‌وجو کنید و جلسه آزمایشی رایگان رزرو کنید.",
+  },
+  "how-it-works": {
+    en: "How our online Quran classes work, step by step: your first enquiry, a free trial, a matched teacher, a fixed weekly schedule and visible progress.",
+    ur: "آن لائن قرآن کلاسز کیسے ہوتی ہیں: پہلی درخواست، مفت آزمائشی کلاس، موزوں استاد کا انتخاب، ہفتہ وار وقت اور واضح پیش رفت، سب مرحلہ وار۔",
+    ar: "تعرّف على طريقة دروس القرآن عبر الإنترنت خطوة بخطوة: أول استفسار، حصة تجريبية مجانية، اختيار المعلم المناسب، جدول أسبوعي وتقدم واضح.",
+    fa: "کلاس آنلاین قرآن چگونه برگزار می‌شود: از نخستین درخواست و جلسه آزمایشی رایگان تا انتخاب استاد مناسب، برنامه هفتگی و پیشرفت روشن.",
+  },
+  "free-trial": {
+    en: "Book a free online Quran trial class. Tell us about the learner and we will arrange a suitable teacher, a time in your time zone and the right level.",
+    ur: "مفت آن لائن قرآن آزمائشی کلاس بک کریں۔ طالب علم کے بارے میں بتائیں، ہم موزوں استاد، آپ کے وقت کے مطابق کلاس اور صحیح ابتدائی سطح طے کریں گے۔",
+    ar: "احجز حصة قرآن تجريبية مجانية عبر الإنترنت. أخبرنا عن الطالب وسنرتب معلماً مناسباً ووقتاً يوافق منطقتك الزمنية ومستوى بداية ملائماً.",
+    fa: "جلسه آزمایشی رایگان قرآن را آنلاین رزرو کنید. درباره دانش‌آموز بگویید تا استاد مناسب، زمانی هماهنگ با منطقه زمانی شما و سطح شروع درست را تنظیم کنیم.",
+  },
+  contact: {
+    en: "Contact Shia Quran Learning Center with questions about online Quran courses, admissions, class times, safeguarding or your academy account.",
+    ur: "آن لائن قرآن کورسز، داخلہ، کلاس کے اوقات، بچوں کی حفاظت یا اپنے اکاؤنٹ کے بارے میں سوال ہو تو اکیڈمی سے رابطہ کریں اور اپنا پیغام بھیجیں۔",
+    ar: "تواصل مع الأكاديمية بشأن دورات القرآن عبر الإنترنت أو القبول أو مواعيد الحصص أو حماية الطلاب أو حسابك، وأرسل سؤالك من خلال النموذج.",
+    fa: "درباره دوره‌های آنلاین قرآن، ثبت‌نام، زمان کلاس‌ها، حفاظت از دانش‌آموزان یا حساب کاربری خود با آکادمی تماس بگیرید و پرسش خود را بفرستید.",
+  },
+  "become-a-tutor": {
+    ur: "شیعہ قرآن یا اسلامیات آن لائن پڑھانا چاہتے ہیں؟ اپنا تجربہ اور دستیابی بتائیں۔ پروفائل شائع ہونے سے پہلے ہر درخواست کی نجی جانچ ہوتی ہے۔",
+    ar: "هل تريد تدريس القرآن أو الدراسات الإسلامية الشيعية عبر الإنترنت؟ شارك خبرتك وأوقاتك المتاحة، ويُراجَع كل طلب بشكل خاص قبل نشر أي ملف.",
+    fa: "می‌خواهید قرآن یا معارف شیعه را آنلاین تدریس کنید؟ تجربه و زمان‌های آزاد خود را معرفی کنید. هر درخواست پیش از انتشار پروفایل به‌صورت خصوصی بررسی می‌شود.",
+  },
+  privacy: {
+    en: "How Shia Quran Learning Center collects, uses and protects information for enquiries, lessons and accounts, and who can see private application documents.",
+  },
+  safeguarding: {
+    en: "How we protect learners: respectful conduct, verified teacher workflows and appropriate family visibility. Report any concern through the contact form.",
+    fa: "سلامت دانش‌آموز، رفتار محترمانه، بررسی استاد و دسترسی مناسب خانواده راهنمای کار آکادمی است. هر نگرانی را از راه فرم تماس گزارش دهید.",
+  },
+};
+
 function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): string {
+  const written = searchDescriptions[page]?.[locale];
+  if (written) return written;
   const { hero, policy } = getPublicCopy(locale);
 
   switch (page) {
