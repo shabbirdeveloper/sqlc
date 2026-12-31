@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CourseDetail } from "@/components/public-site/course-detail";
+import { courseSearchFocus } from "@/content/course-search-focus";
 import { academyOrganization, breadcrumbSchema, faqSchema, JsonLd } from "@/components/public-site/seo-structured-data";
 import { courseQuestions } from "@/content/course-questions";
 import { getPublicCopy } from "@/content/public-pages";
@@ -27,11 +28,12 @@ async function getPageCourse({ params }: CourseParams) {
 
 export async function generateMetadata(props: CourseParams): Promise<Metadata> {
   const { course } = await getPageCourse(props);
+  const focus = courseSearchFocus[course.slug];
   return publicMetadata({
     locale: defaultLocale,
     path: `/courses/${course.slug}`,
-    title: `${course.title} Online Course`,
-    description: searchDescription(course.summary, "Live one-to-one online lessons with male and female teachers. Book a free trial."),
+    title: focus?.title ?? `${course.title} Online Course`,
+    description: focus?.description ?? searchDescription(course.summary, "Live one-to-one online lessons with male and female teachers. Book a free trial."),
   });
 }
 
@@ -62,7 +64,7 @@ export default async function CourseDetailPage(props: CourseParams) {
           faqSchema(courseQuestions(course)),
         ],
       }} /> : null}
-      <CourseDetail course={course} locale={locale} copy={getPublicCopy(locale)} breadcrumbs={breadcrumbs} relatedCourses={relatedCourses} />
+      <CourseDetail course={course} locale={locale} copy={getPublicCopy(locale)} breadcrumbs={breadcrumbs} relatedCourses={relatedCourses} searchLabel={courseSearchFocus[course.slug]?.label} />
     </main>
   );
 }

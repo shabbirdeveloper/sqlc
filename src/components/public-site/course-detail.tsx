@@ -41,12 +41,15 @@ export function CourseDetail({
   copy,
   breadcrumbs,
   relatedCourses,
+  searchLabel,
 }: {
   course: Course;
   locale: Locale;
   copy: PublicCopy;
   breadcrumbs: readonly { name: string; href: string }[];
   relatedCourses: Pick<Course, "slug" | "title">[];
+  /** The phrase families search for, shown above the course name when it differs from it. */
+  searchLabel?: string;
 }) {
   const facts = [
     { icon: UsersIcon, label: course.ageGroup },
@@ -65,6 +68,7 @@ export function CourseDetail({
               <Badge variant="secondary">{course.category}</Badge>
               <Badge variant="outline" className="border-sidebar-border text-sidebar-foreground">{course.level}</Badge>
             </div>
+            {searchLabel ? <p className="mb-3 text-sm font-semibold tracking-wide text-gold uppercase">{searchLabel}</p> : null}
             <h1 className="max-w-3xl font-heading text-4xl leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">{course.title}</h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-sidebar-foreground/75 sm:text-lg sm:leading-8">{course.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">

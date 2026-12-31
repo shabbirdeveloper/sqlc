@@ -34,13 +34,13 @@ const en: Dictionary = {
     ],
   },
   home: {
-    heroTitle: "Online Shia Quran classes, shaped around every student.",
+    heroTitle: "A Shia online Quran academy, shaped around every student.",
     heroDescription:
       "One-to-one online lessons with caring teachers, flexible schedules, and progress families can follow.",
     heroImageAlt: "A student reading the Quran while learning live with an online teacher",
     heroSlides: [
       {
-        title: "Online Shia Quran classes, shaped around every student.",
+        title: "A Shia online Quran academy, shaped around every student.",
         description: "One-to-one online lessons with caring teachers, flexible schedules, and progress families can follow.",
         imageAlt: "A student reading the Quran during a live online lesson",
       },
