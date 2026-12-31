@@ -26,6 +26,12 @@ const nextConfig: NextConfig = {
         destination: "/en/countries/:country",
         permanent: true,
       },
+      {
+        // The Europe guide repeated the Germany, France and Italy pages; the country list replaces it.
+        source: "/:locale(en|ur|ar|fa)/locations/europe",
+        destination: "/:locale/countries",
+        permanent: true,
+      },
     ];
   },
   async headers() {
