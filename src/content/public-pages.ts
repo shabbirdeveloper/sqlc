@@ -208,7 +208,7 @@ export function courseFromDatabaseRow(row: Record<string, unknown>): Course | nu
 const en = {
   hero: {
     courses: ["Course catalog", "Online Quran and Shia Islamic Studies Courses", "Explore Quran reading, Tajweed, memorization and Shia Islamic studies courses for children, teens and adults."],
-    teachers: ["Teacher marketplace", "Learn with carefully reviewed tutors", "Search approved public profiles by subject, language, learner age, and availability."],
+    teachers: ["Online Quran teachers", "Learn with carefully reviewed tutors", "Search approved public profiles by subject, language, learner age, and availability."],
     how: ["Simple and supported", "How Shia Quran Learning Center works", "A clear journey from your first enquiry to consistent, visible learning."],
     pricing: ["Flexible learning plans", "Choose a rhythm that works", "Begin with a trial, then confirm a monthly plan around your goals and weekly schedule."],
     contact: ["We are here to help", "Contact Shia Quran Learning Center", "Ask about courses, admissions, scheduling, safeguarding, or your academy account."],

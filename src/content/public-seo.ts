@@ -9,7 +9,7 @@ import { publicMetadata } from "@/lib/seo";
 type LocaleTitles = { en: string } & Partial<Record<Locale, string>>;
 
 const home = {
-  en: ["Online Shia Quran Classes for Kids & Adults", "Learn Quran reading, Tajweed, Hifz and Shia Islamic studies in live online classes for children and adults. Book a free trial with Shia Quran Learning Center."],
+  en: ["Shia Online Quran Academy for Kids & Adults", "Shia online Quran academy with live one-to-one Quran reading, Tajweed, Hifz and Islamic studies classes for kids and adults. Male and female teachers."],
   ur: ["بچوں اور بڑوں کے لیے آن لائن شیعہ قرآن کلاسز", "براہ راست آن لائن کلاسز میں قرآن پڑھنا، تجوید، حفظ اور شیعہ اسلامیات سیکھیں۔ بچوں اور بڑوں کے لیے مفت آزمائشی سبق دستیاب ہے۔"],
   ar: ["دروس القرآن الشيعية عبر الإنترنت للأطفال والكبار", "تعلّم قراءة القرآن والتجويد والحفظ والدراسات الإسلامية الشيعية في دروس مباشرة للأطفال والكبار. احجز حصة تجريبية مجانية."],
   fa: ["کلاس آنلاین قرآن شیعه برای کودکان و بزرگسالان", "روخوانی، تجوید، حفظ قرآن و معارف اسلامی شیعه را در کلاس زنده آنلاین بیاموزید. برای کودکان و بزرگسالان جلسه آزمایشی رایگان رزرو کنید."],
@@ -23,7 +23,7 @@ const titles = {
     en: "Online Quran & Shia Islamic Studies Courses",
   },
   teachers: {
-    en: "Online Shia Quran Teachers",
+    en: "Online Quran Teachers, Male & Female",
     ur: "آن لائن شیعہ قرآن اساتذہ",
     ar: "معلّمو القرآن الشيعة عبر الإنترنت",
     fa: "اساتید آنلاین قرآن شیعه",
@@ -161,7 +161,7 @@ function getPageDescription(page: Exclude<PublicPage, "home">, locale: Locale): 
       return hero.courses[2];
     case "teachers":
       return locale === "en"
-        ? "Explore public profiles of Shia Quran and Islamic studies teachers. See their subjects, languages and availability before requesting a free trial."
+        ? "Find an online Quran teacher, male or female, for Shia Quran reading, Tajweed, Hifz and Islamic studies. See subjects, languages and availability."
         : hero.teachers[2];
     case "how-it-works":
       return hero.how[2];

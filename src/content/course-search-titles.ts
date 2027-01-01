@@ -5,8 +5,8 @@
 const courseSearchTitles: Readonly<Record<string, string>> = {
   "quran-foundations": "Online Shia Quran Classes for Beginners",
   "quran-reading": "Online Shia Quran Reading Classes",
-  "quran-with-tajweed": "Online Shia Quran Classes with Tajweed",
-  "quran-memorization": "Online Shia Quran Memorization (Hifz) Classes",
+  "quran-with-tajweed": "Online Tajweed Classes for Shia Kids & Adults",
+  "quran-memorization": "Online Hifz Classes for Shia Kids & Adults",
   "quran-with-tafseer": "Online Shia Quran Tafseer Course",
   "nahjul-balagha": "Online Nahjul Balagha Course",
   "sahifa-sajjadiya": "Online Sahifa Sajjadiya Course",
