@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   images: {
     // 60 is for soft illustrations; photos keep the default 75.
     qualities: [60, 75],
+    // Teacher and staff photos uploaded from the admin portal.
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/team-photos/**" }],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "radix-ui"],

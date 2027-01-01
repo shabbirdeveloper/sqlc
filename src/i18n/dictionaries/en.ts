@@ -225,6 +225,7 @@ const en: Dictionary = {
       pricing: "Pricing",
       blog: "Blog",
       gallery: "Gallery",
+      team: "Teachers & staff",
     },
     metrics: {
       activeStudents: "Active students",

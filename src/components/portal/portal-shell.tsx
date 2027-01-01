@@ -7,6 +7,7 @@ import {
   BookOpenIcon,
   CalendarDaysIcon,
   CircleDollarSignIcon,
+  ContactIcon,
   ClipboardCheckIcon,
   FileTextIcon,
   GraduationCapIcon,
@@ -82,6 +83,7 @@ function getRoleLabel(access: UserAccess, dictionary: Dictionary): string {
 function getPortalTitle(pathname: string, dictionary: Dictionary): string {
   if (pathname.includes("/admin/blog")) return dictionary.portal.nav.blog;
   if (pathname.includes("/admin/gallery")) return dictionary.portal.nav.gallery;
+  if (pathname.includes("/admin/team")) return dictionary.portal.nav.team;
   if (pathname.includes("/admin/pricing")) return dictionary.portal.nav.pricing;
   if (pathname.includes("/admin/courses")) return dictionary.portal.nav.courses;
   if (pathname.endsWith("/profile")) return dictionary.portal.phase2.profileTitle;
@@ -114,6 +116,7 @@ function getNavItems(
       { label: dictionary.portal.nav.people, href: `${basePath}/people`, icon: UsersIcon, permission: PERMISSIONS.USERS_READ, available: true },
       { label: dictionary.portal.nav.parentLinks, href: `${basePath}/parent-links`, icon: Link2Icon, permission: PERMISSIONS.PARENT_LINKS_REVIEW, available: true },
       { label: dictionary.portal.nav.teacherReviews, href: `${basePath}/teachers`, icon: UserRoundCheckIcon, permission: PERMISSIONS.TEACHER_APPLICATIONS_REVIEW, available: true },
+      { label: dictionary.portal.nav.team, href: `${basePath}/team`, icon: ContactIcon, permission: PERMISSIONS.STAFF_MANAGE, available: true },
       { label: dictionary.portal.nav.staffDirectory, href: `${basePath}/staff`, icon: UsersIcon, permission: PERMISSIONS.STAFF_MANAGE, available: true },
       { label: dictionary.portal.nav.requests, href: `${basePath}/requests`, icon: ClipboardCheckIcon, permission: PERMISSIONS.ADMISSIONS_READ, available: true },
       { label: dictionary.portal.nav.pricing, href: `${basePath}/pricing`, icon: CircleDollarSignIcon, permission: PERMISSIONS.CONTENT_MANAGE, available: true },
