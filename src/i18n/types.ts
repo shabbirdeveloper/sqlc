@@ -140,6 +140,7 @@ export type Dictionary = {
       pricing: string;
       blog: string;
       gallery: string;
+      team: string;
     };
     metrics: {
       activeStudents: string;
