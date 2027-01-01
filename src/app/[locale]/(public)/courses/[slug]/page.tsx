@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CourseDetail } from "@/components/public-site/course-detail";
 import { academyOrganization, breadcrumbSchema, faqSchema, JsonLd } from "@/components/public-site/seo-structured-data";
 import { courseQuestions } from "@/content/course-questions";
+import { courseSearchTitle } from "@/content/course-search-titles";
 import { getPublicCopy } from "@/content/public-pages";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { publicMetadata, searchDescription, shareImageUrl, siteUrl } from "@/lib/seo";
@@ -30,7 +31,7 @@ export async function generateMetadata(props: CourseParams): Promise<Metadata> {
   return publicMetadata({
     locale: defaultLocale,
     path: `/courses/${course.slug}`,
-    title: `${course.title} Online Course`,
+    title: courseSearchTitle(course),
     description: searchDescription(course.summary, "Live one-to-one online lessons with male and female teachers. Book a free trial."),
   });
 }

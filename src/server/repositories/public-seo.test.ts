@@ -22,6 +22,8 @@ const post = {
   ...published,
   title: "Sample article",
   body: "Planning the first lesson.",
+  author_name: "SHIA TALEEM Academic Team",
+  reading_time_minutes: 5,
   updated_at: "2026-08-21T10:00:00.000Z",
 };
 
@@ -79,6 +81,13 @@ describe("public content discovery", () => {
     expect(paths).not.toContain("/en/blog/sample-draft");
     expect(paths).not.toContain("/ur/blog/sample-english-article");
     expect(entries.find(({ url }) => url.endsWith("/ar/blog/sample-arabic-article"))?.lastModified).toBe(post.updated_at);
+  });
+
+  it("shows the academy's current name and an honest reading time on articles", async () => {
+    expect(await getPublicBlogPost("en", "sample-english-article")).toMatchObject({
+      author_name: "Shia Quran Learning Center Academic Team",
+      reading_time_minutes: 1,
+    });
   });
 
   it("does not restore unpublished seed courses or advertise fallback articles as translations", async () => {
