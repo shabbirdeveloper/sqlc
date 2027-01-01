@@ -3,6 +3,8 @@ import "server-only";
 import { cache } from "react";
 
 import { locales, type Locale } from "@/i18n/config";
+import { estimateReadingMinutes } from "@/lib/article-body";
+import { siteName } from "@/lib/seo";
 import { createPublicSupabaseClient } from "@/lib/supabase/public";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -150,7 +152,7 @@ const galleryColumns = "id,locale,title,caption,category,image_url,image_alt,is_
 
 function localizedPosts(locale: Locale): BlogPost[] {
   const contentLocale = locale === "fa" ? "fa" : "en";
-  return fallbackPosts.map((post) => ({
+  return fallbackPosts.map((post) => forReaders({
     ...post,
     ...(contentLocale === "fa" ? farsiPostCopy[post.slug] : {}),
     locale: contentLocale,
@@ -172,6 +174,15 @@ function isOriginalEnglishPost(post: BlogPost): boolean {
   );
 }
 
+/** The first articles were saved under the academy's former name and with longer reading times than their text needs. */
+function forReaders(post: BlogPost): BlogPost {
+  return {
+    ...post,
+    author_name: post.author_name.replace(/^SHIA TALEEM\b/i, siteName),
+    reading_time_minutes: Math.min(post.reading_time_minutes, estimateReadingMinutes(post.body)),
+  };
+}
+
 const getPublishedBlogPosts = cache(async (locale: Locale): Promise<BlogPost[] | null> => {
   const supabase = createPublicSupabaseClient();
   if (!supabase) return null;
@@ -186,7 +197,7 @@ const getPublishedBlogPosts = cache(async (locale: Locale): Promise<BlogPost[] |
     .order("display_order")
     .order("published_at", { ascending: false });
 
-  return error ? null : (data ?? []) as BlogPost[];
+  return error ? null : ((data ?? []) as BlogPost[]).map(forReaders);
 });
 
 function getPostsForLocale(locale: Locale, posts: BlogPost[] | null, english: BlogPost[] | null): BlogPost[] {

@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Clock3Icon } from "lucide-react";
+import { ArrowRightIcon, Clock3Icon } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ArticleBody } from "@/components/public-site/article-body";
 import { ManagedContentImage } from "@/components/public-site/managed-content-image";
 import { breadcrumbSchema, BreadcrumbTrail, JsonLd } from "@/components/public-site/seo-structured-data";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { getTextDirection, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { publicMetadata, searchDescription, shareImageUrl, siteUrl } from "@/lib/seo";
-import { getBlogAlternateLocales, getPublicBlogPost } from "@/server/repositories/content-library-repository";
+import { getBlogAlternateLocales, getPublicBlogPost, getPublicBlogPosts } from "@/server/repositories/content-library-repository";
 
 const labels = {
-  en: { minutes: "min read", by: "By" },
-  ur: { minutes: "منٹ مطالعہ", by: "تحریر" },
-  ar: { minutes: "دقائق قراءة", by: "بقلم" },
-  fa: { minutes: "دقیقه مطالعه", by: "نویسنده" },
+  en: { minutes: "min read", by: "By", more: "More guides" },
+  ur: { minutes: "منٹ مطالعہ", by: "تحریر", more: "مزید مضامین" },
+  ar: { minutes: "دقائق قراءة", by: "بقلم", more: "مقالات أخرى" },
+  fa: { minutes: "دقیقه مطالعه", by: "نویسنده", more: "مقاله‌های دیگر" },
 } as const;
 
 type PostParams = { params: Promise<{ locale: string; slug: string }> };
@@ -55,6 +58,7 @@ export default async function BlogPostPage(props: PostParams) {
   const { locale, post } = await getPagePost(props);
   const dictionary = await getDictionary(locale);
   const copy = labels[post.locale];
+  const morePosts = (await getPublicBlogPosts(locale)).filter(({ slug }) => slug !== post.slug).slice(0, 3);
   const canonical = siteUrl(`/${post.locale}/blog/${post.slug}`);
   const publicationDate = post.published_at
     ? new Intl.DateTimeFormat(post.locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(post.published_at))
@@ -106,8 +110,25 @@ export default async function BlogPostPage(props: PostParams) {
       </header>
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="relative aspect-[16/8] overflow-hidden rounded-[2rem] border border-border/70 shadow-xl"><ManagedContentImage src={post.cover_image_url} alt={post.cover_image_alt} priority sizes="(max-width: 1024px) 100vw, 960px" className="object-cover" /></div>
-        <div className="mx-auto mt-12 max-w-3xl space-y-7 text-lg leading-9 text-foreground/80">{post.body.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        <div className="mx-auto mt-12 max-w-3xl space-y-7 text-lg leading-9 text-foreground/80"><ArticleBody body={post.body} /></div>
       </div>
     </article>
+    <aside className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-20">
+      <div className="rounded-3xl border border-border/70 bg-warm-surface p-7 sm:p-9">
+        <h2 className="font-heading text-2xl font-semibold tracking-tight">{dictionary.home.trialTitle}</h2>
+        <p className="mt-3 leading-7 text-muted-foreground">{dictionary.home.trialDescription}</p>
+        <Button asChild className="mt-6">
+          <Link href={`/${locale}/free-trial`}>{dictionary.common.bookTrial} <ArrowRightIcon className="rtl:rotate-180" /></Link>
+        </Button>
+      </div>
+      {morePosts.length ? <nav aria-labelledby="more-guides" className="mt-12">
+        <h2 id="more-guides" className="font-heading text-2xl font-semibold tracking-tight">{labels[locale].more}</h2>
+        <ul className="mt-5 space-y-3">
+          {morePosts.map(({ slug, title, locale: language }) => <li key={slug} lang={language}>
+            <Link href={`/${locale}/blog/${slug}`} className="font-medium text-primary underline underline-offset-4">{title}</Link>
+          </li>)}
+        </ul>
+      </nav> : null}
+    </aside>
   </main>;
 }

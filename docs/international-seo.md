@@ -32,7 +32,7 @@ The four country phrases come from Google Autocomplete for each country (Decembe
 
 The former `/locations/` guides for these four countries used the same titles and competed with the country pages. They now redirect permanently to `/en/countries/`. The four pages name each other with `en-GB`, `en-US`, `en-CA` and `en-AU` hreflang tags. Their extra content is in `src/content/priority-countries.ts`, and fees come from the Pricing data.
 
-All course details are under `/en/courses/`. The visible course title supplies the H1, the live summary supplies the description, and the current title plus “Online Course” supplies the SEO title. Each page has its own curriculum, format, related course links and course-specific trial button.
+All course details are under `/en/courses/`. The visible course title supplies the H1 and the live summary supplies the description. SEO titles are in `src/content/course-search-titles.ts`; a new course uses its title plus “Online Course” until it is added there. Each page has its own curriculum, format, related course links and course-specific trial button.
 
 | Course slug | Main search phrase | Secondary focus |
 | --- | --- | --- |
@@ -61,6 +61,10 @@ All course details are under `/en/courses/`. The visible course title supplies t
 - `robots.txt` allows every crawler, including AI search crawlers.
 - Structured data helps machines understand a page. It does not guarantee a rich result, a ranking or a mention by an AI assistant.
 - Add the site to Bing Webmaster Tools as well, because some AI assistants use Bing results.
+
+## Writing articles
+
+Articles are written in **Admin → Blog**. Separate blocks with a blank line. Start a heading with `## ` or `### ` in a block of its own, put `- ` or `1. ` before every line of a list, and write links as `[text](/en/courses)` or `[text](https://example.com/)`. Every article ends with the free-trial box and links to other guides. The reading time shown is never longer than the text needs at 200 words a minute.
 
 ## Six-month editorial calendar
 
